@@ -118,7 +118,7 @@ for s in G:
     report.append({"id": s["id"], "problemas": best[2], "oido": best[3]})
 
 # ---- montaje ----
-gap = np.zeros(int(0.2 * SR), np.float32)
+gap = np.zeros(int(0.12 * SR), np.float32)
 parts = [np.zeros(int(0.12 * SR), np.float32)]
 t = 0.12
 tim = []

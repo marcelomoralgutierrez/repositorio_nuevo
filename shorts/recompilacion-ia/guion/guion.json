@@ -364,12 +364,13 @@
  {
   "id": "s23",
   "pose": "sorpresa",
-  "texto": "Así nació Majora's Mask Recompiled, en 2024.",
-  "voz": "Así nació Mayoras Mask Ricompáild, en dos mil veinticuatro.",
+  "texto": "Así nació el port nativo de Majora's Mask, en 2024.",
+  "voz": "Así nació el port nativo de Mayoras Mask, en dos mil veinticuatro.",
   "clave": [
+   "port",
+   "nativo",
    "Majora's",
-   "Mask",
-   "Recompiled,"
+   "Mask,"
   ],
   "vis": "game",
   "p": {
@@ -381,11 +382,11 @@
  {
   "id": "s24",
   "pose": "sorpresa",
-  "texto": "Y en 2025 llegó Sonic Unleashed Recompiled, de Xbox 360.",
-  "voz": "Y en dos mil veinticinco llegó Sónic Anlíshd Ricompáild, de Equis box trescientos sesenta.",
+  "texto": "Y en 2025 llegó el de Sonic Unleashed, de Xbox 360.",
+  "voz": "Y en dos mil veinticinco llegó el de Sónic Anlíshd, de Equis box trescientos sesenta.",
   "clave": [
    "Sonic",
-   "Unleashed"
+   "Unleashed,"
   ],
   "vis": "game",
   "p": {
