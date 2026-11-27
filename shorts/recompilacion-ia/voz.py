@@ -151,7 +151,7 @@ def recorta(a):
     win = int(SR * 0.02)
     rms = np.sqrt(np.convolve(a ** 2, np.ones(win) / win, mode="same"))
     idx = np.where(rms > rms.max() * 0.05)[0]
-    return a[max(0, idx[0] - int(0.08 * SR)): idx[-1] + int(0.12 * SR)]
+    return a[max(0, idx[0] - int(0.15 * SR)): idx[-1] + int(0.12 * SR)]
 
 
 for s in G:

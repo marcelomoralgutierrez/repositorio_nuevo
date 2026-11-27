@@ -1,12 +1,14 @@
 [
  {
-  "id": "s25",
-  "problemas": [],
-  "oido": "pantalla panorámica, muchos más FPS, menos retraso y modificaciones de la comunidad."
+  "id": "s9",
+  "problemas": [
+   "ritmo 0.28s/síl"
+  ],
+  "oido": "y aquí es donde entra el emulador."
  },
  {
-  "id": "s36",
+  "id": "s27",
   "problemas": [],
-  "oido": "Lo importante, estos proyectos no incluyen el juego. Necesitas tu propia copia."
+  "oido": "es compilar, es reescribir el juego a mano, en código legible y puede llevar años."
  }
 ]

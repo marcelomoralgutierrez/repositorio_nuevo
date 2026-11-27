@@ -150,7 +150,7 @@ for k, (s_, a, b) in enumerate(scenes):
 
 # ---------- personaje: fundido cruzado entre poses + balanceo ----------
 pose_blocks = []
-XF = 0.14
+XF = 0.0  # corte seco entre poses: nunca se ven dos a la vez
 for k, (s_, a, b) in enumerate(scenes):
     sid, pose = s_["id"], s_["pose"]
     w0, h0 = POSE_SRC[pose]
@@ -164,9 +164,7 @@ for k, (s_, a, b) in enumerate(scenes):
     if k == 0:
         tw("fromTo", f"#pimg-{sid}", {"y": 40, "opacity": 1}, a, {"y": 0, "duration": 0.6, "ease": "expo.out"})
     else:
-        tw("fromTo", f"#pimg-{sid}", {"y": 30, "opacity": 0, "scale": 0.96}, a + 0.05, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.32, "ease": "back.out(1.8)"})
-    if not last:
-        tw("to", f"#pimg-{sid}", {"opacity": 0, "duration": XF - 0.02, "ease": "power2.in"}, b)
+        tw("fromTo", f"#pimg-{sid}", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, a, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"})
     sway = max(0.6, (b - a) / 2)
     tw("fromTo", f"#pimg-{sid}", {"rotation": -0.8, "x": -5}, a + 0.3, {"rotation": 0.8, "x": 5, "duration": sway, "yoyo": True, "repeat": 1, "ease": "sine.inOut"})
 

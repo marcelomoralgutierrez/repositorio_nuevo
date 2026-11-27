@@ -129,8 +129,8 @@
  {
   "id": "s9",
   "pose": "senala-arriba",
-  "texto": "Ahí entra el emulador.",
-  "voz": "Ahí entra el emulador.",
+  "texto": "Y aquí es donde entra el emulador.",
+  "voz": "Y aquí es donde entra el emulador.",
   "clave": [
    "emulador."
   ],
@@ -457,7 +457,7 @@
   "id": "s27",
   "pose": "facepalm",
   "texto": "Descompilar es reescribir el juego a mano en código legible, y puede llevar años.",
-  "voz": "Descompilar es reescribir el juego a mano, en código legible, y puede llevar años.",
+  "voz": "Descompilar... es reescribir el juego a mano, en código legible, y puede llevar años.",
   "clave": [
    "a",
    "mano",
