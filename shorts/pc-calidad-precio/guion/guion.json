@@ -209,8 +209,8 @@
  {
   "id": "s13",
   "pose": "explica",
-  "texto": "Dedícale alrededor del cuarenta por ciento del presupuesto.",
-  "voz": "Dedícale alrededor del cuarenta por ciento del presupuesto.",
+  "texto": "Dedícale más o menos el cuarenta por ciento del presupuesto.",
+  "voz": "Dedícale más o menos el cuarenta por ciento del presupuesto.",
   "clave": [
    "cuarenta",
    "ciento"
@@ -499,7 +499,7 @@
   "id": "s29",
   "pose": "explica",
   "texto": "Procesador Ryzen 5 7500F, placa B650 y dieciséis gigas de DDR5.",
-  "voz": "Procesador Raizen cinco siete mil quinientos efe, placa be seiscientos cincuenta, y dieciséis gigas de de de erre cinco.",
+  "voz": "Procesador: Raizen cinco, siete mil quinientos efe. Placa: be seiscientos cincuenta. Y dieciséis gigas de de de erre cinco.",
   "clave": [
    "Ryzen",
    "B650",

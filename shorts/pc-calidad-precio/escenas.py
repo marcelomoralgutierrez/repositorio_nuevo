@@ -652,7 +652,7 @@ def v_build(sid, p, a, b):
         out += (f'<div class="brow" id="{sid}-r{k}" style="{"opacity:0" if hidden else ""}"><span class="blbl">{lbl}</span><b>{val}</b>'
                 f'<i class="bcheck">✓</i></div>')
     html = f"""
-  <div class="card abs" id="{sid}-c" style="left:110px;top:10px;width:860px;height:560px">
+  <div class="card abs" id="{sid}-c" style="left:130px;top:10px;width:780px;height:560px">
     {card_title("MI PC CALIDAD-PRECIO")}
     {out}
   </div>"""

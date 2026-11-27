@@ -1,0 +1,362 @@
+[
+ {
+  "id": "s1",
+  "mos": 3.94,
+  "entonacion_st": 7.5,
+  "silabas_s": 6.0,
+  "silencio_max_s": 0.31,
+  "pico_db": -7.9,
+  "texto": "Montar un PC en 2026 cuesta muchísimo más que hace un año.",
+  "sospechosa": false
+ },
+ {
+  "id": "s2",
+  "mos": 3.88,
+  "entonacion_st": 8.7,
+  "silabas_s": 5.8,
+  "silencio_max_s": 0.19,
+  "pico_db": -6.4,
+  "texto": "Hoy te enseño cómo sacar el máximo rendimiento por cada euro.",
+  "sospechosa": false
+ },
+ {
+  "id": "s3",
+  "mos": 3.9,
+  "entonacion_st": 15.5,
+  "silabas_s": 5.6,
+  "silencio_max_s": 0.36,
+  "pico_db": -10.2,
+  "texto": "Pero primero: ¿por qué está todo tan caro?",
+  "sospechosa": false
+ },
+ {
+  "id": "s4",
+  "mos": 3.89,
+  "entonacion_st": 6.9,
+  "silabas_s": 6.0,
+  "silencio_max_s": 0.13,
+  "pico_db": -8.4,
+  "texto": "La culpa es de la inteligencia artificial.",
+  "sospechosa": false
+ },
+ {
+  "id": "s5",
+  "mos": 3.86,
+  "entonacion_st": 9.0,
+  "silabas_s": 5.0,
+  "silencio_max_s": 0.32,
+  "pico_db": -3.5,
+  "texto": "Los centros de datos de inteligencia artificial están comprando memoria en cantidades enormes.",
+  "sospechosa": false
+ },
+ {
+  "id": "s6",
+  "mos": 3.94,
+  "entonacion_st": 6.4,
+  "silabas_s": 4.6,
+  "silencio_max_s": 0.13,
+  "pico_db": -8.2,
+  "texto": "Y los fabricantes priorizan esos pedidos antes que los nuestros.",
+  "sospechosa": false
+ },
+ {
+  "id": "s7",
+  "mos": 3.57,
+  "entonacion_st": 9.8,
+  "silabas_s": 5.0,
+  "silencio_max_s": 0.49,
+  "pico_db": -3.8,
+  "texto": "Resultado: 32 GB de RAM DDR5 costaban unos 100 € en 2025.",
+  "sospechosa": false
+ },
+ {
+  "id": "s8",
+  "mos": 3.65,
+  "entonacion_st": 9.7,
+  "silabas_s": 5.4,
+  "silencio_max_s": 0.35,
+  "pico_db": -6.8,
+  "texto": "Hoy, en tiendas españolas, cuestan entre 450 y 650 €.",
+  "sospechosa": false
+ },
+ {
+  "id": "s9",
+  "mos": 3.91,
+  "entonacion_st": 9.3,
+  "silabas_s": 4.6,
+  "silencio_max_s": 0.3,
+  "pico_db": -2.8,
+  "texto": "Y las gráficas también: la RX 9060 XT de 16 GB salió por unos 400 €.",
+  "sospechosa": false
+ },
+ {
+  "id": "s10",
+  "mos": 3.95,
+  "entonacion_st": 14.3,
+  "silabas_s": 3.9,
+  "silencio_max_s": 0.46,
+  "pico_db": -6.5,
+  "texto": "Y ahora, nueva, ronda los 700 u 800 €.",
+  "sospechosa": true
+ },
+ {
+  "id": "s11",
+  "mos": 4.1,
+  "entonacion_st": 19.4,
+  "silabas_s": 5.1,
+  "silencio_max_s": 0.55,
+  "pico_db": -2.7,
+  "texto": "Así que la clave es no tirar el dinero. Vamos con las reglas.",
+  "sospechosa": false
+ },
+ {
+  "id": "s12",
+  "mos": 3.78,
+  "entonacion_st": 12.0,
+  "silabas_s": 4.9,
+  "silencio_max_s": 0.29,
+  "pico_db": -5.0,
+  "texto": "Regla uno: si es para jugar, la tarjeta gráfica es lo más importante.",
+  "sospechosa": false
+ },
+ {
+  "id": "s13",
+  "mos": 3.38,
+  "entonacion_st": 9.7,
+  "silabas_s": 4.0,
+  "silencio_max_s": 0.11,
+  "pico_db": -5.5,
+  "texto": "Dedícale alrededor del cuarenta por ciento del presupuesto.",
+  "sospechosa": false
+ },
+ {
+  "id": "s14",
+  "mos": 3.84,
+  "entonacion_st": 9.2,
+  "silabas_s": 4.8,
+  "silencio_max_s": 0.42,
+  "pico_db": -7.9,
+  "texto": "Regla dos: no necesitas el procesador más caro.",
+  "sospechosa": false
+ },
+ {
+  "id": "s15",
+  "mos": 3.93,
+  "entonacion_st": 9.6,
+  "silabas_s": 5.0,
+  "silencio_max_s": 0.44,
+  "pico_db": -5.1,
+  "texto": "Un Ryzen 5 7500F o un 9600X mueven prácticamente cualquier juego.",
+  "sospechosa": false
+ },
+ {
+  "id": "s16",
+  "mos": 3.73,
+  "entonacion_st": 20.4,
+  "silabas_s": 4.2,
+  "silencio_max_s": 0.22,
+  "pico_db": -7.2,
+  "texto": "El 7500F es el que más rinde por cada euro.",
+  "sospechosa": false
+ },
+ {
+  "id": "s17",
+  "mos": 3.71,
+  "entonacion_st": 7.1,
+  "silabas_s": 6.4,
+  "silencio_max_s": 0.12,
+  "pico_db": -7.5,
+  "texto": "Y como usan la plataforma AM5, en el futuro podrás cambiar solo el procesador.",
+  "sospechosa": false
+ },
+ {
+  "id": "s18",
+  "mos": 3.84,
+  "entonacion_st": 15.6,
+  "silabas_s": 3.8,
+  "silencio_max_s": 0.41,
+  "pico_db": -3.5,
+  "texto": "Regla tres: con la RAM por las nubes, no te pases.",
+  "sospechosa": true
+ },
+ {
+  "id": "s19",
+  "mos": 4.02,
+  "entonacion_st": 16.0,
+  "silabas_s": 4.4,
+  "silencio_max_s": 0.41,
+  "pico_db": -2.7,
+  "texto": "Dieciséis gigas, en dos módulos, bastan para la mayoría de juegos.",
+  "sospechosa": false
+ },
+ {
+  "id": "s20",
+  "mos": 3.86,
+  "entonacion_st": 7.3,
+  "silabas_s": 4.0,
+  "silencio_max_s": 0.14,
+  "pico_db": -4.7,
+  "texto": "Y cuando bajen los precios, amplías a treinta y dos.",
+  "sospechosa": false
+ },
+ {
+  "id": "s21",
+  "mos": 3.89,
+  "entonacion_st": 6.2,
+  "silabas_s": 4.9,
+  "silencio_max_s": 0.32,
+  "pico_db": -5.0,
+  "texto": "Regla cuatro: en la gráfica, busca dieciséis gigas de memoria.",
+  "sospechosa": false
+ },
+ {
+  "id": "s22",
+  "mos": 4.25,
+  "entonacion_st": 24.9,
+  "silabas_s": 4.6,
+  "silencio_max_s": 0.17,
+  "pico_db": -6.1,
+  "texto": "Las de ocho gigas ya se quedan cortas en muchos juegos nuevos.",
+  "sospechosa": false
+ },
+ {
+  "id": "s23",
+  "mos": 3.67,
+  "entonacion_st": 5.7,
+  "silabas_s": 5.6,
+  "silencio_max_s": 0.33,
+  "pico_db": -5.4,
+  "texto": "Ahora mismo, la RX 9060 XT de 16 GB es la opción más equilibrada.",
+  "sospechosa": false
+ },
+ {
+  "id": "s24",
+  "mos": 3.52,
+  "entonacion_st": 7.6,
+  "silabas_s": 5.4,
+  "silencio_max_s": 0.3,
+  "pico_db": -5.4,
+  "texto": "La RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
+  "sospechosa": false
+ },
+ {
+  "id": "s25",
+  "mos": 3.56,
+  "entonacion_st": 23.8,
+  "silabas_s": 4.1,
+  "silencio_max_s": 0.4,
+  "pico_db": -2.6,
+  "texto": "Regla cinco: mira reacondicionados con garantía.",
+  "sospechosa": false
+ },
+ {
+  "id": "s26",
+  "mos": 3.58,
+  "entonacion_st": 10.4,
+  "silabas_s": 5.8,
+  "silencio_max_s": 0.09,
+  "pico_db": -8.0,
+  "texto": "Una gráfica reacondicionada puede salir muchísimo más barata que una nueva.",
+  "sospechosa": false
+ },
+ {
+  "id": "s27",
+  "mos": 3.78,
+  "entonacion_st": 7.7,
+  "silabas_s": 4.5,
+  "silencio_max_s": 0.37,
+  "pico_db": -4.9,
+  "texto": "Y compara siempre con PCs ya montados: a veces salen más baratos que por piezas.",
+  "sospechosa": false
+ },
+ {
+  "id": "s28",
+  "mos": 3.57,
+  "entonacion_st": 8.0,
+  "silabas_s": 5.1,
+  "silencio_max_s": 0.37,
+  "pico_db": -7.0,
+  "texto": "Con todo esto, mi configuración calidad-precio sería esta.",
+  "sospechosa": false
+ },
+ {
+  "id": "s29",
+  "mos": 3.32,
+  "entonacion_st": 9.5,
+  "silabas_s": 4.8,
+  "silencio_max_s": 0.38,
+  "pico_db": -4.9,
+  "texto": "Procesador Ryzen 5 7500F, placa B650 y dieciséis gigas de DDR5.",
+  "sospechosa": false
+ },
+ {
+  "id": "s30",
+  "mos": 3.62,
+  "entonacion_st": 11.9,
+  "silabas_s": 5.1,
+  "silencio_max_s": 0.26,
+  "pico_db": -4.5,
+  "texto": "Gráfica RX 9060 XT de 16 GB, un SSD de 1 TB y una fuente de 650 W de calidad.",
+  "sospechosa": false
+ },
+ {
+  "id": "s31",
+  "mos": 3.76,
+  "entonacion_st": 7.4,
+  "silabas_s": 4.8,
+  "silencio_max_s": 0.42,
+  "pico_db": -4.4,
+  "texto": "Con él juegas muy bien en 1080p y con soltura en 1440p.",
+  "sospechosa": false
+ },
+ {
+  "id": "s32",
+  "mos": 3.72,
+  "entonacion_st": 5.7,
+  "silabas_s": 4.4,
+  "silencio_max_s": 0.4,
+  "pico_db": -4.5,
+  "texto": "Último consejo: en el Black Friday, no compres por impulso.",
+  "sospechosa": false
+ },
+ {
+  "id": "s33",
+  "mos": 3.94,
+  "entonacion_st": 6.6,
+  "silabas_s": 5.7,
+  "silencio_max_s": 0.37,
+  "pico_db": -8.3,
+  "texto": "Mira el historial de precios: muchas ofertas no son tan buenas como parecen.",
+  "sospechosa": false
+ },
+ {
+  "id": "s34",
+  "mos": 3.56,
+  "entonacion_st": 7.6,
+  "silabas_s": 5.1,
+  "silencio_max_s": 0.37,
+  "pico_db": -3.5,
+  "texto": "Y recuerda: los precios cambian cada semana, así que compruébalos antes de comprar.",
+  "sospechosa": false
+ },
+ {
+  "id": "s35",
+  "mos": 3.69,
+  "entonacion_st": 7.9,
+  "silabas_s": 6.1,
+  "silencio_max_s": 0.22,
+  "pico_db": -5.1,
+  "texto": "¿Cuál es tu presupuesto? Dímelo en comentarios y te ayudo a elegir.",
+  "sospechosa": false
+ },
+ {
+  "id": "s36",
+  "mos": 4.26,
+  "entonacion_st": 16.4,
+  "silabas_s": 5.4,
+  "silencio_max_s": 0.09,
+  "pico_db": -8.9,
+  "texto": "Y sígueme para más guías como esta.",
+  "sospechosa": false
+ }
+]
