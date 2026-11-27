@@ -1,0 +1,142 @@
+[
+ {
+  "id": "s1",
+  "pose": "senala-arriba",
+  "texto": "Hay juegos de consola que ya funcionan en PC sin emulador.",
+  "voz": "Hay juegos de consola que ya funcionan en pecé, sin emulador.",
+  "clave": [
+   "PC",
+   "sin",
+   "emulador."
+  ]
+ },
+ {
+  "id": "s2",
+  "pose": "emocionado",
+  "texto": "Y la IA lo está acelerando todo. Te explico cómo.",
+  "voz": "Y la i a lo está acelerando todo. Te explico cómo.",
+  "clave": [
+   "IA",
+   "acelerando"
+  ]
+ },
+ {
+  "id": "s3",
+  "pose": "explica",
+  "texto": "Un emulador finge ser la consola mientras juegas.",
+  "voz": "Un emulador finge ser la consola, mientras juegas.",
+  "clave": [
+   "finge"
+  ]
+ },
+ {
+  "id": "s4",
+  "pose": "encoge",
+  "texto": "Traduce cada instrucción en tiempo real, y eso cuesta potencia.",
+  "voz": "Traduce cada instrucción en tiempo real, y eso cuesta potencia.",
+  "clave": [
+   "tiempo",
+   "real,",
+   "potencia."
+  ]
+ },
+ {
+  "id": "s5",
+  "pose": "senala-lado",
+  "texto": "La recompilación estática hace esa traducción una sola vez, antes de jugar.",
+  "voz": "La recompilación estática hace esa traducción una sola vez, antes de jugar.",
+  "clave": [
+   "recompilación",
+   "estática",
+   "una",
+   "sola",
+   "vez,"
+  ]
+ },
+ {
+  "id": "s6",
+  "pose": "explica",
+  "texto": "Convierte el código del juego en código C, y tu PC lo compila como un programa nativo.",
+  "voz": "Convierte el código del juego en código C, y tu pecé lo compila como un programa nativo.",
+  "clave": [
+   "código",
+   "C,",
+   "nativo."
+  ]
+ },
+ {
+  "id": "s7",
+  "pose": "sorpresa",
+  "texto": "Así salieron Majora's Mask, de Nintendo 64, y Sonic Unleashed, de Xbox 360.",
+  "voz": "Así salieron Mayoras Mask, de Nintendo sesenta y cuatro, y Sónic Anlíshd, de Equis box trescientos sesenta.",
+  "clave": [
+   "Majora's",
+   "Mask,",
+   "Sonic",
+   "Unleashed,"
+  ]
+ },
+ {
+  "id": "s8",
+  "pose": "vamos",
+  "texto": "Con pantalla panorámica, más FPS y mods.",
+  "voz": "Con pantalla panorámica, más efe pe ese, y mods.",
+  "clave": [
+   "panorámica,",
+   "FPS",
+   "mods."
+  ]
+ },
+ {
+  "id": "s9",
+  "pose": "facepalm",
+  "texto": "Antes, cada port costaba meses de trabajo manual.",
+  "voz": "Antes, cada port costaba meses de trabajo manual.",
+  "clave": [
+   "meses"
+  ]
+ },
+ {
+  "id": "s10",
+  "pose": "emocionado",
+  "texto": "Ahora, asistentes de código con IA ayudan a entender y reescribir ese código mucho más rápido.",
+  "voz": "Ahora, asistentes de código con i a ayudan a entender y reescribir ese código mucho más rápido.",
+  "clave": [
+   "IA",
+   "mucho",
+   "más",
+   "rápido."
+  ]
+ },
+ {
+  "id": "s11",
+  "pose": "para",
+  "texto": "Pero ojo: parte de la comunidad rechaza los ports hechos con IA.",
+  "voz": "Pero ojo: parte de la comunidad... rechaza los ports hechos con i a.",
+  "clave": [
+   "ojo:",
+   "rechaza"
+  ]
+ },
+ {
+  "id": "s12",
+  "pose": "senala-arriba",
+  "texto": "Y siempre necesitas tu propia copia del juego.",
+  "voz": "Y siempre necesitas tu propia copia del juego.",
+  "clave": [
+   "tu",
+   "propia",
+   "copia"
+  ]
+ },
+ {
+  "id": "s13",
+  "pose": "saluda",
+  "texto": "¿Qué juego quieres ver nativo en PC? Te leo en comentarios.",
+  "voz": "¿Qué juego quieres ver nativo en pecé? Te leo en comentarios.",
+  "clave": [
+   "nativo",
+   "comentarios."
+  ]
+ }
+]

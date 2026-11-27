@@ -1,6 +1,6 @@
 """Genera index.html (composición HyperFrames) a partir del guion y los tiempos.
 
-Estilo v2: cibernético verde, transiciones y objetos 3D, pensado para render a 60 fps.
+Estilo v3: cibernético verde, escenas 3D por tipos (escenas.py), pensado para render a 60 fps.
 
 Uso:  python3 build.py
 Entradas: guion/guion.json, guion/tiempos-frases.json, guion/palabras.json
@@ -95,236 +95,30 @@ def cube(id_, size, text):
     return f'<div class="cube" id="{id_}" style="width:{size}px;height:{size}px">{"".join(out)}</div>'
 
 
-# ---------- escenas ----------
+# ---------- escenas (biblioteca en escenas.py) ----------
+import escenas  # noqa: E402
+
+GBY = {s_["id"]: s_ for s_ in G}
+
+
+def CLAVE(sid):
+    return [w for w in words_of(sid) if w["clave"]]
+
+
+def kw(sid, n):
+    """Momento en que se dice la n-ésima palabra clave de la frase (o un reparto uniforme si no hay)."""
+    ks = CLAVE(sid)
+    a, b = SC[sid]
+    if n < len(ks):
+        return ks[n]["start"]
+    return a + (b - a) * (n + 1) / (len(ks) + n + 2)
+
+
+escenas.setup(dict(tw=tw, kw=kw, at=at, CLAVE=CLAVE, cart3d=cart3d, beam=beam, window=window, cube=cube,
+                   ICON_PLAY=ICON_PLAY, ICON_PAD=ICON_PAD, CHECK=CHECK, THUMB=THUMB))
 HTML = {}
-x0 = 110  # margen izquierdo de la zona de ilustración (zona útil 110..970)
-
-
-def scene(sid, html):
-    HTML[sid] = html
-
-
-# s1: cartucho 3D -> haz -> ventana nativa + sello
-s = "s1"
-a, b = SC[s]
-scene(s, f'''
-  {cart3d("s1-cart", "left:130px;top:120px;width:240px;height:290px;", "CONSOLA")}
-  {beam("s1-beam", 400, 245, 170)}
-  {window("s1-pc", '<div class="center col">' + ICON_PLAY.format(s=130) + '<b class="big">NATIVO</b></div>', "left:590px;top:70px;width:360px;height:390px;", "juego.exe")}
-  <div class="stamp abs" id="s1-stamp" style="left:250px;top:470px;">SIN EMULADOR</div>
-''')
-tw("fromTo", "#s1-cart", {"rotationY": -38, "rotationX": 8}, a, {"rotationY": 22, "rotationX": -4, "duration": 3.2, "ease": "sine.inOut"})
-tw("fromTo", "#s1-beam path", {"strokeDashoffset": 0}, a, {"strokeDashoffset": -78, "duration": 3.2, "ease": "none"})
-tw("from", "#s1-beam", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.6, "ease": "expo.out"}, a + 0.35)
-tw("fromTo", "#s1-pc", {"rotationY": -40, "z": -120}, a, {"rotationY": 0, "z": 0, "duration": 1.2, "ease": "expo.out"})
-tw("fromTo", "#s1-stamp", {"scale": 2.4, "z": 300, "opacity": 0, "rotation": -18},
-   at(s, 9) - 0.25, {"scale": 1, "z": 0, "opacity": 1, "rotation": -6, "duration": 0.45, "ease": "back.out(1.7)"})
-
-# s2: cubo 3D "IA" + velocímetro
-s = "s2"
-a, b = SC[s]
-scene(s, f'''
-  <div class="abs cube-wrap" style="left:150px;top:150px;width:240px;height:240px">{cube("s2-cube", 220, "IA")}</div>
-  <div class="card abs" id="s2-gauge" style="left:470px;top:90px;width:480px;height:380px;">
-    <svg viewBox="0 0 400 240" width="420" style="position:absolute;left:25px;top:40px">
-      <path d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="#123526" stroke-width="30" stroke-linecap="round"/>
-      <path id="s2-arc" d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="var(--neon)" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="90"/>
-      <g id="s2-needle" style="transform-origin:200px 210px"><path d="M200 210 L200 72" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/></g>
-      <circle cx="200" cy="210" r="18" fill="var(--neon)"/>
-    </svg>
-    <b class="lbl" style="position:absolute;left:0;right:0;bottom:26px;text-align:center">VELOCIDAD</b>
-  </div>
-''')
-tw("fromTo", "#s2-cube", {"rotationY": -30, "rotationX": -18}, a, {"rotationY": 330, "rotationX": 12, "duration": b - a, "ease": "power1.inOut"})
-tw("from", "#s2-gauge", {"rotationY": 60, "z": -150, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a + 0.15)
-tw("fromTo", "#s2-needle", {"rotation": -75}, at(s, 5) - 0.2, {"rotation": 72, "duration": 0.9, "ease": "back.out(1.3)"})
-tw("to", "#s2-arc", {"attr": {"stroke-dashoffset": 6}, "duration": 0.9, "ease": "power3.out"}, at(s, 5) - 0.2)
-
-# s3: ventana del emulador inclinada en 3D con "consola falsa"
-s = "s3"
-a, b = SC[s]
-scene(s, f'''
-  {window("s3-win", '<div class="fake" id="s3-fake"><div class="center col">' + ICON_PAD.format(w=210) + '<b class="lbl">CONSOLA FALSA</b></div></div>', "left:130px;top:50px;width:820px;height:480px;", "emulador")}
-  <div class="tag abs" id="s3-tag" style="left:660px;top:16px;">EMULADOR</div>
-''')
-tw("fromTo", "#s3-win", {"rotationX": 28, "rotationY": -8}, a, {"rotationX": 6, "rotationY": 6, "duration": b - a, "ease": "sine.inOut"})
-tw("from", "#s3-tag", {"scale": 0, "z": 200, "duration": 0.45, "ease": "back.out(2)"}, at(s, 1) - 0.1)
-tw("from", "#s3-fake", {"scale": 0.7, "opacity": 0, "z": -120, "duration": 0.6, "ease": "expo.out"}, at(s, 2) - 0.05)
-tw("to", "#s3-fake", {"opacity": 0.55, "duration": 0.35, "yoyo": True, "repeat": 3, "ease": "sine.inOut"}, at(s, 5))
-
-# s4: código consola vs PC en paneles 3D + CPU al límite
-s = "s4"
-a, b = SC[s]
-mips = ["lw  t0,0(a0)", "addiu t0,1", "sw  t0,0(a0)", "jr  ra"]
-x86 = ["mov eax,[rdi]", "add eax,1", "mov [rdi],eax", "ret"]
-left = "".join(f'<div class="code-l" id="s4-l{i}">{c}</div>' for i, c in enumerate(mips))
-right = "".join(f'<div class="code-l" id="s4-r{i}">{c}</div>' for i, c in enumerate(x86))
-scene(s, f'''
-  <div class="card abs" id="s4-a" style="left:110px;top:40px;width:400px;height:320px;"><b class="mini">CONSOLA</b>{left}</div>
-  <div class="card abs" id="s4-b" style="left:570px;top:40px;width:400px;height:320px;"><b class="mini">TU PC</b>{right}</div>
-  <div class="card abs" id="s4-cpu" style="left:150px;top:410px;width:780px;height:120px;">
-    <b class="lbl" style="position:absolute;left:30px;top:34px">CPU</b>
-    <div class="meter" style="left:150px;top:40px;width:590px"><div class="fill" id="s4-fill"></div></div>
-  </div>
-''')
-tw("fromTo", "#s4-a", {"rotationY": 32, "z": -80}, a, {"rotationY": 18, "z": 0, "duration": b - a, "ease": "sine.out"})
-tw("fromTo", "#s4-b", {"rotationY": -32, "z": -80}, a, {"rotationY": -18, "z": 0, "duration": b - a, "ease": "sine.out"})
-for i in range(4):
-    tw("from", f"#s4-l{i}", {"opacity": 0, "x": -24, "duration": 0.25, "ease": "power2.out"}, a + 0.2 + i * 0.62)
-    tw("from", f"#s4-r{i}", {"opacity": 0, "x": -24, "duration": 0.25, "ease": "power2.out"}, a + 0.5 + i * 0.62)
-tw("fromTo", "#s4-fill", {"scaleX": 0.08}, a + 0.2, {"scaleX": 0.94, "duration": 2.8, "ease": "power2.in"})
-tw("to", "#s4-fill", {"backgroundColor": "#FF3B6B", "duration": 0.3}, at(s, 9) - 0.15)
-tw("to", "#s4-cpu", {"x": 7, "duration": 0.05, "yoyo": True, "repeat": 9, "ease": "none"}, at(s, 9))
-
-# s5: traducción completada + sello "1 SOLA VEZ" que llega desde la cámara
-s = "s5"
-a, b = SC[s]
-scene(s, f'''
-  <div class="card abs" id="s5-card" style="left:130px;top:40px;width:820px;height:290px;">
-    <b class="lbl" style="position:absolute;left:44px;top:38px">TRADUCCIÓN</b>
-    <div class="meter" style="left:44px;top:118px;width:600px;height:56px"><div class="fill" id="s5-fill"></div></div>
-    <div class="abs" id="s5-check" style="left:680px;top:92px">{CHECK.format(s=104)}</div>
-    <div class="abs mini2" style="left:44px;top:206px">antes de jugar</div>
-  </div>
-  <div class="stamp big-stamp abs" id="s5-stamp" style="left:210px;top:380px;">1 SOLA VEZ</div>
-''')
-tw("from", "#s5-card", {"rotationX": -70, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
-tw("fromTo", "#s5-fill", {"scaleX": 0}, a + 0.35, {"scaleX": 1, "duration": 1.4, "ease": "power3.inOut"})
-tw("from", "#s5-check", {"scale": 0, "rotationY": 180, "duration": 0.5, "ease": "back.out(2)"}, a + 1.7)
-tw("fromTo", "#s5-stamp", {"scale": 3, "z": 500, "opacity": 0, "rotation": 14},
-   at(s, 6) - 0.3, {"scale": 1, "z": 0, "opacity": 1, "rotation": -5, "duration": 0.5, "ease": "back.out(1.6)"})
-
-# s6: carrusel 3D máquina -> C -> nativo (la cámara gira hacia cada tarjeta)
-s = "s6"
-a, b = SC[s]
-cards6 = [
-    ("MÁQUINA", '<div class="code-l">8C 88 00 00</div><div class="code-l">25 08 00 01</div><div class="code-l">AC 88 00 00</div>'),
-    ("CÓDIGO C", '<div class="code-l">t0 = MEM(a0);</div><div class="code-l">t0 += 1;</div><div class="code-l">MEM(a0) = t0;</div>'),
-    ("NATIVO", '<div class="center col" style="height:220px">' + ICON_PLAY.format(s=100) + '<b class="lbl">juego.exe</b></div>'),
-]
-car = "".join(
-    f'<div class="card carcard" data-layout-allow-overlap data-layout-allow-occlusion id="s6-c{i}" style="transform:rotateY({i * 50}deg) translateZ(430px)"><b class="mini">{t}</b>{body}</div>'
-    for i, (t, body) in enumerate(cards6))
-scene(s, f'''
-  <div class="abs" style="left:340px;top:60px;width:400px;height:330px;transform-style:preserve-3d">
-    <div id="s6-car" class="carousel">{car}</div>
-  </div>
-  <div class="abs steps" style="left:190px;top:470px;width:700px">
-    <i id="s6-d0"></i><i id="s6-d1"></i><i id="s6-d2"></i>
-  </div>
-''')
-tw("fromTo", "#s6-car", {"rotationY": 25, "z": -430}, a, {"rotationY": 0, "z": -430, "duration": 0.7, "ease": "expo.out"})
-tw("to", "#s6-car", {"rotationY": -50, "duration": 0.8, "ease": "power3.inOut"}, at(s, 6) - 0.4)
-tw("to", "#s6-car", {"rotationY": -100, "duration": 0.8, "ease": "power3.inOut"}, at(s, 14) - 0.5)
-tw("to", "#s6-d0", {"backgroundColor": "#39FF88", "duration": 0.2}, a + 0.2)
-tw("to", "#s6-d1", {"backgroundColor": "#39FF88", "duration": 0.2}, at(s, 6))
-tw("to", "#s6-d2", {"backgroundColor": "#39FF88", "duration": 0.2}, at(s, 15))
-
-# s7: dos juegos que se abaten en 3D
-s = "s7"
-a, b = SC[s]
-scene(s, f'''
-  <div class="card abs game" id="s7-a" style="left:120px;top:40px;width:840px;height:230px;">
-    <div class="console">N64</div><div class="gtxt"><b>Majora's Mask</b><span>Zelda 64: Recompiled · 2024</span></div></div>
-  <div class="card abs game" id="s7-b" style="left:120px;top:320px;width:840px;height:230px;">
-    <div class="console">360</div><div class="gtxt"><b>Sonic Unleashed</b><span>Unleashed Recompiled · 2025</span></div></div>
-''')
-tw("from", "#s7-a", {"rotationX": -95, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.75, "ease": "expo.out"}, at(s, 2) - 0.3)
-tw("from", "#s7-b", {"rotationX": -95, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.75, "ease": "expo.out"}, at(s, 8) - 0.3)
-
-# s8: tres "monedas" que giran al entrar
-s = "s8"
-a, b = SC[s]
-scene(s, f'''
-  <div class="card badge abs" id="s8-a" style="left:120px;top:50px;width:400px;height:220px;"><b>16:9</b><span>panorámica</span></div>
-  <div class="card badge hot abs" id="s8-b" style="left:560px;top:130px;width:400px;height:220px;"><b>+FPS</b><span>más fluido</span></div>
-  <div class="card badge abs" id="s8-c" style="left:290px;top:370px;width:500px;height:180px;"><b>MODS</b></div>
-''')
-tw("from", "#s8-a", {"rotationY": -360, "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, at(s, 1) - 0.25)
-tw("from", "#s8-b", {"rotationY": 360, "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, at(s, 4) - 0.3)
-tw("from", "#s8-c", {"rotationX": 360, "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, at(s, 6) - 0.45)
-
-# s9: calendario con hojas que pasan en 3D sobre la bisagra superior
-s = "s9"
-a, b = SC[s]
-months = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL"]
-pages = "".join(f'<div class="page" data-layout-allow-overlap data-layout-allow-occlusion id="s9-p{i}" style="z-index:{20 - i}">'
-                f'<b>{m}</b><span>2024</span></div>' for i, m in enumerate(months))
-scene(s, f'''
-  <div class="abs" id="s9-cal" style="left:300px;top:20px;width:480px;height:530px;">
-    <div class="calhead"><i></i><i></i></div>
-    <div class="pages">{pages}</div>
-  </div>
-''')
-tw("from", "#s9-cal", {"rotationX": 60, "z": -200, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
-for i in range(len(months) - 1):
-    tw("to", f"#s9-p{i}", {"rotationX": 180, "duration": 0.5, "ease": "power2.inOut"}, a + 0.6 + i * 0.36)
-
-# s10: terminal del asistente IA escribiendo
-s = "s10"
-a, b = SC[s]
-code = ["// func_80041A20", "void func_80041A20(ctx) {", "  t0 = MEM_W(ctx->a0);", "  t0 += 1;", "  MEM_W(ctx->a0) = t0;", "}"]
-lines = "".join(f'<div class="code-l type" id="s10-l{i}">{c}</div>' for i, c in enumerate(code))
-scene(s, f'''
-  <div class="card abs" id="s10-chat" style="left:110px;top:30px;width:860px;height:520px;">
-    <div class="ai-head"><span class="dot" id="s10-dot"></span>Asistente de código · IA</div>
-    <div style="padding:14px 6px">{lines}</div>
-    <div class="meter" style="left:34px;bottom:34px;width:786px"><div class="fill" id="s10-fill"></div></div>
-  </div>
-''')
-tw("fromTo", "#s10-chat", {"rotationX": 24, "z": -160, "opacity": 0}, a, {"rotationX": 12, "z": 0, "opacity": 1, "duration": 0.7, "ease": "expo.out"})
-tw("to", "#s10-chat", {"rotationX": 4, "duration": b - a - 0.7, "ease": "sine.inOut"}, a + 0.7)
-for i in range(len(code)):
-    tw("fromTo", f"#s10-l{i}", {"clipPath": "inset(0 100% 0 0)"}, at(s, 2) + i * 0.34,
-       {"clipPath": "inset(0 0% 0 0)", "duration": 0.3, "ease": "none"})
-tw("to", "#s10-dot", {"opacity": 0.25, "duration": 0.3, "yoyo": True, "repeat": 7, "ease": "sine.inOut"}, a + 0.4)
-tw("fromTo", "#s10-fill", {"scaleX": 0}, at(s, 12) - 0.7, {"scaleX": 1, "duration": 1.5, "ease": "power3.inOut"})
-
-# s11: la comunidad dividida
-s = "s11"
-a, b = SC[s]
-scene(s, f'''
-  <div class="card abs bubble" id="s11-a" style="left:110px;top:40px;width:560px;height:210px;">
-    <div class="abs" style="left:28px;top:50px">{THUMB.format(s=104, c="var(--neon)")}</div><b style="left:160px">¡Qué pasada de port!</b></div>
-  <div class="card abs bubble hot" id="s11-b" style="left:390px;top:320px;width:580px;height:210px;">
-    <div class="abs" style="left:28px;top:50px;transform:scaleY(-1)">{THUMB.format(s=104, c="#FF3B6B")}</div><b style="left:160px">“No AI code is used”</b></div>
-  <svg class="abs" id="s11-crack" viewBox="0 0 400 60" style="left:340px;top:258px;width:400px"><path d="M0 30 L60 10 L110 46 L170 14 L230 50 L290 8 L350 40 L400 22" fill="none" stroke="#FF3B6B" stroke-width="8" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
-''')
-tw("from", "#s11-a", {"rotationY": -80, "transformOrigin": "0% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
-tw("to", "#s11-a", {"rotationY": 14, "duration": 1.2, "ease": "sine.inOut"}, at(s, 6))
-tw("to", "#s11-crack path", {"attr": {"stroke-dashoffset": 0}, "duration": 0.4, "ease": "power2.out"}, at(s, 6) - 0.35)
-tw("from", "#s11-b", {"rotationY": 80, "transformOrigin": "100% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, at(s, 6) - 0.15)
-
-# s12: tu propia copia
-s = "s12"
-a, b = SC[s]
-scene(s, f'''
-  {cart3d("s12-cart", "left:400px;top:30px;width:280px;height:340px;", "TU JUEGO")}
-  <div class="abs" id="s12-check" style="left:640px;top:10px">{CHECK.format(s=120)}</div>
-  <div class="tag abs" id="s12-tag" style="left:300px;top:450px;">El port no incluye el juego</div>
-''')
-tw("fromTo", "#s12-cart", {"rotationY": 40, "rotationX": 6, "opacity": 0, "z": -200}, a,
-   {"rotationY": -20, "rotationX": -4, "opacity": 1, "z": 0, "duration": b - a, "ease": "power2.out"})
-tw("from", "#s12-check", {"scale": 0, "rotationY": -180, "duration": 0.55, "ease": "back.out(2)"}, at(s, 3) - 0.15)
-tw("from", "#s12-tag", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.6, "ease": "expo.out"}, at(s, 2))
-
-# s13: comentarios
-s = "s13"
-a, b = SC[s]
-wishes = ["Metroid Prime", "GTA San Andreas", "Mario Kart 64"]
-bubbles = "".join(f'<div class="wish" id="s13-w{i}"><span class="av"></span>{w}</div>' for i, w in enumerate(wishes))
-scene(s, f'''
-  <div class="card abs" id="s13-box" style="left:110px;top:20px;width:860px;height:530px;">
-    <b class="mini">COMENTARIOS</b>
-    <div class="input"><span id="s13-type">¿Cuál quieres nativo?</span><i class="caret" id="s13-caret"></i></div>
-    {bubbles}
-  </div>
-''')
-tw("from", "#s13-box", {"rotationY": -70, "z": -200, "opacity": 0, "duration": 0.75, "ease": "expo.out"}, a)
-tw("fromTo", "#s13-type", {"clipPath": "inset(0 100% 0 0)"}, a + 0.4, {"clipPath": "inset(0 0% 0 0)", "duration": 1.0, "ease": "none"})
-tw("to", "#s13-caret", {"opacity": 0, "duration": 0.4, "yoyo": True, "repeat": 5, "ease": "steps(1)"}, a + 1.5)
-for i in range(3):
-    tw("from", f"#s13-w{i}", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, at(s, 7) + i * 0.32)
+for s_, a, b in scenes:
+    HTML[s_["id"]] = getattr(escenas, "v_" + s_["vis"])(s_["id"], s_.get("p", {}), a, b)
 
 # ---------- montaje de escenas: entrada y salida 3D + órbita lenta de cámara ----------
 scene_blocks = []
@@ -504,6 +298,7 @@ html = f'''<!doctype html>
   .cap .ci {{ position:absolute; left:135px; top:300px; width:760px; font-size:58px; font-weight:800; line-height:1.16; color:var(--wait); }}
   .w {{ display:inline-block; }}
   .w.k {{ text-shadow:0 0 18px rgba(57,255,136,0.45); }}
+{escenas.CSS.replace('{{', '{').replace('}}', '}')}
 </style>
 </head>
 <body>

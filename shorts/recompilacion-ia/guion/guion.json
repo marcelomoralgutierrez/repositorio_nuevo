@@ -2,35 +2,161 @@
  {
   "id": "s1",
   "pose": "senala-arriba",
-  "texto": "Hay juegos de consola que ya funcionan en PC sin emulador.",
+  "texto": "Hay juegos de consola que ya funcionan en PC, sin emulador.",
   "voz": "Hay juegos de consola que ya funcionan en pecé, sin emulador.",
   "clave": [
-   "PC",
+   "PC,",
    "sin",
    "emulador."
-  ]
+  ],
+  "vis": "hook",
+  "p": {}
  },
  {
   "id": "s2",
   "pose": "emocionado",
-  "texto": "Y la IA lo está acelerando todo. Te explico cómo.",
-  "voz": "Y la i a lo está acelerando todo. Te explico cómo.",
+  "texto": "Y la inteligencia artificial lo está acelerando todo. Hoy te lo explico a fondo.",
+  "voz": "Y la inteligencia artificial lo está acelerando todo. Hoy te lo explico a fondo.",
   "clave": [
-   "IA",
+   "inteligencia",
+   "artificial",
    "acelerando"
-  ]
+  ],
+  "vis": "cube",
+  "p": {
+   "label": "IA",
+   "side": "VELOCIDAD"
+  }
  },
  {
   "id": "s3",
+  "pose": "piensa",
+  "texto": "Primero: ¿por qué un juego de consola no funciona en tu PC?",
+  "voz": "Primero: ¿por qué un juego de consola no funciona en tu pecé?",
+  "clave": [
+   "¿por",
+   "qué"
+  ],
+  "vis": "question",
+  "p": {
+   "text": "¿POR QUÉ?"
+  }
+ },
+ {
+  "id": "s4",
+  "pose": "explica",
+  "texto": "Porque está compilado para otro procesador.",
+  "voz": "Porque está compilado para otro procesador.",
+  "clave": [
+   "otro",
+   "procesador."
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "CONSOLA",
+   "r": "TU PC",
+   "mid": "≠"
+  }
+ },
+ {
+  "id": "s5",
+  "pose": "senala-lado",
+  "texto": "La Nintendo 64 usaba un chip MIPS a 93,75 megahercios.",
+  "voz": "La Nintendo sesenta y cuatro usaba un chip Mips, a noventa y tres coma setenta y cinco megahercios.",
+  "clave": [
+   "MIPS",
+   "93,75",
+   "megahercios."
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "MIPS R4300i",
+   "spec": "93,75 MHz",
+   "tag": "NINTENDO 64"
+  }
+ },
+ {
+  "id": "s6",
+  "pose": "explica",
+  "texto": "La Xbox 360, un PowerPC de tres núcleos.",
+  "voz": "La Equis box trescientos sesenta, un Pauer pe ce de tres núcleos.",
+  "clave": [
+   "PowerPC",
+   "tres",
+   "núcleos."
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "PowerPC Xenon",
+   "spec": "3 núcleos · 3,2 GHz",
+   "tag": "XBOX 360"
+  }
+ },
+ {
+  "id": "s7",
+  "pose": "encoge",
+  "texto": "Y tu PC habla otro idioma: x86.",
+  "voz": "Y tu pecé habla otro idioma: equis ochenta y seis.",
+  "clave": [
+   "otro",
+   "idioma:",
+   "x86."
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "x86-64",
+   "spec": "Intel · AMD",
+   "tag": "TU PC"
+  }
+ },
+ {
+  "id": "s8",
+  "pose": "sorpresa",
+  "texto": "Es como si el juego estuviera escrito en japonés y tu PC solo leyera español.",
+  "voz": "Es como si el juego estuviera escrito en japonés, y tu pecé solo leyera español.",
+  "clave": [
+   "japonés",
+   "español."
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "JAPONÉS",
+   "r": "ESPAÑOL",
+   "mid": "≠",
+   "sub": "MIPS ≠ x86"
+  }
+ },
+ {
+  "id": "s9",
+  "pose": "senala-arriba",
+  "texto": "Ahí entra el emulador.",
+  "voz": "Ahí entra el emulador.",
+  "clave": [
+   "emulador."
+  ],
+  "vis": "title",
+  "p": {
+   "text": "EL EMULADOR",
+   "kicker": "SOLUCIÓN 1"
+  }
+ },
+ {
+  "id": "s10",
   "pose": "explica",
   "texto": "Un emulador finge ser la consola mientras juegas.",
   "voz": "Un emulador finge ser la consola, mientras juegas.",
   "clave": [
    "finge"
-  ]
+  ],
+  "vis": "window",
+  "p": {
+   "title": "emulador",
+   "inner": "CONSOLA FALSA",
+   "tag": "EMULADOR"
+  }
  },
  {
-  "id": "s4",
+  "id": "s11",
   "pose": "encoge",
   "texto": "Traduce cada instrucción en tiempo real, y eso cuesta potencia.",
   "voz": "Traduce cada instrucción en tiempo real, y eso cuesta potencia.",
@@ -38,105 +164,486 @@
    "tiempo",
    "real,",
    "potencia."
-  ]
- },
- {
-  "id": "s5",
-  "pose": "senala-lado",
-  "texto": "La recompilación estática hace esa traducción una sola vez, antes de jugar.",
-  "voz": "La recompilación estática hace esa traducción una sola vez, antes de jugar.",
-  "clave": [
-   "recompilación",
-   "estática",
-   "una",
-   "sola",
-   "vez,"
-  ]
- },
- {
-  "id": "s6",
-  "pose": "explica",
-  "texto": "Convierte el código del juego en código C, y tu PC lo compila como un programa nativo.",
-  "voz": "Convierte el código del juego en código C, y tu pecé lo compila como un programa nativo.",
-  "clave": [
-   "código",
-   "C,",
-   "nativo."
-  ]
- },
- {
-  "id": "s7",
-  "pose": "sorpresa",
-  "texto": "Así salieron Majora's Mask, de Nintendo 64, y Sonic Unleashed, de Xbox 360.",
-  "voz": "Así salieron Mayoras Mask, de Nintendo sesenta y cuatro, y Sónic Anlíshd, de Equis box trescientos sesenta.",
-  "clave": [
-   "Majora's",
-   "Mask,",
-   "Sonic",
-   "Unleashed,"
-  ]
- },
- {
-  "id": "s8",
-  "pose": "vamos",
-  "texto": "Con pantalla panorámica, más FPS y mods.",
-  "voz": "Con pantalla panorámica, más efe pe ese, y mods.",
-  "clave": [
-   "panorámica,",
-   "FPS",
-   "mods."
-  ]
- },
- {
-  "id": "s9",
-  "pose": "facepalm",
-  "texto": "Antes, cada port costaba meses de trabajo manual.",
-  "voz": "Antes, cada port costaba meses de trabajo manual.",
-  "clave": [
-   "meses"
-  ]
- },
- {
-  "id": "s10",
-  "pose": "emocionado",
-  "texto": "Ahora, asistentes de código con IA ayudan a entender y reescribir ese código mucho más rápido.",
-  "voz": "Ahora, asistentes de código con i a ayudan a entender y reescribir ese código mucho más rápido.",
-  "clave": [
-   "IA",
-   "mucho",
-   "más",
-   "rápido."
-  ]
- },
- {
-  "id": "s11",
-  "pose": "para",
-  "texto": "Pero ojo: parte de la comunidad rechaza los ports hechos con IA.",
-  "voz": "Pero ojo: parte de la comunidad... rechaza los ports hechos con i a.",
-  "clave": [
-   "ojo:",
-   "rechaza"
-  ]
+  ],
+  "vis": "code2",
+  "p": {}
  },
  {
   "id": "s12",
-  "pose": "senala-arriba",
-  "texto": "Y siempre necesitas tu propia copia del juego.",
-  "voz": "Y siempre necesitas tu propia copia del juego.",
+  "pose": "explica",
+  "texto": "Los mejores traducen bloques de código al vuelo y los guardan para reutilizarlos.",
+  "voz": "Los mejores traducen bloques de código al vuelo y los guardan para reutilizarlos.",
   "clave": [
-   "tu",
-   "propia",
-   "copia"
-  ]
+   "bloques",
+   "al",
+   "vuelo"
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "BLOQUE",
+    "TRADUCIR",
+    "CACHÉ"
+   ],
+   "kicker": "RECOMPILACIÓN DINÁMICA"
+  }
  },
  {
   "id": "s13",
+  "pose": "encoge",
+  "texto": "Pero también tienen que imitar la gráfica, el sonido y los tiempos exactos de la consola.",
+  "voz": "Pero también tienen que imitar la gráfica, el sonido y los tiempos exactos de la consola.",
+  "clave": [
+   "gráfica,",
+   "sonido",
+   "tiempos"
+  ],
+  "vis": "checklist",
+  "p": {
+   "items": [
+    "Gráfica",
+    "Sonido",
+    "Tiempos exactos"
+   ],
+   "mark": "!"
+  }
+ },
+ {
+  "id": "s14",
+  "pose": "facepalm",
+  "texto": "Por eso a veces va a tirones, incluso con juegos de hace veinte años.",
+  "voz": "Por eso a veces va a tirones, incluso con juegos de hace veinte años.",
+  "clave": [
+   "tirones,",
+   "veinte",
+   "años."
+  ],
+  "vis": "lag",
+  "p": {
+   "num": "20",
+   "unit": "AÑOS"
+  }
+ },
+ {
+  "id": "s15",
+  "pose": "senala-lado",
+  "texto": "La recompilación estática cambia el enfoque.",
+  "voz": "La recompilación estática cambia el enfoque.",
+  "clave": [
+   "recompilación",
+   "estática"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "RECOMPILACIÓN ESTÁTICA",
+   "kicker": "SOLUCIÓN 2"
+  }
+ },
+ {
+  "id": "s16",
+  "pose": "senala-arriba",
+  "texto": "Hace la traducción una sola vez, antes de jugar.",
+  "voz": "Hace la traducción una sola vez, antes de jugar.",
+  "clave": [
+   "una",
+   "sola",
+   "vez,"
+  ],
+  "vis": "progress",
+  "p": {
+   "label": "TRADUCCIÓN",
+   "stamp": "1 SOLA VEZ"
+  }
+ },
+ {
+  "id": "s17",
+  "pose": "explica",
+  "texto": "Coge el ejecutable del juego y lo convierte en código C.",
+  "voz": "Coge el ejecutable del juego, y lo convierte en código C.",
+  "clave": [
+   "ejecutable",
+   "código",
+   "C."
+  ],
+  "vis": "carousel",
+  "p": {}
+ },
+ {
+  "id": "s18",
+  "pose": "emocionado",
+  "texto": "Después, un compilador normal lo transforma en un programa nativo para tu PC.",
+  "voz": "Después, un compilador normal lo transforma en un programa nativo para tu pecé.",
+  "clave": [
+   "compilador",
+   "nativo"
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "CÓDIGO C",
+    "COMPILADOR",
+    "JUEGO.EXE"
+   ],
+   "kicker": "ANTES DE JUGAR"
+  }
+ },
+ {
+  "id": "s19",
+  "pose": "para",
+  "texto": "Pero traducir el código no es suficiente.",
+  "voz": "Pero traducir el código no es suficiente.",
+  "clave": [
+   "no",
+   "es",
+   "suficiente."
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "NO BASTA",
+   "sub": "solo con el código"
+  }
+ },
+ {
+  "id": "s20",
+  "pose": "piensa",
+  "texto": "El juego espera hablar con la consola: su sistema, su mando y su chip gráfico.",
+  "voz": "El juego espera hablar con la consola: su sistema, su mando, y su chip gráfico.",
+  "clave": [
+   "sistema,",
+   "mando",
+   "gráfico."
+  ],
+  "vis": "stack",
+  "p": {
+   "layers": [
+    "JUEGO",
+    "SISTEMA",
+    "MANDO",
+    "CHIP GRÁFICO"
+   ],
+   "swap": false
+  }
+ },
+ {
+  "id": "s21",
+  "pose": "explica",
+  "texto": "Así que hace falta una capa que lo sustituye todo por piezas de PC.",
+  "voz": "Así que hace falta una capa, que lo sustituye todo por piezas de pecé.",
+  "clave": [
+   "capa",
+   "piezas",
+   "PC."
+  ],
+  "vis": "stack",
+  "p": {
+   "layers": [
+    "JUEGO",
+    "CAPA DE PC",
+    "WINDOWS · LINUX",
+    "TU GRÁFICA"
+   ],
+   "swap": true
+  }
+ },
+ {
+  "id": "s22",
+  "pose": "senala-lado",
+  "texto": "En Nintendo 64, los gráficos los dibuja un renderizador moderno llamado RT64.",
+  "voz": "En Nintendo sesenta y cuatro, los gráficos los dibuja un renderizador moderno, llamado erre te sesenta y cuatro.",
+  "clave": [
+   "renderizador",
+   "RT64."
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "RT64",
+   "spec": "renderizador moderno",
+   "tag": "GRÁFICOS N64"
+  }
+ },
+ {
+  "id": "s23",
+  "pose": "sorpresa",
+  "texto": "Así nació Majora's Mask Recompiled, en 2024.",
+  "voz": "Así nació Mayoras Mask Ricompáild, en dos mil veinticuatro.",
+  "clave": [
+   "Majora's",
+   "Mask",
+   "Recompiled,"
+  ],
+  "vis": "game",
+  "p": {
+   "c": "N64",
+   "t": "Majora's Mask",
+   "sub": "Zelda 64: Recompiled · 2024"
+  }
+ },
+ {
+  "id": "s24",
+  "pose": "sorpresa",
+  "texto": "Y en 2025 llegó Sonic Unleashed Recompiled, de Xbox 360.",
+  "voz": "Y en dos mil veinticinco llegó Sónic Anlíshd Ricompáild, de Equis box trescientos sesenta.",
+  "clave": [
+   "Sonic",
+   "Unleashed"
+  ],
+  "vis": "game",
+  "p": {
+   "c": "360",
+   "t": "Sonic Unleashed",
+   "sub": "Unleashed Recompiled · 2025"
+  }
+ },
+ {
+  "id": "s25",
+  "pose": "vamos",
+  "texto": "Pantalla panorámica, muchos más FPS, menos retraso y mods.",
+  "voz": "Pantalla panorámica, muchos más efe pe ese, menos retraso, y mods.",
+  "clave": [
+   "panorámica,",
+   "FPS,",
+   "retraso",
+   "mods."
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "16:9",
+     "panorámica"
+    ],
+    [
+     "+FPS",
+     "más fluido"
+    ],
+    [
+     "-LAG",
+     "menos retraso"
+    ],
+    [
+     "MODS",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s26",
+  "pose": "para",
+  "texto": "Ojo: esto no es lo mismo que una decompilación.",
+  "voz": "Ojo: esto no es lo mismo que una decompilación.",
+  "clave": [
+   "decompilación."
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "RECOMPILAR",
+   "r": "DECOMPILAR",
+   "mid": "≠"
+  }
+ },
+ {
+  "id": "s27",
+  "pose": "facepalm",
+  "texto": "Decompilar es reescribir el juego a mano en código legible, y puede llevar años.",
+  "voz": "Decompilar es reescribir el juego a mano, en código legible, y puede llevar años.",
+  "clave": [
+   "a",
+   "mano",
+   "años."
+  ],
+  "vis": "calendar",
+  "p": {
+   "pages": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "sub": "AÑOS"
+  }
+ },
+ {
+  "id": "s28",
+  "pose": "emocionado",
+  "texto": "Recompilar es automático: el código no es bonito, pero funciona.",
+  "voz": "Recompilar es automático: el código no es bonito, pero funciona.",
+  "clave": [
+   "automático:",
+   "funciona."
+  ],
+  "vis": "uglycode",
+  "p": {}
+ },
+ {
+  "id": "s29",
+  "pose": "facepalm",
+  "texto": "Aun así, cada port necesitaba meses de trabajo manual.",
+  "voz": "Aun así, cada port necesitaba meses de trabajo manual.",
+  "clave": [
+   "meses"
+  ],
+  "vis": "calendar",
+  "p": {
+   "pages": [
+    "ENE",
+    "FEB",
+    "MAR",
+    "ABR",
+    "MAY",
+    "JUN",
+    "JUL"
+   ],
+   "sub": "2025"
+  }
+ },
+ {
+  "id": "s30",
+  "pose": "senala-arriba",
+  "texto": "Aquí entra la inteligencia artificial.",
+  "voz": "Aquí entra la inteligencia artificial.",
+  "clave": [
+   "inteligencia",
+   "artificial."
+  ],
+  "vis": "cube",
+  "p": {
+   "label": "IA",
+   "side": ""
+  }
+ },
+ {
+  "id": "s31",
+  "pose": "emocionado",
+  "texto": "Los asistentes de código ayudan a encontrar funciones, escribir esa capa y cazar errores mucho más rápido.",
+  "voz": "Los asistentes de código ayudan a encontrar funciones, escribir esa capa y cazar errores mucho más rápido.",
+  "clave": [
+   "funciones,",
+   "capa",
+   "errores",
+   "rápido."
+  ],
+  "vis": "terminal",
+  "p": {}
+ },
+ {
+  "id": "s32",
+  "pose": "vamos",
+  "texto": "Y en 2026 están saliendo más ports de este tipo que nunca.",
+  "voz": "Y en dos mil veintiséis, están saliendo más ports de este tipo que nunca.",
+  "clave": [
+   "más",
+   "que",
+   "nunca."
+  ],
+  "vis": "bars",
+  "p": {
+   "label": "PORTS"
+  }
+ },
+ {
+  "id": "s33",
+  "pose": "encoge",
+  "texto": "Pero no todo el mundo lo celebra.",
+  "voz": "Pero no todo el mundo lo celebra.",
+  "clave": [
+   "no",
+   "todo"
+  ],
+  "vis": "split",
+  "p": {
+   "phase": 1
+  }
+ },
+ {
+  "id": "s34",
+  "pose": "para",
+  "texto": "Parte de la comunidad rechaza los ports hechos con inteligencia artificial, por calidad y por dudas legales.",
+  "voz": "Parte de la comunidad rechaza los ports hechos con inteligencia artificial... por calidad, y por dudas legales.",
+  "clave": [
+   "rechaza",
+   "calidad",
+   "legales."
+  ],
+  "vis": "split",
+  "p": {
+   "phase": 2
+  }
+ },
+ {
+  "id": "s35",
+  "pose": "explica",
+  "texto": "Y algunas herramientas de inteligencia artificial ya se niegan a recrear juegos con derechos de autor.",
+  "voz": "Y algunas herramientas de inteligencia artificial ya se niegan a recrear juegos con derechos de autor.",
+  "clave": [
+   "se",
+   "niegan",
+   "derechos"
+  ],
+  "vis": "shield",
+  "p": {
+   "text": "© PROTEGIDO"
+  }
+ },
+ {
+  "id": "s36",
+  "pose": "senala-arriba",
+  "texto": "Lo importante: estos ports no incluyen el juego. Necesitas tu propia copia.",
+  "voz": "Lo importante: estos ports no incluyen el juego. Necesitas tu propia copia.",
+  "clave": [
+   "no",
+   "incluyen",
+   "propia",
+   "copia."
+  ],
+  "vis": "cart",
+  "p": {}
+ },
+ {
+  "id": "s37",
+  "pose": "piensa",
+  "texto": "Y no todos los juegos se pueden recompilar fácilmente: cada uno tiene sus trucos.",
+  "voz": "Y no todos los juegos se pueden recompilar fácilmente: cada uno tiene sus trucos.",
+  "clave": [
+   "no",
+   "todos",
+   "trucos."
+  ],
+  "vis": "checklist",
+  "p": {
+   "items": [
+    "Código que se modifica",
+    "Saltos indirectos",
+    "Hardware raro"
+   ],
+   "mark": "?"
+  }
+ },
+ {
+  "id": "s38",
+  "pose": "emocionado",
+  "texto": "Aun así, ya hay proyectos experimentales para otras consolas.",
+  "voz": "Aun así, ya hay proyectos experimentales para otras consolas.",
+  "clave": [
+   "experimentales",
+   "otras",
+   "consolas."
+  ],
+  "vis": "next",
+  "p": {}
+ },
+ {
+  "id": "s39",
   "pose": "saluda",
-  "texto": "¿Qué juego quieres ver nativo en PC? Te leo en comentarios.",
-  "voz": "¿Qué juego quieres ver nativo en pecé? Te leo en comentarios.",
+  "texto": "¿Qué juego te gustaría ver nativo en PC? Te leo en comentarios.",
+  "voz": "¿Qué juego te gustaría ver nativo en pecé? Te leo en comentarios.",
   "clave": [
    "nativo",
    "comentarios."
-  ]
+  ],
+  "vis": "comments",
+  "p": {}
  }
 ]
