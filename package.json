@@ -1,0 +1,31 @@
+{
+  "name": "repositorio-nuevo",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts HolaMundo out/hola.mp4",
+    "typecheck": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcelomoralgutierrez/repositorio_nuevo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marcelomoralgutierrez/repositorio_nuevo/issues"
+  },
+  "homepage": "https://github.com/marcelomoralgutierrez/repositorio_nuevo#readme",
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.32",
+    "typescript": "7.0.2"
+  }
+}
