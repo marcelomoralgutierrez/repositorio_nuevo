@@ -1,0 +1,692 @@
+[
+ {
+  "id": "s1",
+  "pose": "sorpresa+",
+  "texto": "Montar un PC en 2026 cuesta muchísimo más que hace un año.",
+  "voz": "Montar un pecé en dos mil veintiséis cuesta muchísimo más que hace un año.",
+  "clave": [
+   "2026",
+   "muchísimo",
+   "más"
+  ],
+  "vis": "pricehook",
+  "p": {}
+ },
+ {
+  "id": "s2",
+  "pose": "explica",
+  "texto": "Hoy te enseño cómo sacar el máximo rendimiento por cada euro.",
+  "voz": "Hoy te enseño cómo sacar el máximo rendimiento por cada euro.",
+  "clave": [
+   "máximo",
+   "rendimiento",
+   "euro."
+  ],
+  "vis": "title",
+  "p": {
+   "text": "CADA EURO CUENTA",
+   "kicker": "GUÍA CALIDAD-PRECIO 2026"
+  }
+ },
+ {
+  "id": "s3",
+  "pose": "piensa",
+  "texto": "Pero primero: ¿por qué está todo tan caro?",
+  "voz": "Pero primero: ¿por qué está todo tan caro?",
+  "clave": [
+   "¿por",
+   "qué"
+  ],
+  "vis": "question",
+  "p": {
+   "text": "¿POR QUÉ?"
+  }
+ },
+ {
+  "id": "s4",
+  "pose": "explica",
+  "texto": "La culpa es de la inteligencia artificial.",
+  "voz": "La culpa es de la inteligencia artificial.",
+  "clave": [
+   "inteligencia",
+   "artificial."
+  ],
+  "vis": "cube",
+  "p": {
+   "label": "IA",
+   "side": ""
+  }
+ },
+ {
+  "id": "s5",
+  "pose": "senala-lado",
+  "texto": "Los centros de datos de inteligencia artificial están comprando memoria en cantidades enormes.",
+  "voz": "Los centros de datos de inteligencia artificial están comprando memoria en cantidades enormes.",
+  "clave": [
+   "centros",
+   "datos",
+   "memoria",
+   "enormes."
+  ],
+  "vis": "datacenter",
+  "p": {}
+ },
+ {
+  "id": "s6",
+  "pose": "encoge",
+  "texto": "Y los fabricantes priorizan esos pedidos antes que los nuestros.",
+  "voz": "Y los fabricantes priorizan esos pedidos antes que los nuestros.",
+  "clave": [
+   "priorizan",
+   "nuestros."
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "FÁBRICA",
+    "CENTROS IA",
+    "TU PC"
+   ],
+   "kicker": "PRIORIDAD DE PEDIDOS",
+   "at": [
+    2,
+    4,
+    9
+   ]
+  }
+ },
+ {
+  "id": "s7",
+  "pose": "sorpresa",
+  "texto": "Resultado: 32 GB de RAM DDR5 costaban unos 100 € en 2025.",
+  "voz": "Resultado: treinta y dos gigas de RAM de de erre cinco costaban unos cien euros en dos mil veinticinco.",
+  "clave": [
+   "32",
+   "GB",
+   "100",
+   "€"
+  ],
+  "vis": "pricechart",
+  "p": {
+   "item": "RAM DDR5 · 32 GB",
+   "old": "~100 €",
+   "oldlbl": "2025",
+   "new": "450–650 €",
+   "newlbl": "HOY",
+   "phase": 1
+  }
+ },
+ {
+  "id": "s8",
+  "pose": "facepalm+",
+  "texto": "Hoy, en tiendas españolas, cuestan entre 450 y 650 €.",
+  "voz": "Hoy, en tiendas españolas, cuestan entre cuatrocientos cincuenta y seiscientos cincuenta euros.",
+  "clave": [
+   "450",
+   "650"
+  ],
+  "vis": "pricechart",
+  "p": {
+   "item": "RAM DDR5 · 32 GB",
+   "old": "~100 €",
+   "oldlbl": "2025",
+   "new": "450–650 €",
+   "newlbl": "HOY",
+   "phase": 2
+  }
+ },
+ {
+  "id": "s9",
+  "pose": "encoge",
+  "texto": "Y las gráficas también: la RX 9060 XT de 16 GB salió por unos 400 €.",
+  "voz": "Y las gráficas también: la erre equis noventa sesenta equis te, de dieciséis gigas, salió por unos cuatrocientos euros.",
+  "clave": [
+   "gráficas",
+   "400"
+  ],
+  "vis": "pricechart",
+  "p": {
+   "item": "RX 9060 XT · 16 GB",
+   "old": "~400 €",
+   "oldlbl": "LANZAMIENTO",
+   "new": "700–800 €",
+   "newlbl": "HOY",
+   "phase": 1
+  }
+ },
+ {
+  "id": "s10",
+  "pose": "sorpresa+",
+  "texto": "Y ahora, nueva, ronda los 700 u 800 €.",
+  "voz": "Y ahora, nueva, ronda los setecientos u ochocientos euros.",
+  "clave": [
+   "700",
+   "800"
+  ],
+  "vis": "pricechart",
+  "p": {
+   "item": "RX 9060 XT · 16 GB",
+   "old": "~400 €",
+   "oldlbl": "LANZAMIENTO",
+   "new": "700–800 €",
+   "newlbl": "HOY",
+   "phase": 2
+  }
+ },
+ {
+  "id": "s11",
+  "pose": "para",
+  "texto": "Así que la clave es no tirar el dinero. Vamos con las reglas.",
+  "voz": "Así que la clave es no tirar el dinero. Vamos con las reglas.",
+  "clave": [
+   "no",
+   "tirar",
+   "reglas."
+  ],
+  "vis": "title",
+  "p": {
+   "text": "NO TIRES EL DINERO",
+   "kicker": "5 REGLAS"
+  }
+ },
+ {
+  "id": "s12",
+  "pose": "senala-arriba",
+  "texto": "Regla uno: si es para jugar, la tarjeta gráfica es lo más importante.",
+  "voz": "Regla uno: si es para jugar, la tarjeta gráfica es lo más importante.",
+  "clave": [
+   "Regla",
+   "uno:",
+   "tarjeta",
+   "gráfica"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "LA GRÁFICA MANDA",
+   "kicker": "REGLA 1"
+  }
+ },
+ {
+  "id": "s13",
+  "pose": "explica",
+  "texto": "Dedícale alrededor del cuarenta por ciento del presupuesto.",
+  "voz": "Dedícale alrededor del cuarenta por ciento del presupuesto.",
+  "clave": [
+   "cuarenta",
+   "ciento"
+  ],
+  "vis": "budget",
+  "p": {}
+ },
+ {
+  "id": "s14",
+  "pose": "senala-arriba",
+  "texto": "Regla dos: no necesitas el procesador más caro.",
+  "voz": "Regla dos: no necesitas el procesador más caro.",
+  "clave": [
+   "Regla",
+   "dos:",
+   "procesador"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "CPU SUFICIENTE",
+   "kicker": "REGLA 2"
+  }
+ },
+ {
+  "id": "s15",
+  "pose": "explica",
+  "texto": "Un Ryzen 5 7500F o un 9600X mueven prácticamente cualquier juego.",
+  "voz": "Un Raizen cinco siete mil quinientos efe, o un nueve mil seiscientos equis, mueven prácticamente cualquier juego.",
+  "clave": [
+   "7500F",
+   "9600X"
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "Ryzen 5 7500F",
+   "spec": "6 núcleos · AM5",
+   "tag": "CPU"
+  }
+ },
+ {
+  "id": "s16",
+  "pose": "vamos",
+  "texto": "El 7500F es el que más rinde por cada euro.",
+  "voz": "El siete mil quinientos efe es el que más rinde por cada euro.",
+  "clave": [
+   "7500F",
+   "rinde",
+   "euro."
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "7500F",
+     "más FPS por €"
+    ],
+    [
+     "9600X",
+     "algo más rápido"
+    ],
+    [
+     "6",
+     "núcleos"
+    ],
+    [
+     "AM5",
+     "plataforma"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s17",
+  "pose": "senala-lado",
+  "texto": "Y como usan la plataforma AM5, en el futuro podrás cambiar solo el procesador.",
+  "voz": "Y como usan la plataforma a eme cinco, en el futuro podrás cambiar solo el procesador.",
+  "clave": [
+   "AM5,",
+   "procesador."
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "HOY",
+    "PLACA AM5",
+    "MAÑANA"
+   ],
+   "kicker": "ACTUALIZA SIN CAMBIAR TODO",
+   "at": [
+    3,
+    4,
+    10
+   ]
+  }
+ },
+ {
+  "id": "s18",
+  "pose": "senala-arriba",
+  "texto": "Regla tres: con la RAM por las nubes, no te pases.",
+  "voz": "Regla tres: con la RAM por las nubes, no te pases.",
+  "clave": [
+   "Regla",
+   "tres:",
+   "RAM"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "RAM JUSTA",
+   "kicker": "REGLA 3"
+  }
+ },
+ {
+  "id": "s19",
+  "pose": "explica",
+  "texto": "Dieciséis gigas, en dos módulos, bastan para la mayoría de juegos.",
+  "voz": "Dieciséis gigas, en dos módulos, bastan para la mayoría de juegos.",
+  "clave": [
+   "Dieciséis",
+   "dos",
+   "módulos,"
+  ],
+  "vis": "ram",
+  "p": {
+   "phase": 1
+  }
+ },
+ {
+  "id": "s20",
+  "pose": "emocionado",
+  "texto": "Y cuando bajen los precios, amplías a treinta y dos.",
+  "voz": "Y cuando bajen los precios, amplías a treinta y dos.",
+  "clave": [
+   "bajen",
+   "treinta",
+   "dos."
+  ],
+  "vis": "ram",
+  "p": {
+   "phase": 2
+  }
+ },
+ {
+  "id": "s21",
+  "pose": "senala-arriba",
+  "texto": "Regla cuatro: en la gráfica, busca dieciséis gigas de memoria.",
+  "voz": "Regla cuatro: en la gráfica, busca dieciséis gigas de memoria.",
+  "clave": [
+   "Regla",
+   "cuatro:",
+   "dieciséis"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "16 GB DE VRAM",
+   "kicker": "REGLA 4"
+  }
+ },
+ {
+  "id": "s22",
+  "pose": "encoge",
+  "texto": "Las de ocho gigas ya se quedan cortas en muchos juegos nuevos.",
+  "voz": "Las de ocho gigas ya se quedan cortas en muchos juegos nuevos.",
+  "clave": [
+   "ocho",
+   "cortas"
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "8 GB",
+   "sub": "se quedan cortos"
+  }
+ },
+ {
+  "id": "s23",
+  "pose": "explica",
+  "texto": "Ahora mismo, la RX 9060 XT de 16 GB es la opción más equilibrada.",
+  "voz": "Ahora mismo, la erre equis noventa sesenta equis te, de dieciséis gigas, es la opción más equilibrada.",
+  "clave": [
+   "equilibrada."
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "RX 9060 XT",
+   "spec": "16 GB GDDR6",
+   "tag": "MEJOR VALOR"
+  }
+ },
+ {
+  "id": "s24",
+  "pose": "para",
+  "texto": "La RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
+  "voz": "La erre te equis cincuenta sesenta te i, de dieciséis gigas, rinde algo más, pero suele costar bastante más.",
+  "clave": [
+   "algo",
+   "bastante"
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "RX 9060 XT",
+   "r": "RTX 5060 Ti",
+   "mid": "≈",
+   "sub": "+ rendimiento · ++ precio"
+  }
+ },
+ {
+  "id": "s25",
+  "pose": "senala-arriba",
+  "texto": "Regla cinco: mira reacondicionados con garantía.",
+  "voz": "Regla cinco: mira reacondicionados con garantía.",
+  "clave": [
+   "Regla",
+   "cinco:",
+   "reacondicionados"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "REACONDICIONADOS",
+   "kicker": "REGLA 5"
+  }
+ },
+ {
+  "id": "s26",
+  "pose": "emocionado",
+  "texto": "Una gráfica reacondicionada puede salir muchísimo más barata que una nueva.",
+  "voz": "Una gráfica reacondicionada puede salir muchísimo más barata que una nueva.",
+  "clave": [
+   "reacondicionada",
+   "muchísimo",
+   "barata"
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "✓",
+     "con garantía"
+    ],
+    [
+     "−€",
+     "más barata"
+    ],
+    [
+     "2ª",
+     "vida útil"
+    ],
+    [
+     "OJO",
+     "tienda fiable"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s27",
+  "pose": "piensa",
+  "texto": "Y compara siempre con PCs ya montados: a veces salen más baratos que por piezas.",
+  "voz": "Y compara siempre con pecés ya montados: a veces salen más baratos que por piezas.",
+  "clave": [
+   "compara",
+   "montados:",
+   "baratos"
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "POR PIEZAS",
+   "r": "PREMONTADO",
+   "mid": "?"
+  }
+ },
+ {
+  "id": "s28",
+  "pose": "vamos",
+  "texto": "Con todo esto, mi configuración calidad-precio sería esta.",
+  "voz": "Con todo esto, mi configuración calidad-precio sería esta.",
+  "clave": [
+   "configuración",
+   "calidad-precio"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "MI PC RECOMENDADO",
+   "kicker": "CALIDAD-PRECIO"
+  }
+ },
+ {
+  "id": "s29",
+  "pose": "explica",
+  "texto": "Procesador Ryzen 5 7500F, placa B650 y dieciséis gigas de DDR5.",
+  "voz": "Procesador Raizen cinco siete mil quinientos efe, placa be seiscientos cincuenta, y dieciséis gigas de de de erre cinco.",
+  "clave": [
+   "Ryzen",
+   "B650",
+   "DDR5."
+  ],
+  "vis": "build",
+  "p": {
+   "rows": [
+    [
+     "CPU",
+     "Ryzen 5 7500F"
+    ],
+    [
+     "PLACA",
+     "B650"
+    ],
+    [
+     "RAM",
+     "16 GB DDR5-6000 (2×8)"
+    ],
+    [
+     "GRÁFICA",
+     "RX 9060 XT 16 GB"
+    ],
+    [
+     "SSD",
+     "1 TB NVMe"
+    ],
+    [
+     "FUENTE",
+     "650 W 80+ Gold"
+    ]
+   ],
+   "show": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "s30",
+  "pose": "emocionado",
+  "texto": "Gráfica RX 9060 XT de 16 GB, un SSD de 1 TB y una fuente de 650 W de calidad.",
+  "voz": "Gráfica erre equis noventa sesenta equis te, de dieciséis gigas, un ese ese de de un tera, y una fuente de seiscientos cincuenta vatios de calidad.",
+  "clave": [
+   "Gráfica",
+   "SSD",
+   "fuente"
+  ],
+  "vis": "build",
+  "p": {
+   "rows": [
+    [
+     "CPU",
+     "Ryzen 5 7500F"
+    ],
+    [
+     "PLACA",
+     "B650"
+    ],
+    [
+     "RAM",
+     "16 GB DDR5-6000 (2×8)"
+    ],
+    [
+     "GRÁFICA",
+     "RX 9060 XT 16 GB"
+    ],
+    [
+     "SSD",
+     "1 TB NVMe"
+    ],
+    [
+     "FUENTE",
+     "650 W 80+ Gold"
+    ]
+   ],
+   "show": [
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "s31",
+  "pose": "vamos",
+  "texto": "Con él juegas muy bien en 1080p y con soltura en 1440p.",
+  "voz": "Con él juegas muy bien en mil ochenta pe, y con soltura en mil cuatrocientos cuarenta pe.",
+  "clave": [
+   "1080p",
+   "1440p."
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "1080p",
+     "muy bien"
+    ],
+    [
+     "1440p",
+     "con soltura"
+    ],
+    [
+     "AM5",
+     "ampliable"
+    ],
+    [
+     "16 GB",
+     "de VRAM"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s32",
+  "pose": "senala-arriba",
+  "texto": "Último consejo: en el Black Friday, no compres por impulso.",
+  "voz": "Último consejo: en el Blac Fráidei, no compres por impulso.",
+  "clave": [
+   "Black",
+   "Friday,",
+   "impulso."
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "OJO",
+   "sub": "no compres por impulso"
+  }
+ },
+ {
+  "id": "s33",
+  "pose": "explica",
+  "texto": "Mira el historial de precios: muchas ofertas no son tan buenas como parecen.",
+  "voz": "Mira el historial de precios: muchas ofertas no son tan buenas como parecen.",
+  "clave": [
+   "historial",
+   "ofertas"
+  ],
+  "vis": "history",
+  "p": {}
+ },
+ {
+  "id": "s34",
+  "pose": "para",
+  "texto": "Y recuerda: los precios cambian cada semana, así que compruébalos antes de comprar.",
+  "voz": "Y recuerda: los precios cambian cada semana, así que compruébalos antes de comprar.",
+  "clave": [
+   "cambian",
+   "compruébalos"
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "PRECIOS",
+   "sub": "aprox. en España · finales de nov. 2026"
+  }
+ },
+ {
+  "id": "s35",
+  "pose": "saluda",
+  "texto": "¿Cuál es tu presupuesto? Dímelo en comentarios y te ayudo a elegir.",
+  "voz": "¿Cuál es tu presupuesto? Dímelo en comentarios y te ayudo a elegir.",
+  "clave": [
+   "presupuesto?",
+   "comentarios"
+  ],
+  "vis": "comments",
+  "p": {
+   "placeholder": "Mi presupuesto es…",
+   "wishes": [
+    "600 €",
+    "1.000 €",
+    "1.500 €"
+   ]
+  }
+ },
+ {
+  "id": "s36",
+  "pose": "vamos",
+  "texto": "Y sígueme para más guías como esta.",
+  "voz": "Y sígueme para más guías como esta.",
+  "clave": [
+   "sígueme"
+  ],
+  "vis": "endcard",
+  "p": {}
+ }
+]
