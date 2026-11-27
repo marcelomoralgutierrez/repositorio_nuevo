@@ -94,9 +94,10 @@ def v_versus(sid, p, a, b):
   <div class="card abs vs hot" id="{sid}-r" style="left:630px;top:90px;width:340px;height:300px"><b style="font-size:{min(54, int(410 / len(p['r'])))}px">{p["r"]}</b></div>
   {sub}'''
     tw("from", f"#{sid}-l", {"rotationY": -90, "transformOrigin": "0% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a + 0.05)
-    tw("from", f"#{sid}-r", {"rotationY": 90, "transformOrigin": "100% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, max(a + 0.3, kw(sid, 1) - 0.35))
-    tw("from", f"#{sid}-m", {"scale": 0, "rotation": -180, "duration": 0.6, "ease": "back.out(2)"}, max(a + 0.5, kw(sid, 1) - 0.1))
-    sfx("swoosh-fast", max(a + 0.5, kw(sid, 1) - 0.1) + 0.1, 0.35)
+    t_r = min(max(a + 0.3, kw(sid, 1) - 0.35), a + 0.75)
+    tw("from", f"#{sid}-r", {"rotationY": 90, "transformOrigin": "100% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, t_r)
+    tw("from", f"#{sid}-m", {"scale": 0, "rotation": -180, "duration": 0.6, "ease": "back.out(2)"}, t_r + 0.25)
+    sfx("swoosh-fast", t_r + 0.35, 0.35)
     tw("fromTo", f"#{sid}-l", {"rotationY": 0}, a + 0.8, {"rotationY": 14, "duration": max(0.5, b - a - 0.8), "ease": "sine.inOut"})
     if p.get("sub"):
         tw("from", f"#{sid}-sub", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.6, "ease": "expo.out"}, kw(sid, 1) + 0.2)
@@ -353,10 +354,15 @@ def v_badges(sid, p, a, b):
         hot = " hot" if i == 1 else ""
         out.append(f'<div class="card badge abs{hot}" id="{sid}-b{i}" style="left:{x}px;top:{y}px;width:400px;height:230px;"><b>{big}</b><span>{small}</span></div>')
     html = "".join(out)
-    for i in range(len(p["items"])):
+    n = len(p["items"])
+    for i in range(n):
         ax = "rotationY" if i % 2 == 0 else "rotationX"
-        tw("from", f"#{sid}-b{i}", {ax: 360 * (1 if i % 2 == 0 else -1), "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, max(a + 0.05 + i * 0.15, kw(sid, i) - 0.35))
-        sfx("bubble-pop", max(a + 0.05 + i * 0.15, kw(sid, i) - 0.35) + 0.25, 0.45)
+        t = max(a + 0.05 + i * 0.15, kw(sid, i) - 0.35)
+        if i == 0:
+            t = a + 0.15
+        t = min(t, b - 1.2 - (n - 1 - i) * 0.2)
+        tw("from", f"#{sid}-b{i}", {ax: 360 * (1 if i % 2 == 0 else -1), "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, t)
+        sfx("bubble-pop", t + 0.25, 0.45)
     return html
 
 
@@ -578,7 +584,7 @@ def v_pricechart(sid, p, a, b):
   <div class="stamp abs hotstamp" id="{sid}-st" style="left:600px;top:440px">{stamp}</div>"""
     if p["phase"] == 1:
         tw("from", f"#{sid}-c", {"rotationX": 50, "z": -150, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
-        tw("fromTo", f"#{sid}-o", {"scaleX": 0}, kw(sid, 2) - 0.4, {"scaleX": 1, "transformOrigin": "0% 50%", "duration": 0.6, "ease": "power3.out"})
+        tw("fromTo", f"#{sid}-o", {"scaleX": 0}, a + 0.5, {"scaleX": 1, "transformOrigin": "0% 50%", "duration": 0.7, "ease": "power3.out"})
         tw("from", f"#{sid}-ov", {"scale": 0, "duration": 0.4, "ease": "back.out(2)"}, kw(sid, 2) - 0.1)
         tw("set", f"#{sid}-n", {"scaleX": 0}, a)
         tw("set", f"#{sid}-st", {"opacity": 0}, a)
