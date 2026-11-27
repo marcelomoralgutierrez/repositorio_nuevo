@@ -1,0 +1,392 @@
+[
+ {
+  "id": "s1",
+  "mos": 3.8,
+  "entonacion_st": 20.0,
+  "silabas_s": 4.8,
+  "silencio_max_s": 0.23,
+  "pico_db": -7.1,
+  "texto": "Hay juegos de consola que ya funcionan en PC, sin emulador.",
+  "sospechosa": false
+ },
+ {
+  "id": "s2",
+  "mos": 3.72,
+  "entonacion_st": 9.7,
+  "silabas_s": 6.7,
+  "silencio_max_s": 0.2,
+  "pico_db": -5.9,
+  "texto": "Y la inteligencia artificial lo está acelerando todo. Hoy te lo explico a fondo.",
+  "sospechosa": false
+ },
+ {
+  "id": "s3",
+  "mos": 3.76,
+  "entonacion_st": 14.8,
+  "silabas_s": 4.4,
+  "silencio_max_s": 0.45,
+  "pico_db": -8.7,
+  "texto": "Primero: ¿por qué un juego de consola no funciona en tu PC?",
+  "sospechosa": false
+ },
+ {
+  "id": "s4",
+  "mos": 3.52,
+  "entonacion_st": 14.7,
+  "silabas_s": 3.8,
+  "silencio_max_s": 1.48,
+  "pico_db": -6.4,
+  "texto": "Porque está compilado para otro procesador.",
+  "sospechosa": true
+ },
+ {
+  "id": "s5",
+  "mos": 3.82,
+  "entonacion_st": 6.8,
+  "silabas_s": 5.5,
+  "silencio_max_s": 0.25,
+  "pico_db": -6.4,
+  "texto": "La Nintendo 64 usaba un chip MIPS a 93,75 megahercios.",
+  "sospechosa": false
+ },
+ {
+  "id": "s6",
+  "mos": 3.95,
+  "entonacion_st": 6.1,
+  "silabas_s": 4.0,
+  "silencio_max_s": 0.31,
+  "pico_db": -5.3,
+  "texto": "La Xbox 360, un PowerPC de tres núcleos.",
+  "sospechosa": false
+ },
+ {
+  "id": "s7",
+  "mos": 3.98,
+  "entonacion_st": 10.8,
+  "silabas_s": 4.8,
+  "silencio_max_s": 0.34,
+  "pico_db": -8.3,
+  "texto": "Y tu PC habla otro idioma: x86.",
+  "sospechosa": false
+ },
+ {
+  "id": "s8",
+  "mos": 3.79,
+  "entonacion_st": 8.9,
+  "silabas_s": 6.5,
+  "silencio_max_s": 0.33,
+  "pico_db": -6.8,
+  "texto": "Es como si el juego estuviera escrito en japonés y tu PC solo leyera español.",
+  "sospechosa": false
+ },
+ {
+  "id": "s9",
+  "mos": 3.16,
+  "entonacion_st": 7.9,
+  "silabas_s": 7.2,
+  "silencio_max_s": 0.04,
+  "pico_db": -11.9,
+  "texto": "Ahí entra el emulador.",
+  "sospechosa": false
+ },
+ {
+  "id": "s10",
+  "mos": 3.73,
+  "entonacion_st": 7.2,
+  "silabas_s": 4.9,
+  "silencio_max_s": 0.44,
+  "pico_db": -8.0,
+  "texto": "Un emulador finge ser la consola mientras juegas.",
+  "sospechosa": false
+ },
+ {
+  "id": "s11",
+  "mos": 3.75,
+  "entonacion_st": 26.1,
+  "silabas_s": 4.1,
+  "silencio_max_s": 0.33,
+  "pico_db": -7.4,
+  "texto": "Traduce cada instrucción en tiempo real, y eso cuesta potencia.",
+  "sospechosa": false
+ },
+ {
+  "id": "s12",
+  "mos": 3.61,
+  "entonacion_st": 7.5,
+  "silabas_s": 5.7,
+  "silencio_max_s": 0.18,
+  "pico_db": -6.7,
+  "texto": "Los mejores traducen bloques de código al vuelo y los guardan para reutilizarlos.",
+  "sospechosa": false
+ },
+ {
+  "id": "s13",
+  "mos": 3.9,
+  "entonacion_st": 12.0,
+  "silabas_s": 5.6,
+  "silencio_max_s": 0.45,
+  "pico_db": -4.9,
+  "texto": "Pero también tienen que imitar la gráfica, el sonido y los tiempos exactos de la consola.",
+  "sospechosa": false
+ },
+ {
+  "id": "s14",
+  "mos": 3.87,
+  "entonacion_st": 5.9,
+  "silabas_s": 5.5,
+  "silencio_max_s": 0.33,
+  "pico_db": -6.7,
+  "texto": "Por eso a veces va a tirones, incluso con juegos de hace veinte años.",
+  "sospechosa": false
+ },
+ {
+  "id": "s15",
+  "mos": 3.67,
+  "entonacion_st": 23.9,
+  "silabas_s": 5.7,
+  "silencio_max_s": 0.13,
+  "pico_db": -5.9,
+  "texto": "La recompilación estática cambia el enfoque.",
+  "sospechosa": false
+ },
+ {
+  "id": "s16",
+  "mos": 4.07,
+  "entonacion_st": 15.5,
+  "silabas_s": 5.1,
+  "silencio_max_s": 0.24,
+  "pico_db": -4.2,
+  "texto": "Hace la traducción una sola vez, antes de jugar.",
+  "sospechosa": false
+ },
+ {
+  "id": "s17",
+  "mos": 3.66,
+  "entonacion_st": 12.7,
+  "silabas_s": 4.7,
+  "silencio_max_s": 0.12,
+  "pico_db": -7.4,
+  "texto": "Coge el ejecutable del juego y lo convierte en código C.",
+  "sospechosa": false
+ },
+ {
+  "id": "s18",
+  "mos": 3.71,
+  "entonacion_st": 10.8,
+  "silabas_s": 4.6,
+  "silencio_max_s": 0.46,
+  "pico_db": -5.7,
+  "texto": "Después, un compilador normal lo transforma en un programa nativo para tu PC.",
+  "sospechosa": false
+ },
+ {
+  "id": "s19",
+  "mos": 3.66,
+  "entonacion_st": 9.5,
+  "silabas_s": 5.6,
+  "silencio_max_s": 0.18,
+  "pico_db": -6.3,
+  "texto": "Pero traducir el código no es suficiente.",
+  "sospechosa": false
+ },
+ {
+  "id": "s20",
+  "mos": 3.83,
+  "entonacion_st": 6.7,
+  "silabas_s": 4.6,
+  "silencio_max_s": 0.22,
+  "pico_db": -6.7,
+  "texto": "El juego espera hablar con la consola: su sistema, su mando y su chip gráfico.",
+  "sospechosa": false
+ },
+ {
+  "id": "s21",
+  "mos": 3.84,
+  "entonacion_st": 23.0,
+  "silabas_s": 5.8,
+  "silencio_max_s": 0.47,
+  "pico_db": -6.8,
+  "texto": "Así que hace falta una capa que lo sustituye todo por piezas de PC.",
+  "sospechosa": false
+ },
+ {
+  "id": "s22",
+  "mos": 3.58,
+  "entonacion_st": 6.6,
+  "silabas_s": 5.3,
+  "silencio_max_s": 0.34,
+  "pico_db": -3.1,
+  "texto": "En Nintendo 64, los gráficos los dibuja un renderizador moderno llamado RT64.",
+  "sospechosa": false
+ },
+ {
+  "id": "s23",
+  "mos": 3.95,
+  "entonacion_st": 7.5,
+  "silabas_s": 4.9,
+  "silencio_max_s": 0.41,
+  "pico_db": -6.3,
+  "texto": "Así nació el port nativo de Majora's Mask, en 2024.",
+  "sospechosa": false
+ },
+ {
+  "id": "s24",
+  "mos": 4.13,
+  "entonacion_st": 14.9,
+  "silabas_s": 4.4,
+  "silencio_max_s": 0.45,
+  "pico_db": -4.2,
+  "texto": "Y en 2025 llegó el de Sonic Unleashed, de Xbox 360.",
+  "sospechosa": false
+ },
+ {
+  "id": "s25",
+  "mos": 3.53,
+  "entonacion_st": 8.8,
+  "silabas_s": 5.6,
+  "silencio_max_s": 0.29,
+  "pico_db": -5.9,
+  "texto": "Pantalla panorámica, muchos más FPS, menos retraso y modificaciones de la comunidad.",
+  "sospechosa": false
+ },
+ {
+  "id": "s26",
+  "mos": 4.06,
+  "entonacion_st": 8.0,
+  "silabas_s": 6.5,
+  "silencio_max_s": 0.12,
+  "pico_db": -9.9,
+  "texto": "Ojo: esto no es lo mismo que una decompilación.",
+  "sospechosa": false
+ },
+ {
+  "id": "s27",
+  "mos": 3.63,
+  "entonacion_st": 8.9,
+  "silabas_s": 5.3,
+  "silencio_max_s": 0.43,
+  "pico_db": -3.7,
+  "texto": "Decompilar es reescribir el juego a mano en código legible, y puede llevar años.",
+  "sospechosa": false
+ },
+ {
+  "id": "s28",
+  "mos": 3.79,
+  "entonacion_st": 10.7,
+  "silabas_s": 5.7,
+  "silencio_max_s": 0.41,
+  "pico_db": -3.8,
+  "texto": "Recompilar es automático: el código no es bonito, pero funciona.",
+  "sospechosa": false
+ },
+ {
+  "id": "s29",
+  "mos": 3.95,
+  "entonacion_st": 15.3,
+  "silabas_s": 5.3,
+  "silencio_max_s": 0.38,
+  "pico_db": -3.0,
+  "texto": "Aun así, cada port necesitaba meses de trabajo manual.",
+  "sospechosa": false
+ },
+ {
+  "id": "s30",
+  "mos": 3.78,
+  "entonacion_st": 17.4,
+  "silabas_s": 5.5,
+  "silencio_max_s": 0.08,
+  "pico_db": -7.8,
+  "texto": "Aquí entra la inteligencia artificial.",
+  "sospechosa": false
+ },
+ {
+  "id": "s31",
+  "mos": 3.95,
+  "entonacion_st": 7.1,
+  "silabas_s": 5.9,
+  "silencio_max_s": 0.28,
+  "pico_db": -5.4,
+  "texto": "Los asistentes de código ayudan a encontrar funciones, escribir esa capa y cazar errores mucho más rápido.",
+  "sospechosa": false
+ },
+ {
+  "id": "s32",
+  "mos": 4.13,
+  "entonacion_st": 10.9,
+  "silabas_s": 4.7,
+  "silencio_max_s": 0.28,
+  "pico_db": -5.0,
+  "texto": "Y en 2026 están saliendo más ports de este tipo que nunca.",
+  "sospechosa": false
+ },
+ {
+  "id": "s33",
+  "mos": 3.54,
+  "entonacion_st": 7.1,
+  "silabas_s": 6.8,
+  "silencio_max_s": 0.08,
+  "pico_db": -11.8,
+  "texto": "Pero no todo el mundo lo celebra.",
+  "sospechosa": false
+ },
+ {
+  "id": "s34",
+  "mos": 3.74,
+  "entonacion_st": 10.1,
+  "silabas_s": 5.2,
+  "silencio_max_s": 0.3,
+  "pico_db": -3.1,
+  "texto": "Parte de la comunidad rechaza los ports hechos con inteligencia artificial, por calidad y por dudas legales.",
+  "sospechosa": false
+ },
+ {
+  "id": "s35",
+  "mos": 3.52,
+  "entonacion_st": 16.7,
+  "silabas_s": 4.9,
+  "silencio_max_s": 0.39,
+  "pico_db": -2.1,
+  "texto": "Y algunas herramientas de inteligencia artificial ya se niegan a recrear juegos con derechos de autor.",
+  "sospechosa": false
+ },
+ {
+  "id": "s36",
+  "mos": 3.65,
+  "entonacion_st": 16.7,
+  "silabas_s": 5.7,
+  "silencio_max_s": 0.4,
+  "pico_db": -4.7,
+  "texto": "Lo importante: estos proyectos no incluyen el juego. Necesitas tu propia copia.",
+  "sospechosa": false
+ },
+ {
+  "id": "s37",
+  "mos": 3.4,
+  "entonacion_st": 7.6,
+  "silabas_s": 5.9,
+  "silencio_max_s": 0.21,
+  "pico_db": -4.5,
+  "texto": "Y no todos los juegos se pueden recompilar fácilmente: cada uno tiene sus trucos.",
+  "sospechosa": false
+ },
+ {
+  "id": "s38",
+  "mos": 3.95,
+  "entonacion_st": 11.7,
+  "silabas_s": 5.4,
+  "silencio_max_s": 0.48,
+  "pico_db": -1.0,
+  "texto": "Aun así, ya hay proyectos experimentales para otras consolas.",
+  "sospechosa": false
+ },
+ {
+  "id": "s39",
+  "mos": 3.75,
+  "entonacion_st": 24.5,
+  "silabas_s": 5.2,
+  "silencio_max_s": 0.36,
+  "pico_db": -9.0,
+  "texto": "¿Qué juego te gustaría ver nativo en PC? Te leo en comentarios.",
+  "sospechosa": false
+ }
+]

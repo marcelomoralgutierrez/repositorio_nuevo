@@ -22,6 +22,13 @@ POSE_SRC = {"emocionado": (804, 855), "encoge": (868, 852), "explica": (786, 859
             "senala-lado": (605, 990), "sorpresa": (808, 861), "vamos": (794, 856)}
 
 JS = []  # todas las animaciones, en orden
+SFX = []  # efectos de sonido: (momento visual, nombre, volumen, duración máx.)
+PICOS = json.loads((ROOT / "assets/sfx/picos.json").read_text())
+
+
+def sfx(name, t, vol=0.4, dur=None):
+    """Coloca un efecto para que su golpe caiga un fotograma después de la imagen en t."""
+    SFX.append((t, name, vol, dur))
 
 
 def tw(method, sel, a, t, b=None):
@@ -114,7 +121,7 @@ def kw(sid, n):
     return a + (b - a) * (n + 1) / (len(ks) + n + 2)
 
 
-escenas.setup(dict(tw=tw, kw=kw, at=at, CLAVE=CLAVE, cart3d=cart3d, beam=beam, window=window, cube=cube,
+escenas.setup(dict(tw=tw, sfx=sfx, kw=kw, at=at, CLAVE=CLAVE, cart3d=cart3d, beam=beam, window=window, cube=cube,
                    ICON_PLAY=ICON_PLAY, ICON_PAD=ICON_PAD, CHECK=CHECK, THUMB=THUMB))
 HTML = {}
 for s_, a, b in scenes:
@@ -136,9 +143,14 @@ for k, (s_, a, b) in enumerate(scenes):
     if k < len(scenes) - 1:
         tw("to", f"#st-{sid}", {"rotationY": 55 * d, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, b - 0.3)
 
+WHOOSH = ["whoosh", "swipe-whoosh", "swoosh-fast"]
+for k, (s_, a, b) in enumerate(scenes):
+    if k > 0:
+        sfx(WHOOSH[k % 3], a + 0.12, 0.22)
+
 # ---------- personaje: fundido cruzado entre poses + balanceo ----------
 pose_blocks = []
-XF = 0.3
+XF = 0.14
 for k, (s_, a, b) in enumerate(scenes):
     sid, pose = s_["id"], s_["pose"]
     w0, h0 = POSE_SRC[pose]
@@ -152,28 +164,38 @@ for k, (s_, a, b) in enumerate(scenes):
     if k == 0:
         tw("fromTo", f"#pimg-{sid}", {"y": 40, "opacity": 1}, a, {"y": 0, "duration": 0.6, "ease": "expo.out"})
     else:
-        tw("fromTo", f"#pimg-{sid}", {"y": 34, "opacity": 0, "scale": 0.97}, a, {"y": 0, "opacity": 1, "scale": 1, "duration": XF + 0.1, "ease": "power3.out"})
+        tw("fromTo", f"#pimg-{sid}", {"y": 30, "opacity": 0, "scale": 0.96}, a + 0.05, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.32, "ease": "back.out(1.8)"})
     if not last:
-        tw("to", f"#pimg-{sid}", {"opacity": 0, "y": 10, "duration": XF - 0.02, "ease": "power2.in"}, b)
+        tw("to", f"#pimg-{sid}", {"opacity": 0, "duration": XF - 0.02, "ease": "power2.in"}, b)
     sway = max(0.6, (b - a) / 2)
     tw("fromTo", f"#pimg-{sid}", {"rotation": -0.8, "x": -5}, a + 0.3, {"rotation": 0.8, "x": 5, "duration": sway, "yoyo": True, "repeat": 1, "ease": "sine.inOut"})
 
 # ---------- subtítulos palabra a palabra ----------
 groups = []
+ENLACE = {"y", "o", "e", "de", "del", "la", "el", "los", "las", "un", "una", "en", "a", "al", "que", "con", "por", "para", "su", "sus", "tu", "lo", "se", "ya", "más", "muy"}
 for s_, a, b in scenes:
     ws = words_of(s_["id"])
-    chunk = []
-    for w in ws:
-        chunk.append(w)
-        brk = re.search(r"[.:?]$", w["text"]) and len(chunk) >= 4
-        if len(chunk) >= 10 or brk:
-            groups.append(chunk)
-            chunk = []
-    if chunk:
-        if groups and groups[-1][0]["s"] == s_["id"] and len(chunk) <= 3 and len(groups[-1]) <= 9:
-            groups[-1] += chunk
-        else:
-            groups.append(chunk)
+    n = len(ws)
+    k = max(1, -(-n // 9))  # nº de grupos: como mucho ~9 palabras por grupo
+    cuts, start = [], 0
+    for g_i in range(1, k):
+        ideal = round(n * g_i / k)
+        best, best_cost = ideal, 99
+        for c in range(max(start + 3, ideal - 3), min(n - 3, ideal + 3) + 1):
+            prev = ws[c - 1]["text"]
+            cost = abs(c - ideal)
+            if re.search(r"[,.:;?!]$", prev):
+                cost -= 3
+            if prev.lower().strip("¿¡,.:") in ENLACE:
+                cost += 4
+            if cost < best_cost:
+                best, best_cost = c, cost
+        cuts.append(best)
+        start = best
+    edges = [0] + cuts + [n]
+    for x, y in zip(edges, edges[1:]):
+        if y > x:
+            groups.append(ws[x:y])
 cap_blocks = []
 for gi, g in enumerate(groups):
     g0 = max(0.1, g[0]["start"] - 0.12)
@@ -198,6 +220,20 @@ for i, h in enumerate(HEX):
     y = 1300 + (i * 137) % 560
     parts.append(f'<span class="hex" data-layout-ignore id="hx{i}" style="left:{x}px;top:{y}px">{h}</span>')
     tw("fromTo", f"#hx{i}", {"y": 0, "opacity": 0}, 0, {"y": -900 - (i % 4) * 120, "opacity": 0.5, "duration": END, "ease": "none"})
+
+# ---------- pista de efectos: alinear el golpe y repartir en carriles sin solapes ----------
+fx_blocks, lanes = [], []
+for i, (t, name, vol, dur) in enumerate(sorted(SFX)):
+    info = PICOS[name]
+    start = max(0.0, t + 1 / 60 - info["pico_s"])
+    length = min(info["dur_s"], dur) if dur else info["dur_s"]
+    lane = next((j for j, end in enumerate(lanes) if end <= start), None)
+    if lane is None:
+        lanes.append(0)
+        lane = len(lanes) - 1
+    lanes[lane] = start + length
+    fx_blocks.append(f'<audio id="fx{i}" class="clip" src="{info["archivo"]}" data-start="{f(start)}" data-duration="{f(length)}" '
+                     f'data-volume="{vol}" data-fade-out="0.05" data-track-index="{6 + lane}"></audio>')
 
 html = f'''<!doctype html>
 <html lang="es" data-resolution="portrait" data-composition-variables='[
@@ -313,6 +349,7 @@ html = f'''<!doctype html>
   <div class="hud" style="left:48px;top:250px;border-right:none;border-bottom:none"></div>
   <div class="hud" style="right:48px;top:250px;border-left:none;border-bottom:none"></div>
   <audio id="voz" src="assets/audio/voz.wav" data-start="0" data-track-index="5"></audio>
+  {chr(10).join("  " + x for x in fx_blocks)}
   {chr(10).join("  " + x for x in scene_blocks)}
   {chr(10).join("  " + x for x in pose_blocks)}
   {chr(10).join("  " + x for x in cap_blocks)}
@@ -328,4 +365,4 @@ html = f'''<!doctype html>
 </html>
 '''
 (ROOT / "index.html").write_text(html)
-print("index.html", END, "s;", len(groups), "grupos de subtítulos;", len(JS), "animaciones")
+print("index.html", END, "s;", len(groups), "grupos de subtítulos;", len(JS), "animaciones;", len(fx_blocks), "efectos")

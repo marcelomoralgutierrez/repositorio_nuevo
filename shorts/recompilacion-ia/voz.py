@@ -74,7 +74,12 @@ def score(s, a):
         problems.append(f"palabra larga {longest:.2f}s")
     if rate > 0.27 or rate < 0.09:
         problems.append(f"ritmo {rate:.2f}s/síl")
-    sc = sim - max(0, longest - 0.95) - max(0, rate - 0.27) * 3 + (0.5 if not problems else 0)
+    mos, hueco = oir(a)
+    if mos < 3.5:
+        problems.append(f"naturalidad {mos:.2f}")
+    if hueco > 0.6:
+        problems.append(f"pausa interna {hueco:.2f}s")
+    sc = sim + (mos - 3.5) * 0.6 - max(0, hueco - 0.6) - max(0, longest - 0.95) - max(0, rate - 0.27) * 3 + (0.5 if not problems else 0)
     return sc, problems, " ".join(w["text"] for w in words)
 
 
@@ -93,7 +98,26 @@ def trim(a):
     return a[max(0, idx[0] - int(0.12 * SR)): idx[-1] + int(0.14 * SR)]
 
 
+import onnxruntime as ort  # noqa: E402
+import torchaudio.functional as AF  # noqa: E402
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS  # noqa: E402
+
+MOS = ort.InferenceSession("/root/models/utmos-onnx/utmos22_strong.onnx", providers=["CPUExecutionProvider"])
+
+
+def oir(a):
+    """Naturalidad (UTMOS22, 1-5) y silencio interno más largo en segundos."""
+    x16 = AF.resample(torch.from_numpy(a), SR, 16000).numpy().astype(np.float32)[None, :]
+    mos = float(MOS.run(["mos"], {"wave": x16})[0][0])
+    win = int(SR * 0.02)
+    rms = np.sqrt(np.convolve(a ** 2, np.ones(win) / win, mode="same"))
+    v = rms > rms.max() * 0.08
+    idx = np.where(v)[0]
+    run = best = 0
+    for flag in v[idx[0]:idx[-1]]:
+        run = 0 if flag else run + 1
+        best = max(best, run)
+    return mos, best / SR
 
 model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 report = []
@@ -123,10 +147,16 @@ parts = [np.zeros(int(0.12 * SR), np.float32)]
 t = 0.12
 tim = []
 segs = []
+def recorta(a):
+    win = int(SR * 0.02)
+    rms = np.sqrt(np.convolve(a ** 2, np.ones(win) / win, mode="same"))
+    idx = np.where(rms > rms.max() * 0.05)[0]
+    return a[max(0, idx[0] - int(0.08 * SR)): idx[-1] + int(0.12 * SR)]
+
+
 for s in G:
     a, sr = ta.load(f"guion/voz/{s['id']}.wav")
-    a = a[0].numpy()
-    segs.append(a)
+    segs.append(recorta(a[0].numpy()))
 rms = np.sqrt(np.mean(np.concatenate(segs) ** 2))
 for s, a in zip(G, segs):
     a = a * (rms / max(1e-6, np.sqrt(np.mean(a ** 2)))) ** 0.5  # iguala un poco el volumen entre frases

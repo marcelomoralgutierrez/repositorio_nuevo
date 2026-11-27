@@ -43,6 +43,7 @@ def v_hook(sid, p, a, b):
     tw("fromTo", f"#{sid}-pc", {"rotationY": -40, "z": -120}, a, {"rotationY": 0, "z": 0, "duration": 1.2, "ease": "expo.out"})
     tw("fromTo", f"#{sid}-stamp", {"scale": 2.4, "z": 300, "opacity": 0, "rotation": -18},
        kw(sid, 1) - 0.25, {"scale": 1, "z": 0, "opacity": 1, "rotation": -6, "duration": 0.45, "ease": "back.out(1.7)"})
+    sfx("impact-hit", kw(sid, 1) - 0.05, 0.3)
     return html
 
 
@@ -95,6 +96,7 @@ def v_versus(sid, p, a, b):
     tw("from", f"#{sid}-l", {"rotationY": -90, "transformOrigin": "0% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a + 0.05)
     tw("from", f"#{sid}-r", {"rotationY": 90, "transformOrigin": "100% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, max(a + 0.3, kw(sid, 1) - 0.35))
     tw("from", f"#{sid}-m", {"scale": 0, "rotation": -180, "duration": 0.6, "ease": "back.out(2)"}, max(a + 0.5, kw(sid, 1) - 0.1))
+    sfx("swoosh-fast", max(a + 0.5, kw(sid, 1) - 0.1) + 0.1, 0.35)
     tw("fromTo", f"#{sid}-l", {"rotationY": 0}, a + 0.8, {"rotationY": 14, "duration": max(0.5, b - a - 0.8), "ease": "sine.inOut"})
     if p.get("sub"):
         tw("from", f"#{sid}-sub", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.6, "ease": "expo.out"}, kw(sid, 1) + 0.2)
@@ -169,6 +171,7 @@ def v_code2(sid, p, a, b):
     tw("fromTo", f"#{sid}-fill", {"scaleX": 0.08}, a + 0.2, {"scaleX": 0.94, "duration": max(0.8, kw(sid, 2) - a - 0.2), "ease": "power2.in"})
     tw("to", f"#{sid}-fill", {"backgroundColor": "#FF3B6B", "duration": 0.3}, kw(sid, 2) - 0.15)
     tw("to", f"#{sid}-cpu", {"x": 7, "duration": 0.05, "yoyo": True, "repeat": 9, "ease": "none"}, kw(sid, 2))
+    sfx("error-buzzer", kw(sid, 2) - 0.1, 0.25)
     return html
 
 
@@ -211,8 +214,11 @@ def v_checklist(sid, p, a, b):
     ncl = len(CLAVE(sid))
     for i in range(len(p["items"])):
         t = kw(sid, i) - 0.25 if i < ncl else a + 0.4 + i * max(0.4, (b - a - 1) / len(p["items"]))
+        if i == 0:
+            t = min(t, a + 0.35)
         tw("from", f"#{sid}-r{i}", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "back.out(1.6)"}, max(a + 0.3 + i * 0.2, t))
         tw("from", f"#{sid}-r{i} .cmark", {"scale": 0, "rotation": -90, "duration": 0.4, "ease": "back.out(2.5)"}, max(a + 0.45 + i * 0.2, t + 0.15))
+        sfx("switch-click", max(a + 0.45 + i * 0.2, t + 0.15), 0.35)
     return html
 
 
@@ -238,6 +244,7 @@ def v_lag(sid, p, a, b):
     tw("to", f"#{sid}-line", {"attr": {"stroke-dashoffset": 0}, "duration": max(1.0, b - a - 0.8), "ease": "none"}, a + 0.3)
     tw("from", f"#{sid}-warn", {"scaleY": 0, "opacity": 0, "duration": 0.35, "ease": "back.out(2)"}, kw(sid, 0) - 0.15)
     tw("to", f"#{sid}-warn", {"x": 10, "duration": 0.06, "yoyo": True, "repeat": 7, "ease": "steps(1)"}, kw(sid, 0) + 0.2)
+    sfx("glitch", kw(sid, 0) - 0.05, 0.4)
     return html
 
 
@@ -255,6 +262,7 @@ def v_progress(sid, p, a, b):
     tw("from", f"#{sid}-check", {"scale": 0, "rotationY": 180, "duration": 0.5, "ease": "back.out(2)"}, a + 1.6)
     tw("fromTo", f"#{sid}-stamp", {"scale": 3, "z": 500, "opacity": 0, "rotation": 14},
        kw(sid, 0) - 0.3, {"scale": 1, "z": 0, "opacity": 1, "rotation": -5, "duration": 0.5, "ease": "back.out(1.6)"})
+    sfx("impact-hit", kw(sid, 0) - 0.12, 0.3)
     return html
 
 
@@ -274,6 +282,7 @@ def v_carousel(sid, p, a, b):
   <div class="abs steps" style="left:190px;top:470px;width:700px"><i id="{sid}-d0"></i><i id="{sid}-d1"></i><i id="{sid}-d2"></i></div>'''
     tw("fromTo", f"#{sid}-car", {"rotationY": 25, "z": -430}, a, {"rotationY": 0, "z": -430, "duration": 0.7, "ease": "expo.out"})
     tw("to", f"#{sid}-car", {"rotationY": -50, "duration": 0.8, "ease": "power3.inOut"}, kw(sid, 1) - 0.4)
+    sfx("swipe-whoosh", kw(sid, 1) - 0.1, 0.35)
     tw("to", f"#{sid}-d0", {"backgroundColor": "#39FF88", "duration": 0.2}, a + 0.2)
     tw("to", f"#{sid}-d1", {"backgroundColor": "#39FF88", "duration": 0.2}, kw(sid, 1))
     return html
@@ -290,6 +299,7 @@ def v_warning(sid, p, a, b):
     tw("fromTo", f"#{sid}-tri", {"rotationY": 180, "scale": 0.3, "opacity": 0}, a, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.8, "ease": "back.out(1.5)"})
     tw("to", f"#{sid}-tri", {"scale": 1.08, "duration": 0.3, "yoyo": True, "repeat": 3, "ease": "sine.inOut"}, a + 0.9)
     tw("from", f"#{sid}-txt", {"scale": 2, "opacity": 0, "z": 300, "duration": 0.5, "ease": "back.out(1.6)"}, kw(sid, 0) - 0.2)
+    sfx("digital-glitch", kw(sid, 0) - 0.1, 0.35)
     tw("from", f"#{sid}-sub", {"y": 30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, kw(sid, 0) + 0.2)
     return html
 
@@ -330,6 +340,7 @@ def v_game(sid, p, a, b):
     tw("fromTo", f"#{sid}-g", {"rotationY": -6}, a + 0.9, {"rotationY": 6, "duration": max(0.5, b - a - 0.9), "ease": "sine.inOut"})
     tw("fromTo", f"#{sid}-st", {"scale": 2.6, "z": 400, "opacity": 0, "rotation": 12}, kw(sid, len(CLAVE(sid)) - 1),
        {"scale": 1, "z": 0, "opacity": 1, "rotation": -5, "duration": 0.45, "ease": "back.out(1.6)"})
+    sfx("camera-shutter", kw(sid, len(CLAVE(sid)) - 1) + 0.18, 0.4)
     return html
 
 
@@ -344,6 +355,7 @@ def v_badges(sid, p, a, b):
     for i in range(len(p["items"])):
         ax = "rotationY" if i % 2 == 0 else "rotationX"
         tw("from", f"#{sid}-b{i}", {ax: 360 * (1 if i % 2 == 0 else -1), "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, max(a + 0.05 + i * 0.15, kw(sid, i) - 0.35))
+        sfx("bubble-pop", max(a + 0.05 + i * 0.15, kw(sid, i) - 0.35) + 0.25, 0.45)
     return html
 
 
@@ -360,6 +372,7 @@ def v_calendar(sid, p, a, b):
     step = max(0.3, min(0.45, (b - a - 1.3) / n))
     for i in range(n):
         tw("to", f"#{sid}-p{i}", {"rotationX": 180, "duration": 0.5, "ease": "power2.inOut"}, a + 0.7 + i * step)
+        sfx("page-flip", a + 0.7 + i * step + 0.12, 0.3)
     return html
 
 
@@ -373,6 +386,8 @@ def v_uglycode(sid, p, a, b):
     for i in range(len(code)):
         tw("fromTo", f"#{sid}-l{i}", {"clipPath": "inset(0 100% 0 0)"}, a + 0.3 + i * 0.22, {"clipPath": "inset(0 0% 0 0)", "duration": 0.22, "ease": "none"})
     tw("from", f"#{sid}-ok", {"scale": 0, "rotationY": 180, "duration": 0.55, "ease": "back.out(2)"}, kw(sid, 1) - 0.2)
+    sfx("keyboard-typing", a + 0.3, 0.2, 1.3)
+    sfx("bubble-pop", kw(sid, 1) + 0.05, 0.4)
     return html
 
 
@@ -392,6 +407,7 @@ def v_terminal(sid, p, a, b):
         tw("fromTo", f"#{sid}-l{i}", {"clipPath": "inset(0 100% 0 0)"}, a + 0.5 + i * max(0.3, (b - a - 1.2) / 6),
            {"clipPath": "inset(0 0% 0 0)", "duration": 0.3, "ease": "none"})
     tw("to", f"#{sid}-dot", {"opacity": 0.25, "duration": 0.3, "yoyo": True, "repeat": 9, "ease": "sine.inOut"}, a + 0.4)
+    sfx("keyboard-typing", a + 0.5, 0.2, min(3.6, b - a - 0.8))
     for i in range(3):
         tw("from", f"#{sid}-c{i}", {"scale": 0, "rotationX": -90, "duration": 0.45, "ease": "back.out(2)"}, kw(sid, i) - 0.15)
     return html
@@ -410,6 +426,7 @@ def v_bars(sid, p, a, b):
     tw("to", f"#{sid}-ah", {"attr": {"opacity": 1}, "duration": 0.2}, a + 1.45)
     tw("fromTo", f"#{sid}-st", {"scale": 2.6, "z": 400, "opacity": 0, "rotation": 12}, kw(sid, 0) - 0.25,
        {"scale": 1, "z": 0, "opacity": 1, "rotation": -5, "duration": 0.45, "ease": "back.out(1.6)"})
+    sfx("impact-hit", kw(sid, 0) - 0.07, 0.28)
     return html
 
 
@@ -429,8 +446,9 @@ def v_split(sid, p, a, b):
   <svg class="abs" id="{sid}-crack" viewBox="0 0 400 60" style="left:340px;top:268px;width:400px"><path d="M0 30 L60 10 L110 46 L170 14 L230 50 L290 8 L350 40 L400 22" fill="none" stroke="#FF3B6B" stroke-width="8" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
   <div class="card abs badge hot" id="{sid}-q" style="left:150px;top:350px;width:360px;height:180px"><b class="sm">CALIDAD</b></div>
   <div class="card abs badge hot" id="{sid}-l" style="left:570px;top:350px;width:360px;height:180px"><b class="sm">LEGAL</b></div>'''
-        tw("from", f"#{sid}-b", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, max(a + 0.05, kw(sid, 0) - 0.3))
+        tw("from", f"#{sid}-b", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a + 0.05)
         tw("to", f"#{sid}-crack path", {"attr": {"stroke-dashoffset": 0}, "duration": 0.4, "ease": "power2.out"}, kw(sid, 0))
+        sfx("glitch", kw(sid, 0) + 0.05, 0.35)
         tw("from", f"#{sid}-q", {"rotationY": -360, "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, kw(sid, 1) - 0.3)
         tw("from", f"#{sid}-l", {"rotationY": 360, "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, kw(sid, 2) - 0.3)
     return html
@@ -450,6 +468,7 @@ def v_shield(sid, p, a, b):
     tw("from", f"#{sid}-msg", {"rotationY": 80, "opacity": 0, "z": -150, "duration": 0.7, "ease": "expo.out"}, a + 0.4)
     tw("fromTo", f"#{sid}-st", {"scale": 2.6, "z": 400, "opacity": 0, "rotation": 12}, kw(sid, 1) - 0.2,
        {"scale": 1, "z": 0, "opacity": 1, "rotation": -5, "duration": 0.45, "ease": "back.out(1.6)"})
+    sfx("error-buzzer", kw(sid, 1) - 0.02, 0.25)
     return html
 
 
@@ -458,10 +477,11 @@ def v_cart(sid, p, a, b):
   {cart3d(f"{sid}-cart", "left:400px;top:30px;width:280px;height:340px;", "TU JUEGO")}
   <div class="abs" id="{sid}-check" style="left:640px;top:10px">{CHECK.format(s=120)}</div>
   <div class="tag abs" id="{sid}-tag" style="left:300px;top:450px;">El port no incluye el juego</div>'''
-    tw("fromTo", f"#{sid}-cart", {"rotationY": 40, "rotationX": 6, "opacity": 0, "z": -200}, a,
-       {"rotationY": -20, "rotationX": -4, "opacity": 1, "z": 0, "duration": b - a, "ease": "power2.out"})
+    tw("fromTo", f"#{sid}-cart", {"opacity": 0, "z": -200}, a, {"opacity": 1, "z": 0, "duration": 0.6, "ease": "expo.out"})
+    tw("fromTo", f"#{sid}-cart", {"rotationY": 40, "rotationX": 6}, a, {"rotationY": -20, "rotationX": -4, "duration": b - a, "ease": "power2.out"})
     tw("from", f"#{sid}-tag", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.6, "ease": "expo.out"}, kw(sid, 0) - 0.2)
     tw("from", f"#{sid}-check", {"scale": 0, "rotationY": -180, "duration": 0.55, "ease": "back.out(2)"}, kw(sid, 2) - 0.15)
+    sfx("bubble-pop", kw(sid, 2) + 0.1, 0.45)
     return html
 
 
@@ -493,6 +513,7 @@ def v_comments(sid, p, a, b):
     tw("to", f"#{sid}-caret", {"opacity": 0, "duration": 0.4, "yoyo": True, "repeat": 5, "ease": "steps(1)"}, a + 1.5)
     for i in range(3):
         tw("from", f"#{sid}-w{i}", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, kw(sid, 1) - 0.2 + i * 0.32)
+        sfx("bubble-pop", kw(sid, 1) + 0.05 + i * 0.32, 0.35)
     return html
 
 

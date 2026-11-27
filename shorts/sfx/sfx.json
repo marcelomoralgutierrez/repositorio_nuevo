@@ -1,0 +1,172 @@
+{
+ "whoosh": {
+  "archivo": "whoosh.mp3",
+  "busqueda": "whoosh",
+  "titulo": "Swosh swoosh whoosh air sound, free, high quality",
+  "autor": "qubodup",
+  "licencia": "cc0",
+  "duracion_s": 0.49,
+  "fuente": "https://freesound.org/people/qubodup/sounds/60026",
+  "credito": ""
+ },
+ "swoosh-fast": {
+  "archivo": "swoosh-fast.mp3",
+  "busqueda": "swoosh fast",
+  "titulo": "swosh-08.flac - 'stick cutting air'",
+  "autor": "qubodup",
+  "licencia": "cc0",
+  "duracion_s": 0.33,
+  "fuente": "https://freesound.org/people/qubodup/sounds/59995",
+  "credito": ""
+ },
+ "swipe-whoosh": {
+  "archivo": "swipe-whoosh.mp3",
+  "busqueda": "swipe whoosh",
+  "titulo": "Swipe Whoosh",
+  "autor": "qubodup",
+  "licencia": "cc0",
+  "duracion_s": 0.45,
+  "fuente": "https://freesound.org/people/qubodup/sounds/60007",
+  "credito": ""
+ },
+ "pop": {
+  "archivo": "pop.mp3",
+  "busqueda": "pop",
+  "titulo": "Pop (made by DuffyBro)",
+  "autor": "DuffyBro",
+  "licencia": "cc0",
+  "duracion_s": 2.19,
+  "fuente": "https://freesound.org/people/DuffyBro/sounds/319107",
+  "credito": ""
+ },
+ "bubble-pop": {
+  "archivo": "bubble-pop.mp3",
+  "busqueda": "bubble pop",
+  "titulo": "Bubble Pop",
+  "autor": "Mafon2",
+  "licencia": "cc0",
+  "duracion_s": 0.22,
+  "fuente": "https://freesound.org/people/Mafon2/sounds/253956",
+  "credito": ""
+ },
+ "mouse-click": {
+  "archivo": "mouse-click.mp3",
+  "busqueda": "mouse click",
+  "titulo": "Mouse click sounds",
+  "autor": "Masgame",
+  "licencia": "cc0",
+  "duracion_s": 2.31,
+  "fuente": "https://freesound.org/people/Masgame/sounds/347544",
+  "credito": ""
+ },
+ "keyboard-typing": {
+  "archivo": "keyboard-typing.mp3",
+  "busqueda": "keyboard typing",
+  "titulo": "Keyboard Typing Tapping.wav",
+  "autor": "Psykophobia",
+  "licencia": "cc0",
+  "duracion_s": 4.14,
+  "fuente": "https://freesound.org/people/Psykophobia/sounds/250390",
+  "credito": ""
+ },
+ "glitch": {
+  "archivo": "glitch.mp3",
+  "busqueda": "glitch",
+  "titulo": "Glitch 01",
+  "autor": "JacksonMiller0",
+  "licencia": "cc0",
+  "duracion_s": 0.4,
+  "fuente": "https://freesound.org/people/JacksonMiller0/sounds/237607",
+  "credito": ""
+ },
+ "digital-glitch": {
+  "archivo": "digital-glitch.mp3",
+  "busqueda": "digital glitch",
+  "titulo": "interference.aif",
+  "autor": "mattwasser",
+  "licencia": "cc0",
+  "duracion_s": 0.6,
+  "fuente": "https://freesound.org/people/mattwasser/sounds/58929",
+  "credito": ""
+ },
+ "impact-hit": {
+  "archivo": "impact-hit.mp3",
+  "busqueda": "impact hit",
+  "titulo": "door wood impact hit kick open sudden explode.wav",
+  "autor": "kyles",
+  "licencia": "cc0",
+  "duracion_s": 1.92,
+  "fuente": "https://freesound.org/people/kyles/sounds/452596",
+  "credito": ""
+ },
+ "cinematic-riser": {
+  "archivo": "cinematic-riser.mp3",
+  "busqueda": "cinematic riser",
+  "titulo": "2 Impact Wet",
+  "autor": "original_sound",
+  "licencia": "by",
+  "duracion_s": 2.0,
+  "fuente": "https://freesound.org/people/original_sound/sounds/376818",
+  "credito": "\"2 Impact Wet\" by original_sound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/."
+ },
+ "error-buzzer": {
+  "archivo": "error-buzzer.mp3",
+  "busqueda": "error buzzer",
+  "titulo": "buzzer.mp3",
+  "autor": "Loyalty_Freak_Music",
+  "licencia": "cc0",
+  "duracion_s": 0.46,
+  "fuente": "https://freesound.org/people/Loyalty_Freak_Music/sounds/407466",
+  "credito": ""
+ },
+ "camera-shutter": {
+  "archivo": "camera-shutter.mp3",
+  "busqueda": "camera shutter",
+  "titulo": "Camera Shutter",
+  "autor": "roachpowder",
+  "licencia": "cc0",
+  "duracion_s": 0.29,
+  "fuente": "https://freesound.org/people/roachpowder/sounds/170229",
+  "credito": ""
+ },
+ "notification-ding": {
+  "archivo": "notification-ding.mp3",
+  "busqueda": "notification ding",
+  "titulo": "Disco Clap",
+  "autor": "NenadSimic",
+  "licencia": "cc0",
+  "duracion_s": 0.43,
+  "fuente": "https://freesound.org/people/NenadSimic/sounds/169085",
+  "credito": ""
+ },
+ "page-flip": {
+  "archivo": "page-flip.mp3",
+  "busqueda": "page flip",
+  "titulo": "Page Flip",
+  "autor": "qubodup",
+  "licencia": "cc0",
+  "duracion_s": 0.56,
+  "fuente": "https://freesound.org/people/qubodup/sounds/454707",
+  "credito": ""
+ },
+ "switch-click": {
+  "archivo": "switch-click.mp3",
+  "busqueda": "switch click",
+  "titulo": "Switch click 4.wav",
+  "autor": "deleted_user_2104797",
+  "licencia": "cc0",
+  "duracion_s": 0.75,
+  "fuente": "https://freesound.org/people/deleted_user_2104797/sounds/164549",
+  "credito": ""
+ },
+ "data-beep-computer": {
+  "archivo": "data-beep-computer.mp3",
+  "busqueda": "data beep computer",
+  "titulo": "Computer Sound",
+  "autor": "GowlerMusic",
+  "licencia": "by",
+  "duracion_s": 1.88,
+  "fuente": "https://freesound.org/people/GowlerMusic/sounds/317746",
+  "credito": "\"Computer Sound\" by GowlerMusic is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+ }
+}

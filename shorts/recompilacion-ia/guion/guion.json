@@ -3,7 +3,7 @@
   "id": "s1",
   "pose": "senala-arriba",
   "texto": "Hay juegos de consola que ya funcionan en PC, sin emulador.",
-  "voz": "Hay juegos de consola que ya funcionan en pecé, sin emulador.",
+  "voz": "Hay juegos de consola que ya funcionan en pecé... sin emulador.",
   "clave": [
    "PC,",
    "sin",
@@ -441,23 +441,23 @@
  {
   "id": "s26",
   "pose": "para",
-  "texto": "Ojo: esto no es lo mismo que una decompilación.",
-  "voz": "Ojo: esto no es lo mismo que una decompilación.",
+  "texto": "Ojo: esto no es lo mismo que una descompilación.",
+  "voz": "Ojo: esto no es lo mismo que una descompilación.",
   "clave": [
-   "decompilación."
+   "descompilación."
   ],
   "vis": "versus",
   "p": {
    "l": "RECOMPILAR",
-   "r": "DECOMPILAR",
+   "r": "DESCOMPILAR",
    "mid": "≠"
   }
  },
  {
   "id": "s27",
   "pose": "facepalm",
-  "texto": "Decompilar es reescribir el juego a mano en código legible, y puede llevar años.",
-  "voz": "Decompilar es reescribir el juego a mano, en código legible, y puede llevar años.",
+  "texto": "Descompilar es reescribir el juego a mano en código legible, y puede llevar años.",
+  "voz": "Descompilar es reescribir el juego a mano, en código legible, y puede llevar años.",
   "clave": [
    "a",
    "mano",
@@ -479,8 +479,8 @@
  {
   "id": "s28",
   "pose": "emocionado",
-  "texto": "Recompilar es automático: el código no es bonito, pero funciona.",
-  "voz": "Recompilar es automático: el código no es bonito, pero funciona.",
+  "texto": "Recompilar, en cambio, es automático: el código no es bonito, pero funciona.",
+  "voz": "Recompilar, en cambio, es automático: el código no es bonito, pero funciona.",
   "clave": [
    "automático:",
    "funciona."
