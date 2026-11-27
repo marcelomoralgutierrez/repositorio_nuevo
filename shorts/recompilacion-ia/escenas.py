@@ -185,9 +185,14 @@ def v_pipeline(sid, p, a, b):
     tw("from", f"#{sid}-k", {"y": -30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, a)
     n = len(steps)
     span = max(0.6, (b - a) - 1.0)
+    prev = a - 0.25
     for i in range(n):
-        t = kw(sid, i) - 0.3 if i < len(CLAVE(sid)) else a + 0.3 + i * span / n
-        t = max(a + 0.1 + i * 0.25, t)
+        if p.get("at"):
+            t = at(sid, p["at"][i]) - 0.3
+        else:
+            t = a + 0.2 + i * span / n
+        t = max(prev + 0.35, a + 0.05, t)
+        prev = t
         tw("from", f"#{sid}-n{i}", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, t)
         if i > 0:
             tw("from", f"#{sid}-bm{i - 1}", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, t - 0.2)
@@ -291,22 +296,25 @@ def v_warning(sid, p, a, b):
 
 def v_stack(sid, p, a, b):
     layers = p["layers"]
+    n = len(layers)
     plates = "".join(
-        f'<div class="plate{" hl" if (p.get("swap") and i == 1) else ""}" id="{sid}-p{i}" data-layout-allow-overlap data-layout-allow-occlusion><b>{t}</b></div>'
+        f'<div class="plate{" hl" if (p.get("swap") and i == 1) else ""}" id="{sid}-p{i}" style="top:{10 + i * 140}px"><b>{t}</b></div>'
         for i, t in enumerate(layers))
     html = f'''
-  <div class="abs isowrap" style="left:240px;top:60px;width:600px;height:480px">
+  <div class="abs isowrap" style="left:0;top:0;width:1080px;height:580px">
     <div class="iso" id="{sid}-iso">{plates}</div>
   </div>'''
-    tw("fromTo", f"#{sid}-iso", {"rotationX": 62, "rotationZ": -40}, a, {"rotationX": 56, "rotationZ": -28, "duration": b - a, "ease": "sine.inOut"})
-    n = len(layers)
+    tw("fromTo", f"#{sid}-iso", {"rotationY": -10}, a, {"rotationY": 10, "duration": b - a, "ease": "sine.inOut"})
     ncl = len(CLAVE(sid))
+    prev = a - 0.2
     for i in range(n):
-        zt = (n - 1 - i) * 125 - 190
-        t = a + 0.15 + i * 0.25
+        t = a + 0.1 + i * 0.3
         if i >= 1 and i - 1 < ncl:
-            t = max(t, kw(sid, i - 1) - 0.3)
-        tw("fromTo", f"#{sid}-p{i}", {"z": zt + 400, "opacity": 0}, t, {"z": zt, "opacity": 1, "duration": 0.7, "ease": "expo.out"})
+            t = max(t, kw(sid, i - 1) - 0.35)
+        t = max(t, prev + 0.25)
+        prev = t
+        tw("fromTo", f"#{sid}-p{i}", {"rotationX": 75, "y": -160, "opacity": 0}, t,
+           {"rotationX": 38, "y": 0, "opacity": 1, "duration": 0.7, "ease": "expo.out"})
     if p.get("swap"):
         tw("fromTo", f"#{sid}-p1", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, kw(sid, 0),
            {"boxShadow": "0 0 70px rgba(57,255,136,0.95)", "duration": 0.5, "yoyo": True, "repeat": 3, "ease": "sine.inOut"})
@@ -524,9 +532,9 @@ CSS = '''
   .glitch {{ display:flex; align-items:center; justify-content:center; }}
   .glitch b {{ font-size:58px; font-weight:800; color:var(--hot); letter-spacing:0.04em; }}
   .warnbig {{ font-size:110px; font-weight:800; color:var(--hot); text-shadow:0 0 34px rgba(255,59,107,0.6); }}
-  .isowrap {{ perspective:1600px; }}
+  .isowrap {{ perspective:1300px; }}
   .iso {{ position:absolute; inset:0; transform-style:preserve-3d; }}
-  .plate {{ position:absolute; left:70px; top:140px; width:460px; height:200px; border:4px solid var(--neon); border-radius:22px; background:rgba(8,40,26,0.88); display:flex; align-items:center; justify-content:center; box-shadow:0 0 26px rgba(57,255,136,0.35); }}
+  .plate {{ position:absolute; left:220px; width:640px; height:118px; border:4px solid var(--neon); border-radius:22px; background:rgba(8,40,26,0.88); display:flex; align-items:center; justify-content:center; box-shadow:0 0 26px rgba(57,255,136,0.35); }}
   .plate b {{ font-size:46px; font-weight:800; color:var(--ink); text-align:center; }}
   .plate.hl {{ background:rgba(57,255,136,0.25); }}
   .plate.hl b {{ color:var(--neon); }}

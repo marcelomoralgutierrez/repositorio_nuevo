@@ -185,7 +185,12 @@
     "TRADUCIR",
     "CACHÉ"
    ],
-   "kicker": "RECOMPILACIÓN DINÁMICA"
+   "kicker": "RECOMPILACIÓN DINÁMICA",
+   "at": [
+    3,
+    6,
+    10
+   ]
   }
  },
  {
@@ -284,7 +289,12 @@
     "COMPILADOR",
     "JUEGO.EXE"
    ],
-   "kicker": "ANTES DE JUGAR"
+   "kicker": "ANTES DE JUGAR",
+   "at": [
+    0,
+    2,
+    10
+   ]
   }
  },
  {
@@ -398,13 +408,13 @@
  {
   "id": "s25",
   "pose": "vamos",
-  "texto": "Pantalla panorámica, muchos más FPS, menos retraso y mods.",
-  "voz": "Pantalla panorámica, muchos más efe pe ese, menos retraso, y mods.",
+  "texto": "Pantalla panorámica, muchos más FPS, menos retraso y modificaciones de la comunidad.",
+  "voz": "Pantalla panorámica, muchos más efe pe ese, menos retraso, y modificaciones de la comunidad.",
   "clave": [
    "panorámica,",
    "FPS,",
    "retraso",
-   "mods."
+   "modificaciones"
   ],
   "vis": "badges",
   "p": {
@@ -591,8 +601,8 @@
  {
   "id": "s36",
   "pose": "senala-arriba",
-  "texto": "Lo importante: estos ports no incluyen el juego. Necesitas tu propia copia.",
-  "voz": "Lo importante: estos ports no incluyen el juego. Necesitas tu propia copia.",
+  "texto": "Lo importante: estos proyectos no incluyen el juego. Necesitas tu propia copia.",
+  "voz": "Lo importante: estos proyectos no incluyen el juego. Necesitas tu propia copia.",
   "clave": [
    "no",
    "incluyen",

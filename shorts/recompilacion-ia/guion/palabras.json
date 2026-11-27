@@ -2059,15 +2059,15 @@
 "id": "w257",
 "s": "s25",
 "text": "panorámica,",
-"start": 102.14,
-"end": 103.25,
+"start": 102.09,
+"end": 103.22,
 "clave": true
 },
 {
 "id": "w258",
 "s": "s25",
 "text": "muchos",
-"start": 103.63,
+"start": 103.22,
 "end": 103.64,
 "clave": false
 },
@@ -2075,1352 +2075,1376 @@
 "id": "w259",
 "s": "s25",
 "text": "más",
-"start": 103.93,
-"end": 104.14,
+"start": 103.92,
+"end": 104.07,
 "clave": false
 },
 {
 "id": "w260",
 "s": "s25",
 "text": "FPS,",
-"start": 104.19,
-"end": 104.65,
+"start": 104.07,
+"end": 104.54,
 "clave": true
 },
 {
 "id": "w261",
 "s": "s25",
 "text": "menos",
-"start": 104.65,
-"end": 105.14,
+"start": 104.54,
+"end": 105.02,
 "clave": false
 },
 {
 "id": "w262",
 "s": "s25",
 "text": "retraso",
-"start": 105.14,
-"end": 105.81,
+"start": 105.02,
+"end": 105.67,
 "clave": true
 },
 {
 "id": "w263",
 "s": "s25",
 "text": "y",
-"start": 105.81,
-"end": 105.91,
+"start": 105.67,
+"end": 105.76,
 "clave": false
 },
 {
 "id": "w264",
 "s": "s25",
-"text": "mods.",
-"start": 105.91,
-"end": 107.631,
+"text": "modificaciones",
+"start": 105.76,
+"end": 107.15,
 "clave": true
 },
 {
 "id": "w265",
-"s": "s26",
-"text": "Ojo:",
-"start": 107.937,
-"end": 108.192,
+"s": "s25",
+"text": "de",
+"start": 107.24,
+"end": 107.34,
 "clave": false
 },
 {
 "id": "w266",
-"s": "s26",
-"text": "esto",
-"start": 108.22,
-"end": 108.58,
+"s": "s25",
+"text": "la",
+"start": 107.34,
+"end": 107.35,
 "clave": false
 },
 {
 "id": "w267",
-"s": "s26",
-"text": "no",
-"start": 108.58,
-"end": 108.6,
+"s": "s25",
+"text": "comunidad.",
+"start": 107.44,
+"end": 107.82,
 "clave": false
 },
 {
 "id": "w268",
 "s": "s26",
-"text": "es",
-"start": 108.71,
-"end": 108.86,
+"text": "Ojo:",
+"start": 107.88,
+"end": 108.13,
 "clave": false
 },
 {
 "id": "w269",
 "s": "s26",
-"text": "lo",
-"start": 108.86,
-"end": 109.16,
+"text": "esto",
+"start": 108.25,
+"end": 108.41,
 "clave": false
 },
 {
 "id": "w270",
 "s": "s26",
-"text": "mismo",
-"start": 109.16,
-"end": 109.29,
+"text": "no",
+"start": 108.41,
+"end": 108.54,
 "clave": false
 },
 {
 "id": "w271",
 "s": "s26",
-"text": "que",
-"start": 109.41,
-"end": 109.49,
+"text": "es",
+"start": 108.54,
+"end": 108.67,
 "clave": false
 },
 {
 "id": "w272",
 "s": "s26",
-"text": "una",
-"start": 109.49,
-"end": 109.68,
+"text": "lo",
+"start": 108.67,
+"end": 108.8,
 "clave": false
 },
 {
 "id": "w273",
 "s": "s26",
-"text": "decompilación.",
-"start": 109.68,
-"end": 110.369,
-"clave": true
+"text": "mismo",
+"start": 108.8,
+"end": 109.1,
+"clave": false
 },
 {
 "id": "w274",
-"s": "s27",
-"text": "Decompilar",
-"start": 110.562,
-"end": 111.289,
+"s": "s26",
+"text": "que",
+"start": 109.2,
+"end": 109.34,
 "clave": false
 },
 {
 "id": "w275",
-"s": "s27",
-"text": "es",
-"start": 111.37,
-"end": 111.49,
+"s": "s26",
+"text": "una",
+"start": 109.34,
+"end": 109.54,
 "clave": false
 },
 {
 "id": "w276",
-"s": "s27",
-"text": "reescribir",
-"start": 111.49,
-"end": 112.13,
-"clave": false
+"s": "s26",
+"text": "decompilación.",
+"start": 109.54,
+"end": 110.55,
+"clave": true
 },
 {
 "id": "w277",
 "s": "s27",
-"text": "el",
-"start": 112.13,
-"end": 112.26,
+"text": "Decompilar",
+"start": 110.778,
+"end": 111.221,
 "clave": false
 },
 {
 "id": "w278",
 "s": "s27",
-"text": "juego",
-"start": 112.26,
-"end": 112.53,
+"text": "es",
+"start": 111.27,
+"end": 111.37,
 "clave": false
 },
 {
 "id": "w279",
 "s": "s27",
-"text": "a",
-"start": 112.53,
-"end": 112.79,
-"clave": true
+"text": "reescribir",
+"start": 111.53,
+"end": 112.18,
+"clave": false
 },
 {
 "id": "w280",
 "s": "s27",
-"text": "mano",
-"start": 112.79,
-"end": 112.98,
-"clave": true
+"text": "el",
+"start": 112.18,
+"end": 112.25,
+"clave": false
 },
 {
 "id": "w281",
 "s": "s27",
-"text": "en",
-"start": 112.98,
-"end": 113.21,
+"text": "juego",
+"start": 112.31,
+"end": 112.59,
 "clave": false
 },
 {
 "id": "w282",
 "s": "s27",
-"text": "código",
-"start": 113.21,
-"end": 113.62,
-"clave": false
+"text": "a",
+"start": 112.59,
+"end": 112.65,
+"clave": true
 },
 {
 "id": "w283",
 "s": "s27",
-"text": "legible,",
-"start": 113.62,
-"end": 114.02,
-"clave": false
+"text": "mano",
+"start": 112.65,
+"end": 112.9,
+"clave": true
 },
 {
 "id": "w284",
 "s": "s27",
-"text": "y",
-"start": 114.1,
-"end": 114.38,
+"text": "en",
+"start": 112.9,
+"end": 113.09,
 "clave": false
 },
 {
 "id": "w285",
 "s": "s27",
-"text": "puede",
-"start": 114.56,
-"end": 114.69,
+"text": "código",
+"start": 113.09,
+"end": 113.5,
 "clave": false
 },
 {
 "id": "w286",
 "s": "s27",
-"text": "llevar",
-"start": 114.81,
-"end": 115.1,
+"text": "legible,",
+"start": 113.5,
+"end": 114.02,
 "clave": false
 },
 {
 "id": "w287",
 "s": "s27",
-"text": "años.",
-"start": 115.1,
-"end": 115.55,
-"clave": true
+"text": "y",
+"start": 114.02,
+"end": 114.09,
+"clave": false
 },
 {
 "id": "w288",
-"s": "s28",
-"text": "Recompilar",
-"start": 115.575,
-"end": 116.245,
+"s": "s27",
+"text": "puede",
+"start": 114.09,
+"end": 114.46,
 "clave": false
 },
 {
 "id": "w289",
-"s": "s28",
-"text": "es",
-"start": 116.32,
-"end": 116.45,
+"s": "s27",
+"text": "llevar",
+"start": 114.55,
+"end": 114.92,
 "clave": false
 },
 {
 "id": "w290",
-"s": "s28",
-"text": "automático:",
-"start": 116.45,
-"end": 117.3,
+"s": "s27",
+"text": "años.",
+"start": 114.92,
+"end": 115.44,
 "clave": true
 },
 {
 "id": "w291",
 "s": "s28",
-"text": "el",
-"start": 117.3,
-"end": 117.43,
+"text": "Recompilar",
+"start": 115.79,
+"end": 116.276,
 "clave": false
 },
 {
 "id": "w292",
 "s": "s28",
-"text": "código",
-"start": 117.43,
-"end": 117.82,
+"text": "es",
+"start": 116.33,
+"end": 116.45,
 "clave": false
 },
 {
 "id": "w293",
 "s": "s28",
-"text": "no",
-"start": 117.82,
-"end": 117.93,
-"clave": false
+"text": "automático:",
+"start": 116.83,
+"end": 117.54,
+"clave": true
 },
 {
 "id": "w294",
 "s": "s28",
-"text": "es",
-"start": 117.93,
-"end": 118.08,
+"text": "el",
+"start": 117.54,
+"end": 117.73,
 "clave": false
 },
 {
 "id": "w295",
 "s": "s28",
-"text": "bonito,",
-"start": 118.08,
-"end": 118.7,
+"text": "código",
+"start": 117.73,
+"end": 118.07,
 "clave": false
 },
 {
 "id": "w296",
 "s": "s28",
-"text": "pero",
-"start": 118.7,
-"end": 118.9,
+"text": "no",
+"start": 118.07,
+"end": 118.18,
 "clave": false
 },
 {
 "id": "w297",
 "s": "s28",
-"text": "funciona.",
-"start": 118.9,
-"end": 119.42,
-"clave": true
+"text": "es",
+"start": 118.2,
+"end": 118.27,
+"clave": false
 },
 {
 "id": "w298",
-"s": "s29",
-"text": "Aun",
-"start": 119.5,
-"end": 119.98,
+"s": "s28",
+"text": "bonito,",
+"start": 118.35,
+"end": 118.82,
 "clave": false
 },
 {
 "id": "w299",
-"s": "s29",
-"text": "así,",
-"start": 119.98,
-"end": 120.26,
+"s": "s28",
+"text": "pero",
+"start": 118.92,
+"end": 119.11,
 "clave": false
 },
 {
 "id": "w300",
-"s": "s29",
-"text": "cada",
-"start": 120.26,
-"end": 120.578,
-"clave": false
+"s": "s28",
+"text": "funciona.",
+"start": 119.19,
+"end": 119.87,
+"clave": true
 },
 {
 "id": "w301",
 "s": "s29",
-"text": "port",
-"start": 120.613,
-"end": 120.772,
+"text": "Aun",
+"start": 119.87,
+"end": 120.07,
 "clave": false
 },
 {
 "id": "w302",
 "s": "s29",
-"text": "necesitaba",
-"start": 120.79,
-"end": 121.47,
+"text": "así,",
+"start": 120.07,
+"end": 120.46,
 "clave": false
 },
 {
 "id": "w303",
 "s": "s29",
-"text": "meses",
-"start": 121.47,
-"end": 121.81,
-"clave": true
+"text": "cada",
+"start": 120.46,
+"end": 120.78,
+"clave": false
 },
 {
 "id": "w304",
 "s": "s29",
-"text": "de",
-"start": 121.81,
-"end": 121.94,
+"text": "port",
+"start": 120.78,
+"end": 121.09,
 "clave": false
 },
 {
 "id": "w305",
 "s": "s29",
-"text": "trabajo",
-"start": 121.94,
-"end": 122.42,
+"text": "necesitaba",
+"start": 121.09,
+"end": 121.91,
 "clave": false
 },
 {
 "id": "w306",
 "s": "s29",
-"text": "manual.",
-"start": 122.42,
-"end": 122.87,
-"clave": false
+"text": "meses",
+"start": 121.91,
+"end": 122.34,
+"clave": true
 },
 {
 "id": "w307",
-"s": "s30",
-"text": "Aquí",
-"start": 123.09,
-"end": 123.3,
+"s": "s29",
+"text": "de",
+"start": 122.34,
+"end": 122.49,
 "clave": false
 },
 {
 "id": "w308",
-"s": "s30",
-"text": "entra",
-"start": 123.3,
-"end": 123.64,
+"s": "s29",
+"text": "trabajo",
+"start": 122.5,
+"end": 122.9,
 "clave": false
 },
 {
 "id": "w309",
-"s": "s30",
-"text": "la",
-"start": 123.64,
-"end": 123.77,
+"s": "s29",
+"text": "manual.",
+"start": 122.9,
+"end": 123.18,
 "clave": false
 },
 {
 "id": "w310",
 "s": "s30",
-"text": "inteligencia",
-"start": 123.77,
-"end": 124.58,
-"clave": true
+"text": "Aquí",
+"start": 123.36,
+"end": 123.47,
+"clave": false
 },
 {
 "id": "w311",
 "s": "s30",
-"text": "artificial.",
-"start": 124.58,
-"end": 125.58,
-"clave": true
+"text": "entra",
+"start": 123.47,
+"end": 123.83,
+"clave": false
 },
 {
 "id": "w312",
-"s": "s31",
-"text": "Los",
-"start": 125.58,
-"end": 125.98,
+"s": "s30",
+"text": "la",
+"start": 123.83,
+"end": 123.91,
 "clave": false
 },
 {
 "id": "w313",
-"s": "s31",
-"text": "asistentes",
-"start": 126.11,
-"end": 126.63,
-"clave": false
+"s": "s30",
+"text": "inteligencia",
+"start": 123.99,
+"end": 124.75,
+"clave": true
 },
 {
 "id": "w314",
-"s": "s31",
-"text": "de",
-"start": 126.64,
-"end": 126.71,
-"clave": false
+"s": "s30",
+"text": "artificial.",
+"start": 124.83,
+"end": 125.76,
+"clave": true
 },
 {
 "id": "w315",
 "s": "s31",
-"text": "código",
-"start": 126.79,
-"end": 127.17,
+"text": "Los",
+"start": 126.087,
+"end": 126.132,
 "clave": false
 },
 {
 "id": "w316",
 "s": "s31",
-"text": "ayudan",
-"start": 127.17,
-"end": 127.55,
+"text": "asistentes",
+"start": 126.01,
+"end": 126.68,
 "clave": false
 },
 {
 "id": "w317",
 "s": "s31",
-"text": "a",
-"start": 127.55,
-"end": 127.63,
+"text": "de",
+"start": 126.68,
+"end": 126.73,
 "clave": false
 },
 {
 "id": "w318",
 "s": "s31",
-"text": "encontrar",
-"start": 127.63,
-"end": 128.21,
+"text": "código",
+"start": 127.01,
+"end": 127.14,
 "clave": false
 },
 {
 "id": "w319",
 "s": "s31",
-"text": "funciones,",
-"start": 128.27,
-"end": 128.95,
-"clave": true
+"text": "ayudan",
+"start": 127.4,
+"end": 127.78,
+"clave": false
 },
 {
 "id": "w320",
 "s": "s31",
-"text": "escribir",
-"start": 128.95,
-"end": 129.48,
+"text": "a",
+"start": 127.78,
+"end": 127.82,
 "clave": false
 },
 {
 "id": "w321",
 "s": "s31",
-"text": "esa",
-"start": 129.48,
-"end": 129.53,
+"text": "encontrar",
+"start": 127.82,
+"end": 128.22,
 "clave": false
 },
 {
 "id": "w322",
 "s": "s31",
-"text": "capa",
-"start": 129.68,
-"end": 129.94,
+"text": "funciones,",
+"start": 128.22,
+"end": 128.82,
 "clave": true
 },
 {
 "id": "w323",
 "s": "s31",
-"text": "y",
-"start": 129.94,
-"end": 129.97,
+"text": "escribir",
+"start": 129.01,
+"end": 129.38,
 "clave": false
 },
 {
 "id": "w324",
 "s": "s31",
-"text": "cazar",
-"start": 129.97,
-"end": 130.294,
+"text": "esa",
+"start": 129.38,
+"end": 129.55,
 "clave": false
 },
 {
 "id": "w325",
 "s": "s31",
-"text": "errores",
-"start": 130.33,
-"end": 130.86,
+"text": "capa",
+"start": 129.63,
+"end": 129.87,
 "clave": true
 },
 {
 "id": "w326",
 "s": "s31",
-"text": "mucho",
-"start": 130.86,
-"end": 131.15,
+"text": "y",
+"start": 129.87,
+"end": 129.94,
 "clave": false
 },
 {
 "id": "w327",
 "s": "s31",
-"text": "más",
-"start": 131.15,
-"end": 131.34,
+"text": "cazar",
+"start": 129.94,
+"end": 130.255,
 "clave": false
 },
 {
 "id": "w328",
 "s": "s31",
-"text": "rápido.",
-"start": 131.34,
-"end": 131.75,
+"text": "errores",
+"start": 130.29,
+"end": 130.78,
 "clave": true
 },
 {
 "id": "w329",
-"s": "s32",
-"text": "Y",
-"start": 132.034,
-"end": 132.056,
+"s": "s31",
+"text": "mucho",
+"start": 130.78,
+"end": 131.13,
 "clave": false
 },
 {
 "id": "w330",
-"s": "s32",
-"text": "en",
-"start": 132.059,
-"end": 132.082,
+"s": "s31",
+"text": "más",
+"start": 131.13,
+"end": 131.34,
 "clave": false
 },
 {
 "id": "w331",
-"s": "s32",
-"text": "2026",
-"start": 132.0,
-"end": 132.92,
-"clave": false
+"s": "s31",
+"text": "rápido.",
+"start": 131.34,
+"end": 131.98,
+"clave": true
 },
 {
 "id": "w332",
 "s": "s32",
-"text": "están",
-"start": 132.92,
-"end": 133.3,
+"text": "Y",
+"start": 132.25,
+"end": 132.273,
 "clave": false
 },
 {
 "id": "w333",
 "s": "s32",
-"text": "saliendo",
-"start": 133.3,
-"end": 133.91,
+"text": "en",
+"start": 132.275,
+"end": 132.298,
 "clave": false
 },
 {
 "id": "w334",
 "s": "s32",
-"text": "más",
-"start": 133.91,
-"end": 134.14,
-"clave": true
+"text": "2026",
+"start": 132.25,
+"end": 133.35,
+"clave": false
 },
 {
 "id": "w335",
 "s": "s32",
-"text": "ports",
-"start": 134.14,
-"end": 134.39,
+"text": "están",
+"start": 133.35,
+"end": 133.81,
 "clave": false
 },
 {
 "id": "w336",
 "s": "s32",
-"text": "de",
-"start": 134.61,
-"end": 134.67,
+"text": "saliendo",
+"start": 133.81,
+"end": 134.58,
 "clave": false
 },
 {
 "id": "w337",
 "s": "s32",
-"text": "este",
-"start": 134.67,
-"end": 134.97,
-"clave": false
+"text": "más",
+"start": 134.58,
+"end": 134.79,
+"clave": true
 },
 {
 "id": "w338",
 "s": "s32",
-"text": "tipo",
-"start": 134.97,
-"end": 135.27,
+"text": "ports",
+"start": 134.79,
+"end": 135.13,
 "clave": false
 },
 {
 "id": "w339",
 "s": "s32",
-"text": "que",
-"start": 135.27,
+"text": "de",
+"start": 135.13,
 "end": 135.33,
-"clave": true
+"clave": false
 },
 {
 "id": "w340",
 "s": "s32",
-"text": "nunca.",
-"start": 135.54,
-"end": 136.11,
-"clave": true
+"text": "este",
+"start": 135.33,
+"end": 135.44,
+"clave": false
 },
 {
 "id": "w341",
-"s": "s33",
-"text": "Pero",
-"start": 136.11,
-"end": 136.41,
+"s": "s32",
+"text": "tipo",
+"start": 135.57,
+"end": 135.74,
 "clave": false
 },
 {
 "id": "w342",
-"s": "s33",
-"text": "no",
-"start": 136.41,
-"end": 136.56,
+"s": "s32",
+"text": "que",
+"start": 135.74,
+"end": 135.87,
 "clave": true
 },
 {
 "id": "w343",
-"s": "s33",
-"text": "todo",
-"start": 136.56,
-"end": 136.82,
+"s": "s32",
+"text": "nunca.",
+"start": 135.95,
+"end": 136.4,
 "clave": true
 },
 {
 "id": "w344",
 "s": "s33",
-"text": "el",
-"start": 136.9,
-"end": 137.1,
+"text": "Pero",
+"start": 136.4,
+"end": 136.64,
 "clave": false
 },
 {
 "id": "w345",
 "s": "s33",
-"text": "mundo",
-"start": 137.1,
-"end": 137.35,
-"clave": false
+"text": "no",
+"start": 136.64,
+"end": 136.71,
+"clave": true
 },
 {
 "id": "w346",
 "s": "s33",
-"text": "lo",
-"start": 137.35,
-"end": 137.45,
-"clave": false
+"text": "todo",
+"start": 136.79,
+"end": 137.0,
+"clave": true
 },
 {
 "id": "w347",
 "s": "s33",
-"text": "celebra.",
-"start": 137.45,
-"end": 137.98,
+"text": "el",
+"start": 137.0,
+"end": 137.12,
 "clave": false
 },
 {
 "id": "w348",
-"s": "s34",
-"text": "Parte",
-"start": 138.17,
-"end": 138.28,
+"s": "s33",
+"text": "mundo",
+"start": 137.12,
+"end": 137.37,
 "clave": false
 },
 {
 "id": "w349",
-"s": "s34",
-"text": "de",
-"start": 138.41,
-"end": 138.47,
+"s": "s33",
+"text": "lo",
+"start": 137.43,
+"end": 137.54,
 "clave": false
 },
 {
 "id": "w350",
-"s": "s34",
-"text": "la",
-"start": 138.47,
-"end": 138.61,
+"s": "s33",
+"text": "celebra.",
+"start": 137.54,
+"end": 138.22,
 "clave": false
 },
 {
 "id": "w351",
 "s": "s34",
-"text": "comunidad",
-"start": 138.61,
-"end": 139.23,
+"text": "Parte",
+"start": 138.22,
+"end": 138.56,
 "clave": false
 },
 {
 "id": "w352",
 "s": "s34",
-"text": "rechaza",
-"start": 139.23,
-"end": 139.7,
-"clave": true
+"text": "de",
+"start": 138.56,
+"end": 138.68,
+"clave": false
 },
 {
 "id": "w353",
 "s": "s34",
-"text": "los",
-"start": 139.7,
-"end": 139.91,
+"text": "la",
+"start": 138.68,
+"end": 138.69,
 "clave": false
 },
 {
 "id": "w354",
 "s": "s34",
-"text": "ports",
-"start": 139.91,
-"end": 140.21,
+"text": "comunidad",
+"start": 139.07,
+"end": 139.46,
 "clave": false
 },
 {
 "id": "w355",
 "s": "s34",
-"text": "hechos",
-"start": 140.27,
-"end": 140.59,
-"clave": false
+"text": "rechaza",
+"start": 139.46,
+"end": 140.18,
+"clave": true
 },
 {
 "id": "w356",
 "s": "s34",
-"text": "con",
-"start": 140.81,
-"end": 140.88,
+"text": "los",
+"start": 140.26,
+"end": 140.42,
 "clave": false
 },
 {
 "id": "w357",
 "s": "s34",
-"text": "inteligencia",
-"start": 140.88,
-"end": 141.53,
+"text": "ports",
+"start": 140.42,
+"end": 140.7,
 "clave": false
 },
 {
 "id": "w358",
 "s": "s34",
-"text": "artificial,",
-"start": 142.2,
-"end": 142.6,
+"text": "hechos",
+"start": 140.83,
+"end": 141.0,
 "clave": false
 },
 {
 "id": "w359",
 "s": "s34",
-"text": "por",
-"start": 142.6,
-"end": 142.82,
+"text": "con",
+"start": 141.13,
+"end": 141.3,
 "clave": false
 },
 {
 "id": "w360",
 "s": "s34",
-"text": "calidad",
-"start": 142.82,
-"end": 143.15,
-"clave": true
+"text": "inteligencia",
+"start": 141.3,
+"end": 142.11,
+"clave": false
 },
 {
 "id": "w361",
 "s": "s34",
-"text": "y",
-"start": 143.23,
-"end": 143.54,
+"text": "artificial,",
+"start": 142.11,
+"end": 142.78,
 "clave": false
 },
 {
 "id": "w362",
 "s": "s34",
 "text": "por",
-"start": 143.54,
-"end": 143.75,
+"start": 142.78,
+"end": 142.93,
 "clave": false
 },
 {
 "id": "w363",
 "s": "s34",
-"text": "dudas",
-"start": 143.82,
-"end": 144.1,
-"clave": false
+"text": "calidad",
+"start": 142.99,
+"end": 143.31,
+"clave": true
 },
 {
 "id": "w364",
 "s": "s34",
-"text": "legales.",
-"start": 144.28,
-"end": 144.75,
-"clave": true
+"text": "y",
+"start": 143.31,
+"end": 143.54,
+"clave": false
 },
 {
 "id": "w365",
-"s": "s35",
-"text": "Y",
-"start": 144.874,
-"end": 144.968,
+"s": "s34",
+"text": "por",
+"start": 143.54,
+"end": 143.71,
 "clave": false
 },
 {
 "id": "w366",
-"s": "s35",
-"text": "algunas",
-"start": 144.978,
-"end": 145.259,
+"s": "s34",
+"text": "dudas",
+"start": 143.71,
+"end": 144.03,
 "clave": false
 },
 {
 "id": "w367",
-"s": "s35",
-"text": "herramientas",
-"start": 145.29,
-"end": 146.09,
-"clave": false
+"s": "s34",
+"text": "legales.",
+"start": 144.04,
+"end": 144.77,
+"clave": true
 },
 {
 "id": "w368",
 "s": "s35",
-"text": "de",
-"start": 146.09,
-"end": 146.22,
+"text": "Y",
+"start": 145.09,
+"end": 145.139,
 "clave": false
 },
 {
 "id": "w369",
 "s": "s35",
-"text": "inteligencia",
-"start": 146.22,
-"end": 147.01,
+"text": "algunas",
+"start": 145.145,
+"end": 145.294,
 "clave": false
 },
 {
 "id": "w370",
 "s": "s35",
-"text": "artificial",
-"start": 147.01,
-"end": 147.65,
+"text": "herramientas",
+"start": 145.31,
+"end": 146.14,
 "clave": false
 },
 {
 "id": "w371",
 "s": "s35",
-"text": "ya",
-"start": 147.65,
-"end": 147.81,
+"text": "de",
+"start": 146.14,
+"end": 146.34,
 "clave": false
 },
 {
 "id": "w372",
 "s": "s35",
-"text": "se",
-"start": 147.81,
-"end": 147.94,
-"clave": true
+"text": "inteligencia",
+"start": 146.52,
+"end": 147.06,
+"clave": false
 },
 {
 "id": "w373",
 "s": "s35",
-"text": "niegan",
-"start": 147.94,
-"end": 148.34,
-"clave": true
+"text": "artificial",
+"start": 147.07,
+"end": 147.62,
+"clave": false
 },
 {
 "id": "w374",
 "s": "s35",
-"text": "a",
-"start": 148.34,
-"end": 148.4,
+"text": "ya",
+"start": 147.72,
+"end": 147.81,
 "clave": false
 },
 {
 "id": "w375",
 "s": "s35",
-"text": "recrear",
-"start": 148.4,
-"end": 148.76,
-"clave": false
+"text": "se",
+"start": 147.81,
+"end": 147.91,
+"clave": true
 },
 {
 "id": "w376",
 "s": "s35",
-"text": "juegos",
-"start": 148.86,
-"end": 149.27,
-"clave": false
+"text": "niegan",
+"start": 147.99,
+"end": 148.29,
+"clave": true
 },
 {
 "id": "w377",
 "s": "s35",
-"text": "con",
-"start": 149.35,
-"end": 149.54,
+"text": "a",
+"start": 148.29,
+"end": 148.35,
 "clave": false
 },
 {
 "id": "w378",
 "s": "s35",
-"text": "derechos",
-"start": 149.73,
-"end": 150.1,
-"clave": true
+"text": "recrear",
+"start": 148.35,
+"end": 148.78,
+"clave": false
 },
 {
 "id": "w379",
 "s": "s35",
-"text": "de",
-"start": 150.1,
-"end": 150.24,
+"text": "juegos",
+"start": 148.78,
+"end": 148.95,
 "clave": false
 },
 {
 "id": "w380",
 "s": "s35",
-"text": "autor.",
-"start": 150.24,
-"end": 150.8,
+"text": "con",
+"start": 149.17,
+"end": 149.33,
 "clave": false
 },
 {
 "id": "w381",
-"s": "s36",
-"text": "Lo",
-"start": 151.432,
-"end": 151.477,
-"clave": false
+"s": "s35",
+"text": "derechos",
+"start": 149.33,
+"end": 149.82,
+"clave": true
 },
 {
 "id": "w382",
-"s": "s36",
-"text": "importante:",
-"start": 150.94,
-"end": 151.77,
+"s": "s35",
+"text": "de",
+"start": 149.82,
+"end": 149.89,
 "clave": false
 },
 {
 "id": "w383",
-"s": "s36",
-"text": "estos",
-"start": 151.83,
-"end": 152.13,
+"s": "s35",
+"text": "autor.",
+"start": 150.25,
+"end": 150.29,
 "clave": false
 },
 {
 "id": "w384",
 "s": "s36",
-"text": "ports",
-"start": 152.13,
-"end": 152.48,
+"text": "Lo",
+"start": 151.648,
+"end": 151.693,
 "clave": false
 },
 {
 "id": "w385",
 "s": "s36",
-"text": "no",
-"start": 152.48,
-"end": 152.62,
-"clave": true
+"text": "importante:",
+"start": 150.83,
+"end": 152.42,
+"clave": false
 },
 {
 "id": "w386",
 "s": "s36",
-"text": "incluyen",
-"start": 152.62,
-"end": 153.09,
-"clave": true
+"text": "estos",
+"start": 152.6,
+"end": 152.7,
+"clave": false
 },
 {
 "id": "w387",
 "s": "s36",
-"text": "el",
-"start": 153.09,
-"end": 153.35,
+"text": "proyectos",
+"start": 152.7,
+"end": 153.15,
 "clave": false
 },
 {
 "id": "w388",
 "s": "s36",
-"text": "juego.",
-"start": 153.35,
-"end": 153.81,
-"clave": false
+"text": "no",
+"start": 153.23,
+"end": 153.32,
+"clave": true
 },
 {
 "id": "w389",
 "s": "s36",
-"text": "Necesitas",
-"start": 153.81,
-"end": 154.44,
-"clave": false
+"text": "incluyen",
+"start": 153.32,
+"end": 153.7,
+"clave": true
 },
 {
 "id": "w390",
 "s": "s36",
-"text": "tu",
-"start": 154.44,
-"end": 154.58,
+"text": "el",
+"start": 153.8,
+"end": 153.88,
 "clave": false
 },
 {
 "id": "w391",
 "s": "s36",
-"text": "propia",
-"start": 154.58,
-"end": 155.0,
-"clave": true
+"text": "juego.",
+"start": 153.88,
+"end": 154.33,
+"clave": false
 },
 {
 "id": "w392",
 "s": "s36",
-"text": "copia.",
-"start": 155.0,
-"end": 155.42,
-"clave": true
+"text": "Necesitas",
+"start": 154.33,
+"end": 154.84,
+"clave": false
 },
 {
 "id": "w393",
-"s": "s37",
-"text": "Y",
-"start": 155.731,
-"end": 155.754,
+"s": "s36",
+"text": "tu",
+"start": 154.84,
+"end": 154.95,
 "clave": false
 },
 {
 "id": "w394",
-"s": "s37",
-"text": "no",
-"start": 155.756,
-"end": 155.779,
+"s": "s36",
+"text": "propia",
+"start": 154.95,
+"end": 155.29,
 "clave": true
 },
 {
 "id": "w395",
-"s": "s37",
-"text": "todos",
-"start": 155.61,
-"end": 155.86,
+"s": "s36",
+"text": "copia.",
+"start": 155.29,
+"end": 155.82,
 "clave": true
 },
 {
 "id": "w396",
 "s": "s37",
-"text": "los",
-"start": 155.86,
-"end": 156.02,
+"text": "Y",
+"start": 156.119,
+"end": 156.169,
 "clave": false
 },
 {
 "id": "w397",
 "s": "s37",
-"text": "juegos",
-"start": 156.02,
-"end": 156.35,
-"clave": false
+"text": "no",
+"start": 156.174,
+"end": 156.224,
+"clave": true
 },
 {
 "id": "w398",
 "s": "s37",
-"text": "se",
-"start": 156.37,
-"end": 156.44,
-"clave": false
+"text": "todos",
+"start": 156.23,
+"end": 156.49,
+"clave": true
 },
 {
 "id": "w399",
 "s": "s37",
-"text": "pueden",
-"start": 156.46,
-"end": 156.7,
+"text": "los",
+"start": 156.49,
+"end": 156.65,
 "clave": false
 },
 {
 "id": "w400",
 "s": "s37",
-"text": "recompilar",
-"start": 156.8,
-"end": 157.34,
+"text": "juegos",
+"start": 156.65,
+"end": 156.85,
 "clave": false
 },
 {
 "id": "w401",
 "s": "s37",
-"text": "fácilmente:",
-"start": 157.34,
-"end": 158.03,
+"text": "se",
+"start": 156.91,
+"end": 157.06,
 "clave": false
 },
 {
 "id": "w402",
 "s": "s37",
-"text": "cada",
-"start": 158.26,
-"end": 158.28,
+"text": "pueden",
+"start": 157.06,
+"end": 157.26,
 "clave": false
 },
 {
 "id": "w403",
 "s": "s37",
-"text": "uno",
-"start": 158.28,
-"end": 158.44,
+"text": "recompilar",
+"start": 157.44,
+"end": 157.79,
 "clave": false
 },
 {
 "id": "w404",
 "s": "s37",
-"text": "tiene",
-"start": 158.44,
-"end": 158.72,
+"text": "fácilmente:",
+"start": 157.79,
+"end": 158.49,
 "clave": false
 },
 {
 "id": "w405",
 "s": "s37",
-"text": "sus",
-"start": 158.72,
-"end": 158.88,
+"text": "cada",
+"start": 158.49,
+"end": 158.7,
 "clave": false
 },
 {
 "id": "w406",
 "s": "s37",
-"text": "trucos.",
-"start": 158.88,
-"end": 159.42,
-"clave": true
+"text": "uno",
+"start": 158.7,
+"end": 158.83,
+"clave": false
 },
 {
 "id": "w407",
-"s": "s38",
-"text": "Aun",
-"start": 160.101,
-"end": 160.116,
+"s": "s37",
+"text": "tiene",
+"start": 158.91,
+"end": 159.12,
 "clave": false
 },
 {
 "id": "w408",
-"s": "s38",
-"text": "así,",
-"start": 160.118,
-"end": 160.148,
+"s": "s37",
+"text": "sus",
+"start": 159.14,
+"end": 159.29,
 "clave": false
 },
 {
 "id": "w409",
-"s": "s38",
-"text": "ya",
-"start": 160.03,
-"end": 160.17,
-"clave": false
+"s": "s37",
+"text": "trucos.",
+"start": 159.29,
+"end": 159.82,
+"clave": true
 },
 {
 "id": "w410",
 "s": "s38",
-"text": "hay",
-"start": 160.17,
-"end": 160.39,
+"text": "Aun",
+"start": 160.489,
+"end": 160.534,
 "clave": false
 },
 {
 "id": "w411",
 "s": "s38",
-"text": "proyectos",
-"start": 160.39,
-"end": 161.03,
+"text": "así,",
+"start": 160.24,
+"end": 160.81,
 "clave": false
 },
 {
 "id": "w412",
 "s": "s38",
-"text": "experimentales",
-"start": 161.11,
-"end": 162.06,
-"clave": true
+"text": "ya",
+"start": 160.96,
+"end": 161.12,
+"clave": false
 },
 {
 "id": "w413",
 "s": "s38",
-"text": "para",
-"start": 162.06,
-"end": 162.35,
+"text": "hay",
+"start": 161.12,
+"end": 161.22,
 "clave": false
 },
 {
 "id": "w414",
 "s": "s38",
-"text": "otras",
-"start": 162.35,
-"end": 162.71,
-"clave": true
+"text": "proyectos",
+"start": 161.49,
+"end": 162.26,
+"clave": false
 },
 {
 "id": "w415",
 "s": "s38",
-"text": "consolas.",
-"start": 162.71,
-"end": 163.701,
+"text": "experimentales",
+"start": 162.26,
+"end": 162.98,
 "clave": true
 },
 {
 "id": "w416",
-"s": "s39",
-"text": "¿Qué",
-"start": 163.926,
-"end": 164.083,
+"s": "s38",
+"text": "para",
+"start": 162.98,
+"end": 163.18,
 "clave": false
 },
 {
 "id": "w417",
-"s": "s39",
-"text": "juego",
-"start": 164.1,
-"end": 164.38,
-"clave": false
+"s": "s38",
+"text": "otras",
+"start": 163.18,
+"end": 163.42,
+"clave": true
 },
 {
 "id": "w418",
-"s": "s39",
-"text": "te",
-"start": 164.38,
-"end": 164.5,
-"clave": false
+"s": "s38",
+"text": "consolas.",
+"start": 163.42,
+"end": 164.121,
+"clave": true
 },
 {
 "id": "w419",
 "s": "s39",
-"text": "gustaría",
-"start": 164.58,
-"end": 164.94,
+"text": "¿Qué",
+"start": 164.314,
+"end": 164.359,
 "clave": false
 },
 {
 "id": "w420",
 "s": "s39",
-"text": "ver",
-"start": 164.94,
-"end": 165.06,
+"text": "juego",
+"start": 164.32,
+"end": 164.62,
 "clave": false
 },
 {
 "id": "w421",
 "s": "s39",
-"text": "nativo",
-"start": 165.06,
-"end": 165.5,
-"clave": true
+"text": "te",
+"start": 164.62,
+"end": 164.7,
+"clave": false
 },
 {
 "id": "w422",
 "s": "s39",
-"text": "en",
-"start": 165.5,
-"end": 165.68,
+"text": "gustaría",
+"start": 164.8,
+"end": 165.22,
 "clave": false
 },
 {
 "id": "w423",
 "s": "s39",
-"text": "PC?",
-"start": 165.68,
-"end": 165.8,
+"text": "ver",
+"start": 165.22,
+"end": 165.4,
 "clave": false
 },
 {
 "id": "w424",
 "s": "s39",
-"text": "Te",
-"start": 165.93,
-"end": 166.0,
-"clave": false
+"text": "nativo",
+"start": 165.4,
+"end": 165.76,
+"clave": true
 },
 {
 "id": "w425",
 "s": "s39",
-"text": "leo",
-"start": 166.0,
-"end": 166.15,
+"text": "en",
+"start": 165.76,
+"end": 165.88,
 "clave": false
 },
 {
 "id": "w426",
 "s": "s39",
-"text": "en",
-"start": 166.16,
-"end": 166.23,
+"text": "PC?",
+"start": 165.88,
+"end": 166.03,
 "clave": false
 },
 {
 "id": "w427",
 "s": "s39",
+"text": "Te",
+"start": 166.25,
+"end": 166.3,
+"clave": false
+},
+{
+"id": "w428",
+"s": "s39",
+"text": "leo",
+"start": 166.3,
+"end": 166.48,
+"clave": false
+},
+{
+"id": "w429",
+"s": "s39",
+"text": "en",
+"start": 166.48,
+"end": 166.6,
+"clave": false
+},
+{
+"id": "w430",
+"s": "s39",
 "text": "comentarios.",
-"start": 166.31,
-"end": 167.07,
+"start": 166.6,
+"end": 167.49,
 "clave": true
 }
 ]

@@ -1500,7 +1500,7 @@
     "id": "w249"
   },
   {
-    "text": "XBOX",
+    "text": "Xbox",
     "start": 99.89,
     "end": 100.27,
     "id": "w250"
@@ -1514,1021 +1514,1045 @@
   {
     "text": "pantalla",
     "start": 101.35,
-    "end": 102.14,
+    "end": 102.09,
     "id": "w252"
   },
   {
     "text": "panorámica,",
-    "start": 102.14,
-    "end": 103.25,
+    "start": 102.09,
+    "end": 103.22,
     "id": "w253"
   },
   {
     "text": "muchos",
-    "start": 103.63,
+    "start": 103.22,
     "end": 103.64,
     "id": "w254"
   },
   {
     "text": "más",
-    "start": 103.93,
-    "end": 104.14,
+    "start": 103.92,
+    "end": 104.07,
     "id": "w255"
   },
   {
     "text": "FPS,",
-    "start": 104.19,
-    "end": 104.65,
+    "start": 104.07,
+    "end": 104.54,
     "id": "w256"
   },
   {
     "text": "menos",
-    "start": 104.65,
-    "end": 105.14,
+    "start": 104.54,
+    "end": 105.02,
     "id": "w257"
   },
   {
     "text": "retraso",
-    "start": 105.14,
-    "end": 105.81,
+    "start": 105.02,
+    "end": 105.67,
     "id": "w258"
   },
   {
     "text": "y",
-    "start": 105.81,
-    "end": 105.91,
+    "start": 105.67,
+    "end": 105.76,
     "id": "w259"
   },
   {
-    "text": "MOS.",
-    "start": 105.91,
-    "end": 106.52,
+    "text": "modificaciones",
+    "start": 105.76,
+    "end": 107.15,
     "id": "w260"
   },
   {
-    "text": "Ojo,",
-    "start": 106.69,
-    "end": 107.94,
+    "text": "de",
+    "start": 107.24,
+    "end": 107.34,
     "id": "w261"
   },
   {
-    "text": "esto",
-    "start": 108.22,
-    "end": 108.58,
+    "text": "la",
+    "start": 107.34,
+    "end": 107.35,
     "id": "w262"
   },
   {
-    "text": "no",
-    "start": 108.58,
-    "end": 108.6,
+    "text": "comunidad.",
+    "start": 107.44,
+    "end": 107.82,
     "id": "w263"
   },
   {
-    "text": "es",
-    "start": 108.71,
-    "end": 108.86,
+    "text": "Ojo,",
+    "start": 107.88,
+    "end": 108.13,
     "id": "w264"
   },
   {
-    "text": "lo",
-    "start": 108.86,
-    "end": 109.16,
+    "text": "esto",
+    "start": 108.25,
+    "end": 108.41,
     "id": "w265"
   },
   {
-    "text": "mismo",
-    "start": 109.16,
-    "end": 109.29,
+    "text": "no",
+    "start": 108.41,
+    "end": 108.54,
     "id": "w266"
   },
   {
-    "text": "que",
-    "start": 109.41,
-    "end": 109.49,
+    "text": "es",
+    "start": 108.54,
+    "end": 108.67,
     "id": "w267"
   },
   {
-    "text": "una",
-    "start": 109.49,
-    "end": 109.68,
+    "text": "lo",
+    "start": 108.67,
+    "end": 108.8,
     "id": "w268"
   },
   {
-    "text": "de",
-    "start": 109.68,
-    "end": 109.81,
+    "text": "mismo",
+    "start": 108.8,
+    "end": 109.1,
     "id": "w269"
   },
   {
-    "text": "compilación.",
-    "start": 109.81,
-    "end": 110.71,
+    "text": "que",
+    "start": 109.2,
+    "end": 109.34,
     "id": "w270"
   },
   {
-    "text": "De",
-    "start": 110.71,
-    "end": 110.84,
+    "text": "una",
+    "start": 109.34,
+    "end": 109.54,
     "id": "w271"
   },
   {
-    "text": "compilar",
-    "start": 110.84,
-    "end": 111.35,
+    "text": "de",
+    "start": 109.54,
+    "end": 109.67,
     "id": "w272"
   },
   {
-    "text": "es",
-    "start": 111.37,
-    "end": 111.49,
+    "text": "compilación.",
+    "start": 109.67,
+    "end": 110.43,
     "id": "w273"
   },
   {
-    "text": "reescribir",
-    "start": 111.49,
-    "end": 112.13,
+    "text": "De",
+    "start": 110.65,
+    "end": 110.73,
     "id": "w274"
   },
   {
-    "text": "el",
-    "start": 112.13,
-    "end": 112.26,
+    "text": "compilar",
+    "start": 110.73,
+    "end": 111.27,
     "id": "w275"
   },
   {
-    "text": "juego",
-    "start": 112.26,
-    "end": 112.53,
+    "text": "es",
+    "start": 111.27,
+    "end": 111.37,
     "id": "w276"
   },
   {
-    "text": "a",
-    "start": 112.53,
-    "end": 112.79,
+    "text": "reescribir",
+    "start": 111.53,
+    "end": 112.18,
     "id": "w277"
   },
   {
-    "text": "mano,",
-    "start": 112.79,
-    "end": 112.98,
+    "text": "el",
+    "start": 112.18,
+    "end": 112.25,
     "id": "w278"
   },
   {
-    "text": "en",
-    "start": 112.98,
-    "end": 113.21,
+    "text": "juego",
+    "start": 112.31,
+    "end": 112.59,
     "id": "w279"
   },
   {
-    "text": "código",
-    "start": 113.21,
-    "end": 113.62,
+    "text": "a",
+    "start": 112.59,
+    "end": 112.65,
     "id": "w280"
   },
   {
-    "text": "legible",
-    "start": 113.62,
-    "end": 114.02,
+    "text": "mano,",
+    "start": 112.65,
+    "end": 112.9,
     "id": "w281"
   },
   {
-    "text": "y",
-    "start": 114.1,
-    "end": 114.38,
+    "text": "en",
+    "start": 112.9,
+    "end": 113.09,
     "id": "w282"
   },
   {
-    "text": "puede",
-    "start": 114.56,
-    "end": 114.69,
+    "text": "código",
+    "start": 113.09,
+    "end": 113.5,
     "id": "w283"
   },
   {
-    "text": "llevar",
-    "start": 114.81,
-    "end": 115.1,
+    "text": "legible",
+    "start": 113.5,
+    "end": 114.02,
     "id": "w284"
   },
   {
-    "text": "años.",
-    "start": 115.1,
-    "end": 115.55,
+    "text": "y",
+    "start": 114.02,
+    "end": 114.09,
     "id": "w285"
   },
   {
-    "text": "Trae",
-    "start": 115.55,
-    "end": 115.8,
+    "text": "puede",
+    "start": 114.09,
+    "end": 114.46,
     "id": "w286"
   },
   {
-    "text": "compilar",
-    "start": 115.8,
-    "end": 116.32,
+    "text": "llevar",
+    "start": 114.55,
+    "end": 114.92,
     "id": "w287"
   },
   {
-    "text": "es",
-    "start": 116.32,
-    "end": 116.45,
+    "text": "años.",
+    "start": 114.92,
+    "end": 115.44,
     "id": "w288"
   },
   {
-    "text": "automático.",
-    "start": 116.45,
-    "end": 117.3,
+    "text": "Trae",
+    "start": 115.44,
+    "end": 115.73,
     "id": "w289"
   },
   {
-    "text": "El",
-    "start": 117.3,
-    "end": 117.43,
+    "text": "compilar",
+    "start": 115.74,
+    "end": 116.33,
     "id": "w290"
   },
   {
-    "text": "código",
-    "start": 117.43,
-    "end": 117.82,
+    "text": "es",
+    "start": 116.33,
+    "end": 116.45,
     "id": "w291"
   },
   {
-    "text": "no",
-    "start": 117.82,
-    "end": 117.93,
+    "text": "automático.",
+    "start": 116.83,
+    "end": 117.54,
     "id": "w292"
   },
   {
-    "text": "es",
-    "start": 117.93,
-    "end": 118.08,
+    "text": "El",
+    "start": 117.54,
+    "end": 117.73,
     "id": "w293"
   },
   {
-    "text": "bonito,",
-    "start": 118.08,
-    "end": 118.7,
+    "text": "código",
+    "start": 117.73,
+    "end": 118.07,
     "id": "w294"
   },
   {
-    "text": "pero",
-    "start": 118.7,
-    "end": 118.9,
+    "text": "no",
+    "start": 118.07,
+    "end": 118.18,
     "id": "w295"
   },
   {
-    "text": "funciona.",
-    "start": 118.9,
-    "end": 119.42,
+    "text": "es",
+    "start": 118.2,
+    "end": 118.27,
     "id": "w296"
   },
   {
-    "text": "Aún",
-    "start": 119.5,
-    "end": 119.98,
+    "text": "bonito,",
+    "start": 118.35,
+    "end": 118.82,
     "id": "w297"
   },
   {
-    "text": "así,",
-    "start": 119.98,
-    "end": 120.26,
+    "text": "pero",
+    "start": 118.92,
+    "end": 119.11,
     "id": "w298"
   },
   {
-    "text": "Calaport",
-    "start": 120.44,
-    "end": 120.79,
+    "text": "funciona.",
+    "start": 119.19,
+    "end": 119.87,
     "id": "w299"
   },
   {
-    "text": "necesitaba",
-    "start": 120.79,
-    "end": 121.47,
+    "text": "Aun",
+    "start": 119.87,
+    "end": 120.07,
     "id": "w300"
   },
   {
-    "text": "meses",
-    "start": 121.47,
-    "end": 121.81,
+    "text": "así,",
+    "start": 120.07,
+    "end": 120.46,
     "id": "w301"
   },
   {
-    "text": "de",
-    "start": 121.81,
-    "end": 121.94,
+    "text": "cada",
+    "start": 120.46,
+    "end": 120.78,
     "id": "w302"
   },
   {
-    "text": "trabajo",
-    "start": 121.94,
-    "end": 122.42,
+    "text": "port",
+    "start": 120.78,
+    "end": 121.09,
     "id": "w303"
   },
   {
-    "text": "manual.",
-    "start": 122.42,
-    "end": 122.87,
+    "text": "necesitaba",
+    "start": 121.09,
+    "end": 121.91,
     "id": "w304"
   },
   {
-    "text": "Aquí",
-    "start": 123.09,
-    "end": 123.3,
+    "text": "meses",
+    "start": 121.91,
+    "end": 122.34,
     "id": "w305"
   },
   {
-    "text": "entra",
-    "start": 123.3,
-    "end": 123.64,
+    "text": "de",
+    "start": 122.34,
+    "end": 122.49,
     "id": "w306"
   },
   {
-    "text": "la",
-    "start": 123.64,
-    "end": 123.77,
+    "text": "trabajo",
+    "start": 122.5,
+    "end": 122.9,
     "id": "w307"
   },
   {
-    "text": "inteligencia",
-    "start": 123.77,
-    "end": 124.58,
+    "text": "manual.",
+    "start": 122.9,
+    "end": 123.18,
     "id": "w308"
   },
   {
-    "text": "artificial.",
-    "start": 124.58,
-    "end": 125.58,
+    "text": "Aquí",
+    "start": 123.36,
+    "end": 123.47,
     "id": "w309"
   },
   {
-    "text": "Los",
-    "start": 125.58,
-    "end": 125.98,
+    "text": "entra",
+    "start": 123.47,
+    "end": 123.83,
     "id": "w310"
   },
   {
-    "text": "asistentes",
-    "start": 126.11,
-    "end": 126.63,
+    "text": "la",
+    "start": 123.83,
+    "end": 123.91,
     "id": "w311"
   },
   {
-    "text": "de",
-    "start": 126.64,
-    "end": 126.71,
+    "text": "inteligencia",
+    "start": 123.99,
+    "end": 124.75,
     "id": "w312"
   },
   {
-    "text": "código",
-    "start": 126.79,
-    "end": 127.17,
+    "text": "artificial.",
+    "start": 124.83,
+    "end": 125.76,
     "id": "w313"
   },
   {
-    "text": "ayudan",
-    "start": 127.17,
-    "end": 127.55,
+    "text": "Los",
+    "start": 125.76,
+    "end": 125.79,
     "id": "w314"
   },
   {
-    "text": "a",
-    "start": 127.55,
-    "end": 127.63,
+    "text": "asistentes",
+    "start": 126.01,
+    "end": 126.68,
     "id": "w315"
   },
   {
-    "text": "encontrar",
-    "start": 127.63,
-    "end": 128.21,
+    "text": "de",
+    "start": 126.68,
+    "end": 126.73,
     "id": "w316"
   },
   {
-    "text": "funciones,",
-    "start": 128.27,
-    "end": 128.95,
+    "text": "código",
+    "start": 127.01,
+    "end": 127.14,
     "id": "w317"
   },
   {
-    "text": "escribir",
-    "start": 128.95,
-    "end": 129.48,
+    "text": "ayudan",
+    "start": 127.4,
+    "end": 127.78,
     "id": "w318"
   },
   {
-    "text": "esa",
-    "start": 129.48,
-    "end": 129.53,
+    "text": "a",
+    "start": 127.78,
+    "end": 127.82,
     "id": "w319"
   },
   {
-    "text": "capa",
-    "start": 129.68,
-    "end": 129.94,
+    "text": "encontrar",
+    "start": 127.82,
+    "end": 128.22,
     "id": "w320"
   },
   {
-    "text": "y",
-    "start": 129.94,
-    "end": 129.97,
+    "text": "funciones,",
+    "start": 128.22,
+    "end": 128.82,
     "id": "w321"
   },
   {
-    "text": "casar",
-    "start": 130.2,
-    "end": 130.33,
+    "text": "escribir",
+    "start": 129.01,
+    "end": 129.38,
     "id": "w322"
   },
   {
-    "text": "errores",
-    "start": 130.33,
-    "end": 130.86,
+    "text": "esa",
+    "start": 129.38,
+    "end": 129.55,
     "id": "w323"
   },
   {
-    "text": "mucho",
-    "start": 130.86,
-    "end": 131.15,
+    "text": "capa",
+    "start": 129.63,
+    "end": 129.87,
     "id": "w324"
   },
   {
-    "text": "más",
-    "start": 131.15,
-    "end": 131.34,
+    "text": "y",
+    "start": 129.87,
+    "end": 129.94,
     "id": "w325"
+  },
+  {
+    "text": "casar",
+    "start": 129.94,
+    "end": 130.29,
+    "id": "w326"
+  },
+  {
+    "text": "errores",
+    "start": 130.29,
+    "end": 130.78,
+    "id": "w327"
+  },
+  {
+    "text": "mucho",
+    "start": 130.78,
+    "end": 131.13,
+    "id": "w328"
+  },
+  {
+    "text": "más",
+    "start": 131.13,
+    "end": 131.34,
+    "id": "w329"
   },
   {
     "text": "rápido.",
     "start": 131.34,
-    "end": 131.75,
-    "id": "w326"
-  },
-  {
-    "text": "Yen",
-    "start": 131.85,
-    "end": 132,
-    "id": "w327"
-  },
-  {
-    "text": "2026",
-    "start": 132,
-    "end": 132.92,
-    "id": "w328"
-  },
-  {
-    "text": "están",
-    "start": 132.92,
-    "end": 133.3,
-    "id": "w329"
-  },
-  {
-    "text": "saliendo",
-    "start": 133.3,
-    "end": 133.91,
+    "end": 131.98,
     "id": "w330"
   },
   {
-    "text": "más",
-    "start": 133.91,
-    "end": 134.14,
+    "text": "Yen",
+    "start": 131.98,
+    "end": 132.25,
     "id": "w331"
   },
   {
-    "text": "ports",
-    "start": 134.14,
-    "end": 134.39,
+    "text": "2026",
+    "start": 132.25,
+    "end": 133.35,
     "id": "w332"
   },
   {
-    "text": "de",
-    "start": 134.61,
-    "end": 134.67,
+    "text": "están",
+    "start": 133.35,
+    "end": 133.81,
     "id": "w333"
   },
   {
-    "text": "este",
-    "start": 134.67,
-    "end": 134.97,
+    "text": "saliendo",
+    "start": 133.81,
+    "end": 134.58,
     "id": "w334"
   },
   {
-    "text": "tipo",
-    "start": 134.97,
-    "end": 135.27,
+    "text": "más",
+    "start": 134.58,
+    "end": 134.79,
     "id": "w335"
   },
   {
-    "text": "que",
-    "start": 135.27,
-    "end": 135.33,
+    "text": "ports",
+    "start": 134.79,
+    "end": 135.13,
     "id": "w336"
   },
   {
-    "text": "nunca.",
-    "start": 135.54,
-    "end": 136.11,
+    "text": "de",
+    "start": 135.13,
+    "end": 135.33,
     "id": "w337"
   },
   {
-    "text": "Pero",
-    "start": 136.11,
-    "end": 136.41,
+    "text": "este",
+    "start": 135.33,
+    "end": 135.44,
     "id": "w338"
   },
   {
-    "text": "no",
-    "start": 136.41,
-    "end": 136.56,
+    "text": "tipo",
+    "start": 135.57,
+    "end": 135.74,
     "id": "w339"
   },
   {
-    "text": "todo",
-    "start": 136.56,
-    "end": 136.82,
+    "text": "que",
+    "start": 135.74,
+    "end": 135.87,
     "id": "w340"
   },
   {
-    "text": "el",
-    "start": 136.9,
-    "end": 137.1,
+    "text": "nunca.",
+    "start": 135.95,
+    "end": 136.4,
     "id": "w341"
   },
   {
-    "text": "mundo",
-    "start": 137.1,
-    "end": 137.35,
+    "text": "Pero",
+    "start": 136.4,
+    "end": 136.64,
     "id": "w342"
   },
   {
-    "text": "lo",
-    "start": 137.35,
-    "end": 137.45,
+    "text": "no",
+    "start": 136.64,
+    "end": 136.71,
     "id": "w343"
   },
   {
-    "text": "celebra.",
-    "start": 137.45,
-    "end": 137.98,
+    "text": "todo",
+    "start": 136.79,
+    "end": 137,
     "id": "w344"
   },
   {
-    "text": "Parte",
-    "start": 138.17,
-    "end": 138.28,
+    "text": "el",
+    "start": 137,
+    "end": 137.12,
     "id": "w345"
   },
   {
-    "text": "de",
-    "start": 138.41,
-    "end": 138.47,
+    "text": "mundo",
+    "start": 137.12,
+    "end": 137.37,
     "id": "w346"
   },
   {
-    "text": "la",
-    "start": 138.47,
-    "end": 138.61,
+    "text": "lo",
+    "start": 137.43,
+    "end": 137.54,
     "id": "w347"
   },
   {
-    "text": "comunidad",
-    "start": 138.61,
-    "end": 139.23,
+    "text": "celebra.",
+    "start": 137.54,
+    "end": 138.22,
     "id": "w348"
   },
   {
-    "text": "rechaza",
-    "start": 139.23,
-    "end": 139.7,
+    "text": "Parte",
+    "start": 138.22,
+    "end": 138.56,
     "id": "w349"
   },
   {
-    "text": "los",
-    "start": 139.7,
-    "end": 139.91,
+    "text": "de",
+    "start": 138.56,
+    "end": 138.68,
     "id": "w350"
   },
   {
-    "text": "ports",
-    "start": 139.91,
-    "end": 140.21,
+    "text": "la",
+    "start": 138.68,
+    "end": 138.69,
     "id": "w351"
   },
   {
-    "text": "hechos",
-    "start": 140.27,
-    "end": 140.59,
+    "text": "comunidad",
+    "start": 139.07,
+    "end": 139.46,
     "id": "w352"
   },
   {
-    "text": "con",
-    "start": 140.81,
-    "end": 140.88,
+    "text": "rechaza",
+    "start": 139.46,
+    "end": 140.18,
     "id": "w353"
   },
   {
-    "text": "inteligencia",
-    "start": 140.88,
-    "end": 141.53,
+    "text": "los",
+    "start": 140.26,
+    "end": 140.42,
     "id": "w354"
   },
   {
-    "text": "artificial,",
-    "start": 142.2,
-    "end": 142.6,
+    "text": "ports",
+    "start": 140.42,
+    "end": 140.7,
     "id": "w355"
   },
   {
-    "text": "por",
-    "start": 142.6,
-    "end": 142.82,
+    "text": "hechos",
+    "start": 140.83,
+    "end": 141,
     "id": "w356"
   },
   {
-    "text": "calidad",
-    "start": 142.82,
-    "end": 143.15,
+    "text": "con",
+    "start": 141.13,
+    "end": 141.3,
     "id": "w357"
   },
   {
-    "text": "y",
-    "start": 143.23,
-    "end": 143.54,
+    "text": "inteligencia",
+    "start": 141.3,
+    "end": 142.11,
     "id": "w358"
+  },
+  {
+    "text": "artificial",
+    "start": 142.11,
+    "end": 142.78,
+    "id": "w359"
+  },
+  {
+    "text": "por",
+    "start": 142.78,
+    "end": 142.93,
+    "id": "w360"
+  },
+  {
+    "text": "calidad",
+    "start": 142.99,
+    "end": 143.31,
+    "id": "w361"
+  },
+  {
+    "text": "y",
+    "start": 143.31,
+    "end": 143.54,
+    "id": "w362"
   },
   {
     "text": "por",
     "start": 143.54,
-    "end": 143.75,
-    "id": "w359"
-  },
-  {
-    "text": "dudas",
-    "start": 143.82,
-    "end": 144.1,
-    "id": "w360"
-  },
-  {
-    "text": "legales.",
-    "start": 144.28,
-    "end": 144.75,
-    "id": "w361"
-  },
-  {
-    "text": "Yalgunas",
-    "start": 144.76,
-    "end": 145.29,
-    "id": "w362"
-  },
-  {
-    "text": "herramientas",
-    "start": 145.29,
-    "end": 146.09,
+    "end": 143.71,
     "id": "w363"
   },
   {
-    "text": "de",
-    "start": 146.09,
-    "end": 146.22,
+    "text": "dudas",
+    "start": 143.71,
+    "end": 144.03,
     "id": "w364"
   },
   {
-    "text": "inteligencia",
-    "start": 146.22,
-    "end": 147.01,
+    "text": "legales.",
+    "start": 144.04,
+    "end": 144.77,
     "id": "w365"
   },
   {
-    "text": "artificial",
-    "start": 147.01,
-    "end": 147.65,
+    "text": "Yalgunas",
+    "start": 144.84,
+    "end": 145.31,
     "id": "w366"
   },
   {
-    "text": "ya",
-    "start": 147.65,
-    "end": 147.81,
+    "text": "herramientas",
+    "start": 145.31,
+    "end": 146.14,
     "id": "w367"
+  },
+  {
+    "text": "de",
+    "start": 146.14,
+    "end": 146.34,
+    "id": "w368"
+  },
+  {
+    "text": "inteligencia",
+    "start": 146.52,
+    "end": 147.06,
+    "id": "w369"
+  },
+  {
+    "text": "artificial",
+    "start": 147.07,
+    "end": 147.62,
+    "id": "w370"
+  },
+  {
+    "text": "ya",
+    "start": 147.72,
+    "end": 147.81,
+    "id": "w371"
   },
   {
     "text": "se",
     "start": 147.81,
-    "end": 147.94,
-    "id": "w368"
-  },
-  {
-    "text": "niegan",
-    "start": 147.94,
-    "end": 148.34,
-    "id": "w369"
-  },
-  {
-    "text": "a",
-    "start": 148.34,
-    "end": 148.4,
-    "id": "w370"
-  },
-  {
-    "text": "recrear",
-    "start": 148.4,
-    "end": 148.76,
-    "id": "w371"
-  },
-  {
-    "text": "juegos",
-    "start": 148.86,
-    "end": 149.27,
+    "end": 147.91,
     "id": "w372"
   },
   {
-    "text": "con",
-    "start": 149.35,
-    "end": 149.54,
+    "text": "niegan",
+    "start": 147.99,
+    "end": 148.29,
     "id": "w373"
   },
   {
-    "text": "derechos",
-    "start": 149.73,
-    "end": 150.1,
+    "text": "a",
+    "start": 148.29,
+    "end": 148.35,
     "id": "w374"
   },
   {
-    "text": "de",
-    "start": 150.1,
-    "end": 150.24,
+    "text": "recrear",
+    "start": 148.35,
+    "end": 148.78,
     "id": "w375"
   },
   {
-    "text": "autor.",
-    "start": 150.24,
-    "end": 150.8,
+    "text": "juegos",
+    "start": 148.78,
+    "end": 148.95,
     "id": "w376"
   },
   {
-    "text": "Lo",
-    "start": 150.8,
-    "end": 150.94,
+    "text": "con",
+    "start": 149.17,
+    "end": 149.33,
     "id": "w377"
   },
   {
-    "text": "importante,",
-    "start": 150.94,
-    "end": 151.77,
+    "text": "derechos",
+    "start": 149.33,
+    "end": 149.82,
     "id": "w378"
   },
   {
-    "text": "estos",
-    "start": 151.83,
-    "end": 152.13,
+    "text": "de",
+    "start": 149.82,
+    "end": 149.89,
     "id": "w379"
   },
   {
-    "text": "ports",
-    "start": 152.13,
-    "end": 152.48,
+    "text": "autor.",
+    "start": 150.25,
+    "end": 150.29,
     "id": "w380"
   },
   {
-    "text": "no",
-    "start": 152.48,
-    "end": 152.62,
+    "text": "Lo",
+    "start": 150.57,
+    "end": 150.78,
     "id": "w381"
   },
   {
-    "text": "incluyen",
-    "start": 152.62,
-    "end": 153.09,
+    "text": "importante,",
+    "start": 150.83,
+    "end": 152.42,
     "id": "w382"
   },
   {
-    "text": "el",
-    "start": 153.09,
-    "end": 153.35,
+    "text": "estos",
+    "start": 152.6,
+    "end": 152.7,
     "id": "w383"
   },
   {
-    "text": "juego,",
-    "start": 153.35,
-    "end": 153.81,
+    "text": "proyectos",
+    "start": 152.7,
+    "end": 153.15,
     "id": "w384"
   },
   {
-    "text": "necesitas",
-    "start": 153.81,
-    "end": 154.44,
+    "text": "no",
+    "start": 153.23,
+    "end": 153.32,
     "id": "w385"
   },
   {
-    "text": "tu",
-    "start": 154.44,
-    "end": 154.58,
+    "text": "incluyen",
+    "start": 153.32,
+    "end": 153.7,
     "id": "w386"
   },
   {
-    "text": "propia",
-    "start": 154.58,
-    "end": 155,
+    "text": "el",
+    "start": 153.8,
+    "end": 153.88,
     "id": "w387"
   },
   {
-    "text": "copia.",
-    "start": 155,
-    "end": 155.42,
+    "text": "juego.",
+    "start": 153.88,
+    "end": 154.33,
     "id": "w388"
   },
   {
-    "text": "Yno",
-    "start": 155.47,
-    "end": 155.58,
+    "text": "Necesitas",
+    "start": 154.33,
+    "end": 154.84,
     "id": "w389"
   },
   {
-    "text": "todos",
-    "start": 155.61,
-    "end": 155.86,
+    "text": "tu",
+    "start": 154.84,
+    "end": 154.95,
     "id": "w390"
   },
   {
-    "text": "los",
-    "start": 155.86,
-    "end": 156.02,
+    "text": "propia",
+    "start": 154.95,
+    "end": 155.29,
     "id": "w391"
   },
   {
-    "text": "juegos",
-    "start": 156.02,
-    "end": 156.35,
+    "text": "copia.",
+    "start": 155.29,
+    "end": 155.82,
     "id": "w392"
   },
   {
-    "text": "se",
-    "start": 156.37,
-    "end": 156.44,
+    "text": "Yno",
+    "start": 155.82,
+    "end": 155.97,
     "id": "w393"
   },
   {
-    "text": "pueden",
-    "start": 156.46,
-    "end": 156.7,
+    "text": "todos",
+    "start": 156.23,
+    "end": 156.49,
     "id": "w394"
   },
   {
-    "text": "recompilar",
-    "start": 156.8,
-    "end": 157.34,
+    "text": "los",
+    "start": 156.49,
+    "end": 156.65,
     "id": "w395"
   },
   {
-    "text": "fácilmente.",
-    "start": 157.34,
-    "end": 158.03,
+    "text": "juegos",
+    "start": 156.65,
+    "end": 156.85,
     "id": "w396"
   },
   {
-    "text": "Cada",
-    "start": 158.26,
-    "end": 158.28,
+    "text": "se",
+    "start": 156.91,
+    "end": 157.06,
     "id": "w397"
   },
   {
-    "text": "uno",
-    "start": 158.28,
-    "end": 158.44,
+    "text": "pueden",
+    "start": 157.06,
+    "end": 157.26,
     "id": "w398"
   },
   {
-    "text": "tiene",
-    "start": 158.44,
-    "end": 158.72,
+    "text": "recompilar",
+    "start": 157.44,
+    "end": 157.79,
     "id": "w399"
   },
   {
-    "text": "sus",
-    "start": 158.72,
-    "end": 158.88,
+    "text": "fácilmente.",
+    "start": 157.79,
+    "end": 158.49,
     "id": "w400"
   },
   {
-    "text": "trucos.",
-    "start": 158.88,
-    "end": 159.42,
+    "text": "Cada",
+    "start": 158.49,
+    "end": 158.7,
     "id": "w401"
   },
   {
-    "text": "Aún",
-    "start": 159.53,
-    "end": 159.67,
+    "text": "uno",
+    "start": 158.7,
+    "end": 158.83,
     "id": "w402"
   },
   {
-    "text": "así,",
-    "start": 159.67,
-    "end": 160.03,
+    "text": "tiene",
+    "start": 158.91,
+    "end": 159.12,
     "id": "w403"
   },
   {
-    "text": "ya",
-    "start": 160.03,
-    "end": 160.17,
+    "text": "sus",
+    "start": 159.14,
+    "end": 159.29,
     "id": "w404"
   },
   {
-    "text": "hay",
-    "start": 160.17,
-    "end": 160.39,
+    "text": "trucos.",
+    "start": 159.29,
+    "end": 159.82,
     "id": "w405"
   },
   {
-    "text": "proyectos",
-    "start": 160.39,
-    "end": 161.03,
+    "text": "Aun",
+    "start": 159.82,
+    "end": 160.24,
     "id": "w406"
   },
   {
-    "text": "experimentales",
-    "start": 161.11,
-    "end": 162.06,
+    "text": "así,",
+    "start": 160.24,
+    "end": 160.81,
     "id": "w407"
   },
   {
-    "text": "para",
-    "start": 162.06,
-    "end": 162.35,
+    "text": "ya",
+    "start": 160.96,
+    "end": 161.12,
     "id": "w408"
   },
   {
-    "text": "otras",
-    "start": 162.35,
-    "end": 162.71,
+    "text": "hay",
+    "start": 161.12,
+    "end": 161.22,
     "id": "w409"
   },
   {
-    "text": "consolas.¿Qué",
-    "start": 162.71,
-    "end": 164.1,
+    "text": "proyectos",
+    "start": 161.49,
+    "end": 162.26,
     "id": "w410"
   },
   {
-    "text": "juego",
-    "start": 164.1,
-    "end": 164.38,
+    "text": "experimentales",
+    "start": 162.26,
+    "end": 162.98,
     "id": "w411"
   },
   {
-    "text": "te",
-    "start": 164.38,
-    "end": 164.5,
+    "text": "para",
+    "start": 162.98,
+    "end": 163.18,
     "id": "w412"
   },
   {
-    "text": "gustaría",
-    "start": 164.58,
-    "end": 164.94,
+    "text": "otras",
+    "start": 163.18,
+    "end": 163.42,
     "id": "w413"
   },
   {
-    "text": "ver",
-    "start": 164.94,
-    "end": 165.06,
+    "text": "consolas.¿Qué",
+    "start": 163.6,
+    "end": 164.32,
     "id": "w414"
   },
   {
-    "text": "nativo",
-    "start": 165.06,
-    "end": 165.5,
+    "text": "juego",
+    "start": 164.32,
+    "end": 164.62,
     "id": "w415"
   },
   {
-    "text": "en",
-    "start": 165.5,
-    "end": 165.68,
+    "text": "te",
+    "start": 164.62,
+    "end": 164.7,
     "id": "w416"
   },
   {
-    "text": "PC?",
-    "start": 165.68,
-    "end": 165.8,
+    "text": "gustaría",
+    "start": 164.8,
+    "end": 165.22,
     "id": "w417"
   },
   {
-    "text": "Te",
-    "start": 165.93,
-    "end": 166,
+    "text": "ver",
+    "start": 165.22,
+    "end": 165.4,
     "id": "w418"
   },
   {
-    "text": "leo",
-    "start": 166,
-    "end": 166.15,
+    "text": "nativo",
+    "start": 165.4,
+    "end": 165.76,
     "id": "w419"
   },
   {
     "text": "en",
-    "start": 166.16,
-    "end": 166.23,
+    "start": 165.76,
+    "end": 165.88,
     "id": "w420"
   },
   {
-    "text": "comentarios.",
-    "start": 166.31,
-    "end": 167.07,
+    "text": "PC?",
+    "start": 165.88,
+    "end": 166.03,
     "id": "w421"
+  },
+  {
+    "text": "Te",
+    "start": 166.25,
+    "end": 166.3,
+    "id": "w422"
+  },
+  {
+    "text": "leo",
+    "start": 166.3,
+    "end": 166.48,
+    "id": "w423"
+  },
+  {
+    "text": "en",
+    "start": 166.48,
+    "end": 166.6,
+    "id": "w424"
+  },
+  {
+    "text": "comentarios.",
+    "start": 166.6,
+    "end": 167.49,
+    "id": "w425"
   }
 ]
