@@ -3,3 +3,5 @@ cv/
 
 node_modules/
 out/
+hyperframes-demo/out/
+.hyperframes/
