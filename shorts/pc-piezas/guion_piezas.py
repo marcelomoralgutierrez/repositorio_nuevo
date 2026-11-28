@@ -31,9 +31,9 @@ s("senala-arriba", "Primero, el procesador: es el jefe de cocina.", None, ["proc
 s("explica", "Lee cada orden y decide qué hay que hacer, miles de millones de veces por segundo.", None,
   ["orden", "decide", "millones"], "pipeline", steps=["ORDEN", "CPU DECIDE", "RESULTADO"], kicker="MILES DE MILLONES POR SEGUNDO",
   at=[2, 5, 9])
-s("emocionado", "Un Ryzen 5 7500F, por unos 130 €, tiene seis núcleos: seis cocineros trabajando a la vez.",
-  "Un Ryzen cinco, setenta y cinco cero cero efe, por unos ciento treinta euros, tiene seis núcleos: seis cocineros trabajando a la vez.",
-  ["7500F,", "130", "seis", "núcleos:"], "chip", name="Ryzen 5 7500F", spec="6 núcleos · AM5", tag="CPU", price="≈130 €")
+s("emocionado", "Un Ryzen 5 7500F cuesta unos 130 €. Tiene seis núcleos: como seis cocineros a la vez.",
+  "Un Ryzen cinco, setenta y cinco cero cero efe, cuesta unos ciento treinta euros. Tiene seis núcleos: como seis cocineros a la vez.",
+  ["7500F", "130", "seis", "núcleos:"], "chip", name="Ryzen 5 7500F", spec="6 núcleos · AM5", tag="CPU", price="≈130 €")
 # --- refrigeración (va con el procesador)
 s("encoge", "Y como el jefe trabaja tanto, se calienta: por eso lleva encima un extractor, el disipador.", None,
   ["calienta:", "extractor,", "disipador."], "board", part="cool", label="DISIPADOR = EXTRACTOR")
@@ -72,12 +72,12 @@ s("explica", "Por ella viajan los datos entre las piezas. Una MSI B650 cuesta un
 # --- fuente
 s("senala-arriba", "La fuente de alimentación es la electricidad: reparte la energía a cada pieza.", None,
   ["fuente", "electricidad:", "energía"], "board", part="psu", label="FUENTE = ELECTRICIDAD")
-s("para", "Y aquí no ahorres: una buena, como esta Corsair de 650 W, ronda los 85 €.",
-  "Y aquí no ahorres: una buena, como esta Corsair de seiscientos cincuenta vatios, ronda los ochenta y cinco euros.",
-  ["ahorres:", "Corsair", "85"], "part", kind="psu", name="RM650e · 650 W", brand="CORSAIR", spec="80+ Gold · modular", price="≈85 €")
+s("para", "Y aquí, mejor no ahorrar: una buena, como esta Corsair de 650 W, ronda los 85 €.",
+  "Y aquí, mejor no ahorrar: una buena, como esta Corsair de seiscientos cincuenta vatios, ronda los ochenta y cinco euros.",
+  ["ahorrar:", "Corsair", "85"], "part", kind="psu", name="RM650e · 650 W", brand="CORSAIR", spec="80+ Gold · modular", price="≈85 €")
 # --- caja
-s("explica", "Y la caja es el local: lo protege todo y mueve el aire. Una Montech XR, unos 75 €.",
-  "Y la caja es el local: lo protege todo, y mueve el aire. Una Móntek equis erre, unos setenta y cinco euros.",
+s("explica", "Y la caja es el local: lo protege todo y mueve el aire. Una caja Montech, por unos 75 €.",
+  "Y la caja es el local: lo protege todo, y mueve el aire. Una caja Móntek, por unos setenta y cinco euros.",
   ["caja", "local:", "aire.", "75"], "part", kind="case", name="XR", brand="MONTECH", spec="ATX · 3 ventiladores", price="≈75 €")
 # --- todo junto
 s("vamos", "Ahora, todo junto: abres un juego, y sale de la despensa a la encimera.", None, ["juego,", "despensa", "encimera."],
