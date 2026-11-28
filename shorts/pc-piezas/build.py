@@ -349,7 +349,7 @@ html = f'''<!doctype html>
   .wish {{ margin:0 34px 18px; height:92px; border-radius:20px; background:rgba(57,255,136,0.08); border:2px solid rgba(57,255,136,0.55); display:flex; align-items:center; gap:22px; padding:0 26px; font-size:40px; font-weight:700; }}
   .wish .av {{ width:50px; height:50px; border-radius:50%; background:var(--neon); flex:none; }}
   .pose img {{ position:absolute; bottom:0; transform-origin:50% 100%; filter:drop-shadow(0 0 22px rgba(57,255,136,0.45)); }}
-  .cap .ci {{ position:absolute; left:150px; top:300px; width:760px; font-size:58px; font-weight:700; line-height:1.16; color:var(--wait); padding-left:26px; border-left:6px solid var(--hot); letter-spacing:-0.01em; }}
+  .cap .ci {{ position:absolute; left:150px; top:300px; width:730px; font-size:58px; font-weight:700; line-height:1.16; color:var(--wait); padding-left:26px; border-left:6px solid var(--hot); letter-spacing:-0.01em; }}
   .w {{ display:inline-block; }}
   .w.k {{ text-shadow:none; }}
 {escenas.CSS.replace('{{', '{').replace('}}', '}')}

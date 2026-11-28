@@ -181,13 +181,13 @@ def v_code2(sid, p, a, b):
 def v_pipeline(sid, p, a, b):
     steps = p["steps"]
     nodes = "".join(
-        f'<div class="card abs node" id="{sid}-n{i}" style="left:{100 + i * 310}px;top:170px;width:260px;height:220px"><b>{t}</b></div>' for i, t in enumerate(steps))
-    beams_ = "".join(beam(f"{sid}-bm{i}", 362 + i * 310, 260, 46) for i in range(len(steps) - 1))
+        f'<div class="card abs node" id="{sid}-n{i}" style="left:{70 + i * 295}px;top:170px;width:250px;height:220px"><b>{t}</b></div>' for i, t in enumerate(steps))
+    beams_ = "".join(beam(f"{sid}-bm{i}", 321 + i * 295, 260, 44) for i in range(len(steps) - 1))
     html = f'''
   <div class="abs kicker" id="{sid}-k" style="left:0;right:0;top:40px;text-align:center">{p["kicker"]}</div>
   {nodes}{beams_}
-  <div class="abs packet" id="{sid}-pk" style="left:205px;top:450px"></div>
-  <div class="abs track" style="left:220px;top:470px;width:640px"></div>'''
+  <div class="abs packet" id="{sid}-pk" style="left:175px;top:450px"></div>
+  <div class="abs track" style="left:190px;top:470px;width:600px"></div>'''
     tw("from", f"#{sid}-k", {"y": -30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, a)
     n = len(steps)
     span = max(0.6, (b - a) - 1.0)
@@ -203,7 +203,7 @@ def v_pipeline(sid, p, a, b):
         tw("from", f"#{sid}-n{i}", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, t)
         if i > 0:
             tw("from", f"#{sid}-bm{i - 1}", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, t - 0.2)
-    tw("fromTo", f"#{sid}-pk", {"x": 0}, a + 0.3, {"x": 640, "duration": max(0.8, b - a - 0.6), "ease": "power1.inOut"})
+    tw("fromTo", f"#{sid}-pk", {"x": 0}, a + 0.3, {"x": 600, "duration": max(0.8, b - a - 0.6), "ease": "power1.inOut"})
     for i in range(n - 1):
         tw("fromTo", f"#{sid}-bm{i} path", {"strokeDashoffset": 0}, a, {"strokeDashoffset": -52 * int(b - a + 1), "duration": b - a, "ease": "none"})
     return html
@@ -900,8 +900,8 @@ def v_board(sid, p, a, b):
     groups = "".join(f'<g class="bz" id="{sid}-{k}">{svg}</g>' for k, svg in BOARD_PARTS.items() if k != "cool" or part == "cool")
     html = f'''
   <div class="bplabel abs" id="{sid}-lbl" style="left:0;right:0;top:0;text-align:center"><span>{p["label"]}</span></div>
-  <div class="card abs bpcard" id="{sid}-c" style="left:110px;top:80px;width:860px;height:500px">
-    <svg class="bpsvg" viewBox="0 0 760 500" style="position:absolute;left:50px;top:0;width:760px;height:500px">
+  <div class="card abs bpcard" id="{sid}-c" style="left:90px;top:80px;width:790px;height:500px">
+    <svg class="bpsvg" viewBox="0 0 760 500" style="position:absolute;left:25px;top:12px;width:740px;height:476px">
       <rect class="pcb" x="20" y="20" width="720" height="460" rx="12" pathLength="1"/>
       <g class="holes"><circle cx="50" cy="50" r="8"/><circle cx="710" cy="50" r="8"/><circle cx="50" cy="450" r="8"/><circle cx="710" cy="450" r="8"/></g>
       {groups}
@@ -963,8 +963,8 @@ PART_SVG = {  # ilustraciones de línea (viewBox 0 0 300 300)
 def v_part(sid, p, a, b):
     kind = p["kind"]
     html = f'''
-  <div class="card abs partcard" id="{sid}-c" style="left:80px;top:40px;width:900px;height:500px">
-    <svg class="partsvg" id="{sid}-svg" viewBox="0 0 300 300" style="position:absolute;left:30px;top:70px;width:360px;height:360px">{re.sub(r"<(path|rect|circle) ", r'<\1 pathLength="1" ', PART_SVG[kind])}</svg>
+  <div class="card abs partcard" id="{sid}-c" style="left:60px;top:40px;width:830px;height:500px">
+    <svg class="partsvg" id="{sid}-svg" viewBox="0 0 300 300" style="position:absolute;left:24px;top:90px;width:320px;height:320px">{re.sub(r"<(path|rect|circle) ", r'<\1 pathLength="1" ', PART_SVG[kind])}</svg>
     <div class="ptxt">
       <span class="pbrand" id="{sid}-br">{p["brand"]}</span>
       <b class="pname" id="{sid}-nm">{p["name"]}</b>
@@ -998,9 +998,9 @@ CSS += '''
   .bpsvg .bz .fan path {{ fill:rgba(57,255,136,0.12); }}
   .partsvg > * {{ stroke-dasharray:1; }}
   .partsvg path, .partsvg rect, .partsvg circle {{ vector-effect:non-scaling-stroke; }}
-  .ptxt {{ position:absolute; left:430px; right:40px; top:80px; display:flex; flex-direction:column; gap:18px; align-items:flex-start; }}
+  .ptxt {{ position:absolute; left:370px; right:34px; top:80px; display:flex; flex-direction:column; gap:18px; align-items:flex-start; }}
   .pbrand {{ font:600 32px "JetBrains Mono"; letter-spacing:0.12em; color:var(--neon); }}
-  .pname {{ font-size:56px; font-weight:700; line-height:1.05; color:var(--ink); }}
+  .pname {{ font-size:50px; font-weight:700; line-height:1.05; color:var(--ink); }}
   .pspec {{ font:500 28px "JetBrains Mono"; color:var(--muted); line-height:1.3; }}
   .ptxt .pricepill {{ margin-top:14px; background:var(--hot); color:var(--ground); box-shadow:0 0 30px rgba(255,59,107,0.5); }}
   .pcorner {{ position:absolute; width:46px; height:46px; border:4px solid var(--hot); }}

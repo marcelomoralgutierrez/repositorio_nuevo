@@ -28,12 +28,10 @@
    "s6",
    "s7"
   ],
-  "probs": [
-   "naturalidad 3.42"
-  ],
-  "mos": 3.42,
-  "sim": 0.93,
-  "oido": "Un Ryzen 5 75 00F por unos 130€ tiene 6 núcleos, 6 cocineros trabajando a la vez y como el jefe trabaja tanto se calienta, por eso lleva encima un extractor, el disipador."
+  "probs": [],
+  "mos": 3.57,
+  "sim": 1.0,
+  "oido": "un Ryzen 5 7500F cuesta unos 130€, tiene 6 núcleos como 6 cocineros a la vez y como el jefe trabaja tanto se calienta, por eso lleva encima un extractor, el disipador."
  },
  {
   "bloque": "b4",
@@ -43,9 +41,9 @@
    "s10"
   ],
   "probs": [],
-  "mos": 3.71,
-  "sim": 0.91,
-  "oido": "Uno bueno, como este termogrive, ronda los 40 euros. La memoria RAM es la enzimera, donde se pone lo que estás usando ahora mismo. Cuanta más enzimera, más cosas a la vez. Para jugar, 16 gigas van bien."
+  "mos": 3.73,
+  "sim": 0.93,
+  "oido": "Uno bueno, de torre, ronda los 40 euros. La memoria RAM es la enzimera donde se pone lo que estás usando ahora mismo. Cuanta más enzimera, más cosas a la vez. Para jugar, 16 gigas van bien."
  },
  {
   "bloque": "b5",
@@ -102,9 +100,9 @@
    "s22"
   ],
   "probs": [],
-  "mos": 3.6,
-  "sim": 0.8,
-  "oido": "Yaquí no ahora es una buena como esta Corsair de 650 vatios ronda los 85 euros y la caja es el local, lo protege todo y mueve el aire, una monte que quise herre, unos 75 euros."
+  "mos": 3.54,
+  "sim": 0.94,
+  "oido": "Yaquí mejor no ahorrar una buena, como esta Corsair de 650 W, ronda los 85 € y la caja es el local, lo protege todo y mueve el aire. Una caja Montec por unos 75 €."
  },
  {
   "bloque": "b10",
@@ -125,9 +123,9 @@
    "s27"
   ],
   "probs": [],
-  "mos": 3.66,
-  "sim": 0.93,
-  "oido": "Con todas estas piezas, el Pescéntero sale por unos 1.735 euros.¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios."
+  "mos": 3.72,
+  "sim": 0.98,
+  "oido": "Con todas estas piezas, el equipo completo sale por unos 1.735 euros.¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios."
  },
  {
   "bloque": "b12",

@@ -68,7 +68,7 @@ s("vamos", "Todo esto va conectado a la placa base: los pasillos de la cocina.",
   label="PLACA = PASILLOS")
 s("explica", "Por ella viajan los datos entre las piezas. Una MSI B650 cuesta unos 160 €.",
   "Por ella viajan los datos entre las piezas. Una eme ese i, be seiscientos cincuenta, cuesta unos ciento sesenta euros.",
-  ["datos", "MSI", "160"], "part", kind="board", name="B650 Gaming Plus WiFi", brand="MSI", spec="socket AM5 · DDR5 · WiFi", price="≈160 €")
+  ["datos", "MSI", "160"], "part", kind="board", name="B650 Gaming Plus WiFi", brand="MSI", spec="AM5 · DDR5 · WiFi", price="≈160 €")
 # --- fuente
 s("senala-arriba", "La fuente de alimentación es la electricidad: reparte la energía a cada pieza.", None,
   ["fuente", "electricidad:", "energía"], "board", part="psu", label="FUENTE = ELECTRICIDAD")
