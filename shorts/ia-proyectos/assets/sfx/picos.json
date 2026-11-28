@@ -1,0 +1,77 @@
+{
+ "whoosh": {
+  "archivo": "assets/sfx/whoosh.wav",
+  "pico_s": 0.07,
+  "dur_s": 0.49
+ },
+ "swoosh-fast": {
+  "archivo": "assets/sfx/swoosh-fast.wav",
+  "pico_s": 0.055,
+  "dur_s": 0.33
+ },
+ "swipe-whoosh": {
+  "archivo": "assets/sfx/swipe-whoosh.wav",
+  "pico_s": 0.06,
+  "dur_s": 0.448
+ },
+ "pop": {
+  "archivo": "assets/sfx/pop.wav",
+  "pico_s": 0.86,
+  "dur_s": 2.191
+ },
+ "bubble-pop": {
+  "archivo": "assets/sfx/bubble-pop.wav",
+  "pico_s": 0.061,
+  "dur_s": 0.224
+ },
+ "mouse-click": {
+  "archivo": "assets/sfx/mouse-click.wav",
+  "pico_s": 1.849,
+  "dur_s": 2.31
+ },
+ "keyboard-typing": {
+  "archivo": "assets/sfx/keyboard-typing.wav",
+  "pico_s": 0.938,
+  "dur_s": 4.141
+ },
+ "glitch": {
+  "archivo": "assets/sfx/glitch.wav",
+  "pico_s": 0.122,
+  "dur_s": 0.395
+ },
+ "digital-glitch": {
+  "archivo": "assets/sfx/digital-glitch.wav",
+  "pico_s": 0.398,
+  "dur_s": 0.6
+ },
+ "impact-hit": {
+  "archivo": "assets/sfx/impact-hit.wav",
+  "pico_s": 0.158,
+  "dur_s": 1.919
+ },
+ "error-buzzer": {
+  "archivo": "assets/sfx/error-buzzer.wav",
+  "pico_s": 0.175,
+  "dur_s": 0.458
+ },
+ "camera-shutter": {
+  "archivo": "assets/sfx/camera-shutter.wav",
+  "pico_s": 0.108,
+  "dur_s": 0.295
+ },
+ "notification-ding": {
+  "archivo": "assets/sfx/notification-ding.wav",
+  "pico_s": 0.008,
+  "dur_s": 0.433
+ },
+ "page-flip": {
+  "archivo": "assets/sfx/page-flip.wav",
+  "pico_s": 0.188,
+  "dur_s": 0.559
+ },
+ "switch-click": {
+  "archivo": "assets/sfx/switch-click.wav",
+  "pico_s": 0.267,
+  "dur_s": 0.75
+ }
+}

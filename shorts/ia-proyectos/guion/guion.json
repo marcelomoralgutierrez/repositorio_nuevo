@@ -1,0 +1,585 @@
+[
+ {
+  "id": "s1",
+  "pose": "sorpresa+",
+  "texto": "¿Sabías que hoy puedes tener tu propio asistente de IA trabajando para ti las veinticuatro horas?",
+  "voz": "¿Sabías que hoy puedes tener tu propio asistente de IA trabajando para ti las veinticuatro horas?",
+  "clave": [
+   "asistente",
+   "IA",
+   "veinticuatro",
+   "horas?"
+  ],
+  "vis": "chat",
+  "p": {
+   "title": "Mi agente",
+   "msgs": [
+    [
+     "yo",
+     "¿Qué tengo hoy?"
+    ],
+    [
+     "bot",
+     "Reunión a las 10 y 3 correos importantes"
+    ],
+    [
+     "yo",
+     "Resúmemelos"
+    ],
+    [
+     "bot",
+     "Hecho ✓"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s2",
+  "pose": "explica",
+  "texto": "Te enseño cinco proyectos que puedes montar con IA ahora mismo, y lo que cuestan.",
+  "voz": "Te enseño cinco proyectos que puedes montar con IA ahora mismo, y lo que cuestan.",
+  "clave": [
+   "cinco",
+   "proyectos",
+   "cuestan."
+  ],
+  "vis": "title",
+  "p": {
+   "text": "5 PROYECTOS CON IA",
+   "kicker": "EN 2026"
+  }
+ },
+ {
+  "id": "s3",
+  "pose": "senala-arriba",
+  "texto": "Proyecto uno: tu propio agente personal.",
+  "voz": "Proyecto uno: tu propio agente personal.",
+  "clave": [
+   "Proyecto",
+   "uno:",
+   "agente"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "AGENTE PERSONAL",
+   "kicker": "PROYECTO 1"
+  }
+ },
+ {
+  "id": "s4",
+  "pose": "explica",
+  "texto": "Le escribes por Telegram o WhatsApp, y te organiza la agenda, te resume correos o te busca información.",
+  "voz": "Le escribes por Telegram o Guasap, y te organiza la agenda, te resume correos, o te busca información.",
+  "clave": [
+   "Telegram",
+   "WhatsApp,",
+   "agenda,",
+   "correos"
+  ],
+  "vis": "chat",
+  "p": {
+   "title": "Agente · Telegram",
+   "msgs": [
+    [
+     "yo",
+     "Apúntame dentista el jueves"
+    ],
+    [
+     "bot",
+     "Listo: jueves 17:00 ✓"
+    ],
+    [
+     "yo",
+     "¿Algún correo urgente?"
+    ],
+    [
+     "bot",
+     "Sí, uno de tu banco. Te lo resumo:"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s5",
+  "pose": "piensa",
+  "texto": "Herramientas como OpenClaw lo hacen posible: es de código abierto, y por detrás puedes usar Claude, GPT o Gemini.",
+  "voz": "Herramientas como Open Clo lo hacen posible: es de código abierto, y por detrás puedes usar Clod, ge pe te, o Yémini.",
+  "clave": [
+   "OpenClaw",
+   "código",
+   "abierto,"
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "OpenClaw",
+     "código abierto"
+    ],
+    [
+     "Claude",
+     "Anthropic"
+    ],
+    [
+     "GPT",
+     "OpenAI"
+    ],
+    [
+     "Gemini",
+     "Google"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s6",
+  "pose": "senala-lado",
+  "texto": "Y si lo conectas con n8n, hace cosas de verdad: manda emails, guarda archivos o publica en redes.",
+  "voz": "Y si lo conectas con ene ocho ene, hace cosas de verdad: manda emails, guarda archivos, o publica en redes.",
+  "clave": [
+   "n8n,",
+   "emails,",
+   "archivos",
+   "redes."
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "TÚ",
+    "AGENTE",
+    "n8n"
+   ],
+   "kicker": "EL AGENTE DECIDE, n8n EJECUTA",
+   "at": [
+    3,
+    9,
+    15
+   ]
+  }
+ },
+ {
+  "id": "s7",
+  "pose": "explica",
+  "texto": "¿Y cuánto cuesta? El software es gratis: pagas el modelo de IA y, si lo quieres siempre encendido, un servidor pequeño.",
+  "voz": "¿Y cuánto cuesta? El software es gratis: pagas el modelo de IA, y si lo quieres siempre encendido, un servidor pequeño.",
+  "clave": [
+   "gratis:",
+   "modelo",
+   "servidor"
+  ],
+  "vis": "build",
+  "p": {
+   "title": "AGENTE PERSONAL · COSTES",
+   "rows": [
+    [
+     "AGENTE",
+     "OpenClaw",
+     "gratis"
+    ],
+    [
+     "AUTOMAT.",
+     "n8n autoalojado",
+     "gratis"
+    ],
+    [
+     "AUTOMAT.",
+     "n8n Cloud Starter",
+     "20 €/mes"
+    ],
+    [
+     "IA",
+     "Claude Pro / ChatGPT Plus",
+     "≈22 €/mes"
+    ],
+    [
+     "IA",
+     "API de pago por uso",
+     "variable"
+    ]
+   ],
+   "show": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "s8",
+  "pose": "senala-arriba",
+  "texto": "Proyecto dos: un canal automatizado con IA, como este.",
+  "voz": "Proyecto dos: un canal automatizado con IA, como este.",
+  "clave": [
+   "Proyecto",
+   "dos:",
+   "canal"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "CANAL CON IA",
+   "kicker": "PROYECTO 2"
+  }
+ },
+ {
+  "id": "s9",
+  "pose": "emocionado",
+  "texto": "Guion investigado, voz con IA, animaciones hechas con código y un personaje propio.",
+  "voz": "Guion investigado, voz con IA, animaciones hechas con código y un personaje propio.",
+  "clave": [
+   "Guion",
+   "voz",
+   "animaciones",
+   "personaje"
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "GUION",
+    "VOZ IA",
+    "VÍDEO"
+   ],
+   "kicker": "ASÍ SE HACE ESTE VÍDEO",
+   "at": [
+    0,
+    3,
+    6
+   ]
+  }
+ },
+ {
+  "id": "s10",
+  "pose": "para",
+  "texto": "Pero ojo: YouTube no te desmonetiza por usar IA, sino por subir contenido repetitivo o sin valor.",
+  "voz": "Pero ojo: Yutub no te desmonetiza por usar IA, sino por subir contenido repetitivo, o sin valor.",
+  "clave": [
+   "repetitivo",
+   "valor."
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "OJO",
+   "sub": "contenido repetitivo = sin monetizar"
+  }
+ },
+ {
+  "id": "s11",
+  "pose": "explica",
+  "texto": "Para monetizar necesitas mil suscriptores y cuatro mil horas, o diez millones de vistas en Shorts en noventa días.",
+  "voz": "Para monetizar necesitas mil suscriptores y cuatro mil horas, o diez millones de vistas en Shorts en noventa días.",
+  "clave": [
+   "mil",
+   "suscriptores",
+   "diez",
+   "millones"
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "1.000",
+     "suscriptores"
+    ],
+    [
+     "4.000 h",
+     "de visualización"
+    ],
+    [
+     "10 M",
+     "vistas en Shorts"
+    ],
+    [
+     "90",
+     "días"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s12",
+  "pose": "explica",
+  "texto": "Y la voz con IA de ElevenLabs cuesta desde seis dólares al mes, aunque también hay opciones gratis.",
+  "voz": "Y la voz con IA de Ílevenlabs cuesta desde seis dólares al mes, aunque también hay opciones gratis.",
+  "clave": [
+   "ElevenLabs",
+   "seis",
+   "gratis."
+  ],
+  "vis": "build",
+  "p": {
+   "title": "CANAL CON IA · COSTES",
+   "rows": [
+    [
+     "VOZ",
+     "ElevenLabs Starter",
+     "6 $/mes"
+    ],
+    [
+     "AVATAR",
+     "HeyGen Creator",
+     "29 $/mes"
+    ],
+    [
+     "VOZ",
+     "IA local (Chatterbox)",
+     "gratis"
+    ],
+    [
+     "VÍDEO",
+     "HyperFrames / Remotion",
+     "gratis"
+    ]
+   ],
+   "show": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "id": "s13",
+  "pose": "senala-arriba",
+  "texto": "Proyecto tres: una casa inteligente con IA local, sin nube.",
+  "voz": "Proyecto tres: una casa inteligente con IA local, sin nube.",
+  "clave": [
+   "Proyecto",
+   "tres:",
+   "casa"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "CASA CON IA LOCAL",
+   "kicker": "PROYECTO 3"
+  }
+ },
+ {
+  "id": "s14",
+  "pose": "explica",
+  "texto": "Con Home Assistant y Ollama, una IA en tu propio ordenador entiende lo que le dices y controla luces, enchufes o la calefacción.",
+  "voz": "Con Jom Asístant y Olama, una IA en tu propio ordenador entiende lo que le dices, y controla luces, enchufes, o la calefacción.",
+  "clave": [
+   "Home",
+   "Ollama,",
+   "luces,"
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "TU VOZ",
+    "OLLAMA",
+    "HOME ASSISTANT"
+   ],
+   "kicker": "TODO EN TU CASA",
+   "at": [
+    0,
+    3,
+    15
+   ]
+  }
+ },
+ {
+  "id": "s15",
+  "pose": "emocionado",
+  "texto": "Todo se queda en tu casa: más privacidad y sin cuotas.",
+  "voz": "Todo se queda en tu casa: más privacidad y sin cuotas.",
+  "clave": [
+   "privacidad",
+   "cuotas."
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "100%",
+     "privado"
+    ],
+    [
+     "0 €",
+     "sin cuotas"
+    ],
+    [
+     "OFF",
+     "sin internet"
+    ],
+    [
+     "OPEN",
+     "código abierto"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s16",
+  "pose": "explica",
+  "texto": "Te vale un mini PC o una Raspberry Pi 5, que ahora anda entre ciento cincuenta y doscientos treinta euros.",
+  "voz": "Te vale un mini pecé, o una Ráspberri Pai cinco, que ahora anda entre ciento cincuenta y doscientos treinta euros.",
+  "clave": [
+   "Raspberry",
+   "ciento",
+   "cincuenta"
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "Raspberry Pi 5",
+   "spec": "8 GB RAM",
+   "tag": "HARDWARE",
+   "price": "≈150–230 €"
+  }
+ },
+ {
+  "id": "s17",
+  "pose": "senala-arriba",
+  "texto": "Proyecto cuatro: tu propio chat de IA, privado y gratis.",
+  "voz": "Proyecto cuatro: tu propio chat de IA, privado y gratis.",
+  "clave": [
+   "Proyecto",
+   "cuatro:",
+   "privado"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "TU CHATGPT PRIVADO",
+   "kicker": "PROYECTO 4"
+  }
+ },
+ {
+  "id": "s18",
+  "pose": "explica",
+  "texto": "Con Ollama y Open WebUI ejecutas modelos como Llama, Qwen o Gemma en tu PC, sin conexión.",
+  "voz": "Con Olama y Open web iu ai, ejecutas modelos como Llama, Kuen, o Yema, en tu pecé, sin conexión.",
+  "clave": [
+   "Ollama",
+   "Llama,",
+   "Qwen",
+   "Gemma"
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "Llama",
+     "Meta"
+    ],
+    [
+     "Qwen",
+     "Alibaba"
+    ],
+    [
+     "Gemma",
+     "Google"
+    ],
+    [
+     "WebUI",
+     "interfaz"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s19",
+  "pose": "encoge",
+  "texto": "Eso sí, para que vaya fluido conviene una gráfica con bastante memoria, como la del vídeo anterior.",
+  "voz": "Eso sí, para que vaya fluido conviene una gráfica con bastante memoria, como la del vídeo anterior.",
+  "clave": [
+   "gráfica",
+   "memoria,"
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "RX 9060 XT",
+   "spec": "16 GB VRAM",
+   "tag": "RECOMENDADA",
+   "price": "≈700 €"
+  }
+ },
+ {
+  "id": "s20",
+  "pose": "senala-arriba",
+  "texto": "Y proyecto cinco: ganar dinero ayudando a negocios con IA.",
+  "voz": "Y proyecto cinco: ganar dinero ayudando a negocios con IA.",
+  "clave": [
+   "proyecto",
+   "cinco:",
+   "dinero"
+  ],
+  "vis": "title",
+  "p": {
+   "text": "SERVICIOS CON IA",
+   "kicker": "PROYECTO 5"
+  }
+ },
+ {
+  "id": "s21",
+  "pose": "explica",
+  "texto": "Muchos negocios pequeños pagan por automatizar sus redes, atender clientes con un chatbot o crear contenido.",
+  "voz": "Muchos negocios pequeños pagan por automatizar sus redes, atender clientes con un chatbot o crear contenido.",
+  "clave": [
+   "redes,",
+   "chatbot",
+   "contenido."
+  ],
+  "vis": "checklist",
+  "p": {
+   "items": [
+    "Gestión de redes",
+    "Chatbot de atención",
+    "Creación de contenido"
+   ],
+   "mark": "€"
+  }
+ },
+ {
+  "id": "s22",
+  "pose": "vamos",
+  "texto": "Con un solo cliente fijo, ya cubres de sobra lo que cuestan las herramientas.",
+  "voz": "Con un solo cliente fijo, ya cubres de sobra lo que cuestan las herramientas.",
+  "clave": [
+   "cliente",
+   "fijo,",
+   "sobra"
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "HERRAMIENTAS",
+   "r": "1 CLIENTE",
+   "mid": "<",
+   "lp": "≈50 €/mes",
+   "rp": "cuota mensual"
+  }
+ },
+ {
+  "id": "s23",
+  "pose": "piensa",
+  "texto": "¿Cuál montarías tú primero? Te leo en comentarios.",
+  "voz": "¿Cuál montarías tú primero? Te leo en comentarios.",
+  "clave": [
+   "primero?",
+   "comentarios."
+  ],
+  "vis": "comments",
+  "p": {
+   "placeholder": "Yo montaría…",
+   "wishes": [
+    "Agente personal",
+    "Canal con IA",
+    "Casa con IA"
+   ]
+  }
+ },
+ {
+  "id": "s24",
+  "pose": "vamos",
+  "texto": "Y sígueme en MarceTech para más proyectos como estos.",
+  "voz": "Y sígueme en Marce Tec, para más proyectos como estos.",
+  "clave": [
+   "MarceTech"
+  ],
+  "vis": "endcard",
+  "p": {
+   "canal": "MarceTech"
+  }
+ }
+]
