@@ -5,3 +5,7 @@ node_modules/
 out/
 hyperframes-demo/out/
 .hyperframes/
+
+# audios intermedios de voz (se regeneran; el montaje final assets/audio/voz.wav sí se sube)
+shorts/*/guion/voz2/
+shorts/*/guion/exp/
