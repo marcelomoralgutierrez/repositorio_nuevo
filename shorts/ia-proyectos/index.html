@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait" data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Fondo","default":"#03100A"},
+  {"id":"color-neon","type":"color","label":"Neón","default":"#39FF88"},
+  {"id":"color-ink","type":"color","label":"Texto","default":"#EAFFF4"},
+  {"id":"font-display","type":"string","label":"Fuente","default":"Outfit"}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  :root { --ground:#03100A; --panel:rgba(5,30,19,0.94); --neon:#39FF88; --mint:#00E0A4; --ink:#EAFFF4; --muted:#6FA389; --wait:#4E8068; --hot:#FF3B6B; --font-display:"Outfit"; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:var(--font-display); color:var(--ink); }
+  .abs { position:absolute; }
+  #ground { position:absolute; inset:0; background:var(--ground); }
+  #glow-top { position:absolute; left:-200px; top:-300px; width:1480px; height:1300px; background:radial-gradient(closest-side, rgba(57,255,136,0.20), rgba(57,255,136,0.06) 55%, rgba(57,255,136,0) 100%); }
+  #glow-bot { position:absolute; left:40px; top:1180px; width:1000px; height:900px; background:radial-gradient(closest-side, rgba(0,224,164,0.28), rgba(0,224,164,0) 100%); }
+  #floorwrap { position:absolute; left:0; top:1150px; width:1080px; height:770px; perspective:700px; overflow:hidden; }
+  #floor { position:absolute; left:-900px; right:-900px; top:0; height:1500px; transform-origin:50% 0; transform:rotateX(68deg);
+           background-image:linear-gradient(rgba(57,255,136,0.8) 3px, transparent 3px), linear-gradient(90deg, rgba(57,255,136,0.8) 3px, transparent 3px);
+           background-size:120px 120px; }
+  #floorfade { position:absolute; left:0; top:1150px; width:1080px; height:260px; background:linear-gradient(var(--ground), rgba(3,16,10,0)); }
+  #scan { position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 2px, rgba(0,0,0,0) 2px 5px); pointer-events:none; }
+  .ringwrap { position:absolute; left:140px; top:1360px; width:800px; height:800px; perspective:900px; }
+  .ring { position:absolute; inset:0; border-radius:50%; border:4px solid rgba(57,255,136,0.75); }
+  #ring2 { inset:90px; border:3px dashed rgba(0,224,164,0.8); }
+  .hex { position:absolute; font:600 28px "JetBrains Mono"; color:rgba(57,255,136,0.55); }
+  .hud { position:absolute; width:70px; height:70px; border:4px solid rgba(57,255,136,0.6); }
+  .scene, .pose, .cap { position:absolute; inset:0; }
+  .stage { position:absolute; left:0; top:615px; width:1080px; height:580px; perspective:1400px; transform:scale(0.84); transform-origin:470px 0; }
+  .orbit, .stin { position:absolute; inset:0; transform-style:preserve-3d; }
+  .card { background:var(--panel); border:3px solid var(--neon); border-radius:18px; box-shadow:0 0 0 1px rgba(57,255,136,0.25), 0 0 34px rgba(57,255,136,0.30), inset 0 0 40px rgba(57,255,136,0.08); color:var(--ink); }
+  .hot { border-color:var(--hot); box-shadow:0 0 34px rgba(255,59,107,0.35), inset 0 0 40px rgba(255,59,107,0.10); }
+  .center { display:flex; align-items:center; justify-content:center; height:100%; }
+  .col { flex-direction:column; gap:14px; }
+  .big { font-size:60px; font-weight:800; letter-spacing:0.02em; color:var(--ink); }
+  .lbl { font-size:40px; font-weight:800; letter-spacing:0.04em; color:var(--ink); }
+  .mini { display:block; font:700 30px "JetBrains Mono"; letter-spacing:0.08em; color:var(--neon); padding:22px 28px 8px; }
+  .mini2 { font-size:34px; font-weight:600; color:var(--muted); }
+  .win { position:absolute; background:var(--panel); border:3px solid var(--neon); border-radius:20px; box-shadow:0 0 36px rgba(57,255,136,0.32); overflow:hidden; }
+  .win .bar { height:58px; background:rgba(57,255,136,0.12); border-bottom:3px solid var(--neon); display:flex; align-items:center; gap:10px; padding:0 20px; }
+  .win .bar i { width:16px; height:16px; border-radius:50%; border:3px solid var(--neon); }
+  .win .bar i:first-child { background:var(--neon); }
+  .win .bar span { margin-left:12px; font:600 28px "JetBrains Mono"; color:var(--neon); }
+  .win .body { position:absolute; top:58px; left:0; right:0; bottom:0; }
+  .cart3d { position:absolute; transform-style:preserve-3d; }
+  .cart3d .face { position:absolute; border:3px solid var(--neon); }
+  .cart3d .front { inset:0; background:#0B2A1D; border-radius:20px 20px 28px 28px; box-shadow:0 0 30px rgba(57,255,136,0.35); transform:translateZ(22px); }
+  .cart3d .side { top:10px; bottom:10px; right:-22px; width:44px; background:#06331F; transform:rotateY(90deg); transform-origin:50% 50%; }
+  .cart3d .top { left:10px; right:10px; top:-22px; height:44px; background:#0A3D26; transform:rotateX(90deg); }
+  .cart3d .notch { position:absolute; left:20%; right:20%; top:-3px; height:30px; border:3px solid var(--neon); border-top:none; border-radius:0 0 12px 12px; background:var(--ground); }
+  .cart3d .label { position:absolute; left:12%; right:12%; top:26%; bottom:12%; border:3px solid var(--neon); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px; background:rgba(57,255,136,0.08); }
+  .cart3d .label b { font-size:32px; font-weight:800; color:var(--neon); }
+  .cart3d .label span { height:12px; border-radius:6px; background:rgba(57,255,136,0.35); }
+  .stamp { font-size:56px; font-weight:800; color:var(--neon); border:6px solid var(--neon); border-radius:16px; padding:6px 26px; background:rgba(3,16,10,0.9); box-shadow:0 0 30px rgba(57,255,136,0.5); text-shadow:0 0 18px rgba(57,255,136,0.7); white-space:nowrap; }
+  .big-stamp { font-size:88px; }
+  .cube-wrap { perspective:900px; }
+  .cube { position:relative; transform-style:preserve-3d; }
+  .cface { position:absolute; left:0; top:0; display:flex; align-items:center; justify-content:center; font-size:96px; font-weight:800; color:var(--ground);
+           background:var(--neon); border:4px solid #0B2A1D; box-shadow:inset 0 0 40px rgba(0,0,0,0.25); backface-visibility:hidden; }
+  .tag { background:var(--neon); color:var(--ground); font-size:38px; font-weight:800; padding:10px 28px; border-radius:999px; box-shadow:0 0 26px rgba(57,255,136,0.55); white-space:nowrap; }
+  .fake { position:absolute; left:70px; right:70px; top:46px; bottom:46px; border:5px dashed var(--neon); border-radius:20px; }
+  .code-l { font:500 30px/1.6 "JetBrains Mono"; color:#C9FFE2; padding:0 28px; white-space:nowrap; }
+  .meter { position:absolute; height:44px; border:3px solid var(--neon); border-radius:999px; background:rgba(57,255,136,0.08); overflow:hidden; }
+  .meter .fill { position:absolute; inset:0; background:var(--neon); transform-origin:0 50%; box-shadow:0 0 20px rgba(57,255,136,0.8); }
+  .carousel { position:absolute; inset:0; transform-style:preserve-3d; }
+  .carcard { position:absolute; left:0; top:0; width:400px; height:330px; backface-visibility:hidden; }
+  .steps { display:flex; justify-content:center; gap:28px; }
+  .steps i { width:120px; height:14px; border-radius:7px; background:#1A4632; }
+  .game { display:flex; align-items:center; gap:34px; padding:0 34px; }
+  .console { width:160px; height:160px; border-radius:22px; border:3px solid var(--neon); background:rgba(57,255,136,0.12); color:var(--neon); display:flex; align-items:center; justify-content:center; font-size:50px; font-weight:800; flex:none; }
+  .gtxt b { display:block; font-size:60px; font-weight:800; line-height:1.1; }
+  .gtxt span { display:block; font-size:32px; font-weight:600; color:var(--muted); margin-top:8px; }
+  .badge { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .badge b { font-size:96px; font-weight:800; line-height:1; color:var(--neon); text-shadow:0 0 22px rgba(57,255,136,0.6); }
+  .badge.hot b { color:var(--hot); text-shadow:0 0 22px rgba(255,59,107,0.6); }
+  .badge span { font-size:38px; font-weight:600; margin-top:8px; }
+  #s9-cal { perspective:1100px; }
+  .calhead { position:absolute; left:0; right:0; top:0; height:100px; background:var(--neon); border-radius:18px 18px 0 0; box-shadow:0 0 30px rgba(57,255,136,0.5); display:flex; justify-content:center; gap:150px; padding-top:20px; z-index:30; }
+  .calhead i { width:26px; height:26px; border-radius:50%; background:var(--ground); }
+  .pages { position:absolute; left:0; right:0; top:100px; bottom:0; transform-style:preserve-3d; }
+  .page { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#082318; border:3px solid var(--neon); border-top:none;
+          border-radius:0 0 18px 18px; transform-origin:50% 0; backface-visibility:hidden; }
+  .page b { font-size:170px; font-weight:800; line-height:1; color:var(--ink); }
+  .page span { font:600 34px "JetBrains Mono"; color:var(--neon); margin-top:10px; }
+  .ai-head { height:90px; display:flex; align-items:center; gap:18px; padding:0 34px; font-size:36px; font-weight:700; border-bottom:3px solid rgba(57,255,136,0.4); }
+  .ai-head .dot { width:24px; height:24px; border-radius:50%; background:var(--neon); box-shadow:0 0 14px var(--neon); }
+  .bubble b { position:absolute; top:0; bottom:0; right:28px; display:flex; align-items:center; font-size:44px; font-weight:800; line-height:1.15; }
+  .input { margin:6px 34px 24px; height:92px; border:3px solid var(--neon); border-radius:999px; display:flex; align-items:center; padding:0 32px; font-size:42px; font-weight:700; background:rgba(57,255,136,0.06); }
+  .input .caret { width:5px; height:48px; background:var(--neon); margin-left:8px; }
+  .wish { margin:0 34px 18px; height:92px; border-radius:20px; background:rgba(57,255,136,0.08); border:2px solid rgba(57,255,136,0.55); display:flex; align-items:center; gap:22px; padding:0 26px; font-size:40px; font-weight:700; }
+  .wish .av { width:50px; height:50px; border-radius:50%; background:var(--neon); flex:none; }
+  .pose img { position:absolute; bottom:0; transform-origin:50% 100%; filter:drop-shadow(0 0 22px rgba(57,255,136,0.45)); }
+  .cap .ci { position:absolute; left:135px; top:300px; width:760px; font-size:58px; font-weight:800; line-height:1.16; color:var(--wait); }
+  .w { display:inline-block; }
+  .w.k { text-shadow:0 0 18px rgba(57,255,136,0.45); }
+
+  .chatwin { overflow:hidden; }
+  .chathead { height:86px; display:flex; align-items:center; gap:16px; padding:0 26px; border-bottom:3px solid rgba(57,255,136,0.35); }
+  .chathead .avbot { width:54px; height:54px; border-radius:50%; background:var(--neon); color:#03100A; font-weight:800; font-size:24px; display:flex; align-items:center; justify-content:center; }
+  .chathead b { font-size:34px; font-weight:800; }
+  .chathead i { font-style:normal; font:600 24px "JetBrains Mono"; color:var(--neon); margin-left:auto; }
+  .chatbody { display:flex; flex-direction:column; gap:16px; padding:22px 26px; }
+  .msg { max-width:78%; padding:16px 22px; border-radius:22px; font-size:32px; font-weight:600; line-height:1.25; }
+  .msg.me { align-self:flex-end; background:var(--neon); color:#03100A; border-bottom-right-radius:6px; }
+  .msg.bot { align-self:flex-start; background:rgba(57,255,136,0.12); border:2px solid rgba(57,255,136,0.5); border-bottom-left-radius:6px; }
+
+  .vs { flex-direction:column; gap:14px; }
+  .vsp { font-size:44px; font-weight:800; color:var(--neon); }
+  .vs.hot .vsp { color:var(--hot); }
+  .pricepill { background:#EAFFF4; color:#03100A; font-size:46px; font-weight:800; padding:10px 28px; border-radius:999px; box-shadow:0 0 30px rgba(57,255,136,0.6); }
+  .bprice { font-size:36px; font-weight:800; color:var(--neon); white-space:nowrap; }
+  .btotal { position:absolute; left:34px; right:34px; bottom:22px; height:84px; border-radius:16px; background:var(--neon); color:#03100A; display:flex; align-items:center; justify-content:space-between; padding:0 30px; }
+  .btotal span { font:800 32px "JetBrains Mono"; letter-spacing:0.1em; }
+  .btotal b { font-size:50px; font-weight:800; }
+
+  .tower3d { position:absolute; transform-style:preserve-3d; }
+  .tower3d .tface { position:absolute; border:3px solid var(--neon); }
+  .tower3d .front { inset:0; background:#0B2A1D; border-radius:16px; transform:translateZ(60px); box-shadow:0 0 30px rgba(57,255,136,0.35); }
+  .tower3d .tside { top:0; bottom:0; right:-60px; width:120px; background:#06331F; transform:rotateY(90deg); }
+  .tower3d .ttop { left:0; right:0; top:-60px; height:120px; background:#0A3D26; transform:rotateX(90deg); }
+  .fan { position:absolute; left:50%; margin-left:-45px; width:90px; height:90px; border-radius:50%; border:5px solid var(--neon); box-shadow:inset 0 0 20px rgba(57,255,136,0.5); }
+  .tled { position:absolute; left:20px; right:20px; bottom:20px; height:8px; border-radius:4px; background:var(--neon); box-shadow:0 0 16px var(--neon); }
+  .pricetag { background:var(--neon); border-radius:18px 50px 50px 18px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(57,255,136,0.6); color:var(--ground); }
+  .pricetag .hole { position:absolute; left:22px; top:50%; margin-top:-16px; width:32px; height:32px; border-radius:50%; background:var(--ground); }
+  .pricetag b { font-size:112px; font-weight:800; line-height:1; padding-left:44px; }
+  .pricetag span { padding-left:44px; font:800 40px "JetBrains Mono"; letter-spacing:0.1em; color:#7A0F2B; }
+  .racks { perspective:1100px; }
+  .rack { position:absolute; top:40px; width:140px; height:360px; border:3px solid var(--neon); border-radius:12px; background:#071E14; box-shadow:0 0 26px rgba(57,255,136,0.3); }
+  .led { position:absolute; left:16px; right:16px; height:28px; border-radius:6px; background:rgba(57,255,136,0.18); border:2px solid rgba(57,255,136,0.6); }
+  .minidimm { position:absolute; left:0; width:110px; height:34px; border-radius:6px; background:var(--neon); box-shadow:0 0 18px var(--neon); }
+  .prow { position:absolute; left:34px; right:34px; height:120px; display:flex; align-items:center; gap:24px; }
+  .plbl { width:200px; font:700 30px "JetBrains Mono"; color:var(--muted); flex:none; }
+  .ptrack { position:relative; flex:1; height:56px; border-radius:12px; border:3px dashed rgba(57,255,136,0.35); }
+  .pbar { position:absolute; left:0; top:0; bottom:0; border-radius:10px; background:var(--neon); box-shadow:0 0 22px rgba(57,255,136,0.6); transform-origin:0 50%; }
+  .pbar.hot { background:var(--hot); box-shadow:0 0 22px rgba(255,59,107,0.6); }
+  .pval { position:absolute; right:0; top:-46px; font-size:48px; font-weight:800; color:var(--neon); }
+  .pval.hotv { color:var(--hot); }
+  .segbar { position:absolute; left:34px; right:34px; top:120px; height:150px; border-radius:16px; overflow:hidden; border:3px solid var(--neon); }
+  .seg { position:absolute; top:0; bottom:0; display:flex; align-items:center; justify-content:center; border-right:3px solid #03100A; }
+  .seg b { font-size:40px; font-weight:800; color:#03100A; }
+  .legend { position:absolute; left:34px; right:34px; top:300px; display:flex; flex-wrap:wrap; gap:18px 34px; }
+  .leg { display:flex; align-items:center; gap:12px; font-size:36px; font-weight:700; }
+  .leg i { width:30px; height:30px; border-radius:8px; }
+  .dimmwrap { perspective:1100px; }
+  .dimm { position:absolute; width:640px; height:130px; border-radius:10px; background:#0B2A1D; border:3px solid var(--neon); box-shadow:0 0 26px rgba(57,255,136,0.35); }
+  .dimm .chips { position:absolute; left:24px; right:180px; top:22px; display:flex; gap:14px; }
+  .dimm .chips i { width:40px; height:60px; border-radius:4px; background:#030B07; border:2px solid rgba(57,255,136,0.5); }
+  .dimm .dl { position:absolute; right:26px; top:30px; font-size:52px; font-weight:800; color:var(--neon); }
+  .dimm .pins2 { position:absolute; left:10px; right:10px; bottom:6px; height:14px; background:repeating-linear-gradient(90deg, #E6C35C 0 8px, transparent 8px 13px); }
+  .brow { display:flex; align-items:center; gap:18px; height:56px; white-space:nowrap; margin:0 34px; border-bottom:2px solid rgba(57,255,136,0.18); }
+  .blbl { width:140px; font:700 26px "JetBrains Mono"; color:var(--neon); flex:none; }
+  .brow b { flex:1; font-size:31px; overflow:hidden; text-overflow:ellipsis; font-weight:800; }
+  .bcheck { font-style:normal; width:46px; height:46px; border-radius:50%; background:var(--neon); color:#03100A; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; }
+  .dealtag { background:var(--hot); color:#fff; font-size:46px; font-weight:800; padding:10px 26px; border-radius:14px; box-shadow:0 0 30px rgba(255,59,107,0.6); }
+  .dealtag s { font-size:30px; opacity:0.85; margin-left:10px; }
+  .ringav { border-radius:50%; border:6px solid var(--neon); }
+  .endtxt { font-size:72px; font-weight:800; color:var(--ink); text-shadow:0 0 30px rgba(57,255,136,0.6); }
+  .followbtn { background:var(--neon); color:#03100A; font-size:56px; font-weight:800; padding:18px 70px; border-radius:999px; box-shadow:0 0 40px rgba(57,255,136,0.7); }
+
+  .vs { display:flex; align-items:center; justify-content:center; }
+  .vs b { font-size:54px; font-weight:800; letter-spacing:0.02em; }
+  .vs.hot b { color:var(--hot); }
+  .vsmid { width:140px; text-align:center; font-size:150px; font-weight:800; color:var(--neon); text-shadow:0 0 30px rgba(57,255,136,0.7); line-height:1; }
+  .qmark { width:300px; text-align:center; font-size:340px; font-weight:800; line-height:1; color:var(--neon); text-shadow:0 0 50px rgba(57,255,136,0.8); }
+  .titlewrap.ttl { font-size:inherit; }
+  .tword { display:inline-block; margin:0 0.16em; }
+  .ttl { font-size:96px; font-weight:800; line-height:1.05; letter-spacing:0.01em; color:var(--ink); text-shadow:0 0 26px rgba(57,255,136,0.5); perspective:800px; }
+  .ttl.huge { font-size:110px; color:var(--neon); }
+  .lt { display:inline-block; }
+  .kicker { font:700 34px "JetBrains Mono"; letter-spacing:0.18em; color:var(--neon); }
+  .scanbar { height:6px; background:var(--neon); box-shadow:0 0 30px var(--neon); }
+  .chipwrap { perspective:1000px; }
+  .chip3d { position:absolute; inset:60px; transform-style:preserve-3d; }
+  .chip3d .die { position:absolute; inset:0; background:#0B2A1D; border:4px solid var(--neon); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; box-shadow:0 0 30px rgba(57,255,136,0.4); }
+  .chip3d .die b { font-size:52px; font-weight:800; color:var(--ink); text-align:center; line-height:1.1; padding:0 16px; }
+  .chip3d .die span { font:600 32px "JetBrains Mono"; color:var(--neon); }
+  .pins { position:absolute; display:flex; justify-content:space-around; }
+  .pins i { background:var(--neon); border-radius:3px; }
+  .pins.top, .pins.bottom { left:20px; right:20px; height:34px; }
+  .pins.top { top:-34px; } .pins.bottom { bottom:-34px; }
+  .pins.top i, .pins.bottom i { width:12px; height:34px; }
+  .pins.left, .pins.right { top:20px; bottom:20px; width:34px; flex-direction:column; }
+  .pins.left { left:-34px; } .pins.right { right:-34px; }
+  .pins.left i, .pins.right i { width:34px; height:12px; }
+  .node { display:flex; align-items:center; justify-content:center; text-align:center; padding:10px; }
+  .node b { font-size:31px; font-weight:800; line-height:1.1; }
+  .packet { width:40px; height:40px; border-radius:50%; background:var(--neon); box-shadow:0 0 30px var(--neon); }
+  .track { height:6px; background:rgba(57,255,136,0.25); border-radius:3px; }
+  .crow { display:flex; align-items:center; gap:30px; height:130px; padding:0 50px; }
+  .crow b { font-size:52px; font-weight:800; }
+  .cmark { width:84px; height:84px; border-radius:20px; background:var(--neon); color:var(--ground); display:flex; align-items:center; justify-content:center; font-size:58px; font-weight:800; flex:none; box-shadow:0 0 24px rgba(57,255,136,0.6); }
+  .bignum b { display:block; font-size:250px; font-weight:800; line-height:1; color:var(--neon); text-shadow:0 0 40px rgba(57,255,136,0.6); }
+  .bignum span { display:block; font:700 46px "JetBrains Mono"; letter-spacing:0.2em; color:var(--ink); }
+  .glitch { display:flex; align-items:center; justify-content:center; }
+  .glitch b { font-size:58px; font-weight:800; color:var(--hot); letter-spacing:0.04em; }
+  .warnbig { font-size:110px; font-weight:800; color:var(--hot); text-shadow:0 0 34px rgba(255,59,107,0.6); }
+  .isowrap { perspective:1300px; }
+  .iso { position:absolute; inset:0; transform-style:preserve-3d; }
+  .plate { position:absolute; left:220px; width:640px; height:118px; border:4px solid var(--neon); border-radius:22px; background:rgba(8,40,26,0.88); display:flex; align-items:center; justify-content:center; box-shadow:0 0 26px rgba(57,255,136,0.35); }
+  .plate b { font-size:46px; font-weight:800; color:var(--ink); text-align:center; }
+  .plate.hl { background:rgba(57,255,136,0.25); }
+  .plate.hl b { color:var(--neon); }
+  .badge b.sm { font-size:64px; }
+  .page b.yr { font-size:150px; }
+  .chiprow { position:absolute; left:34px; right:34px; bottom:30px; display:flex; gap:20px; }
+  .chipl { background:var(--neon); color:var(--ground); font-size:34px; font-weight:800; padding:8px 24px; border-radius:999px; box-shadow:0 0 20px rgba(57,255,136,0.6); }
+  .bigyear b { display:block; font-size:200px; font-weight:800; line-height:1; color:var(--neon); text-shadow:0 0 40px rgba(57,255,136,0.6); }
+  .bigyear span { display:block; font:700 46px "JetBrains Mono"; letter-spacing:0.2em; }
+  .msgtxt { padding:10px 30px; font-size:40px; font-weight:700; line-height:1.25; }
+  .hotstamp { color:var(--hot); border-color:var(--hot); text-shadow:0 0 18px rgba(255,59,107,0.7); box-shadow:0 0 30px rgba(255,59,107,0.5); }
+  .nextc { display:flex; align-items:center; justify-content:center; }
+  .nextc b { display:inline-block; font-size:170px; font-weight:800; color:var(--neon); text-shadow:0 0 30px rgba(57,255,136,0.7); }
+  .orbitring { border-radius:50%; border:4px solid rgba(57,255,136,0.7); }
+  .orbitring.dashed { border:3px dashed rgba(0,224,164,0.8); }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="136.65" data-width="1080" data-height="1920" data-fps="60">
+  <div id="ground"></div>
+  <div id="glow-top"></div>
+  <div id="floorwrap" data-layout-ignore><div id="floor" data-layout-ignore></div></div>
+  <div id="floorfade"></div>
+  <div id="glow-bot"></div>
+  <div class="ringwrap"><div class="ring" id="ring1"></div><div class="ring" id="ring2"></div></div>
+  <span class="hex" data-layout-ignore id="hx0" style="left:60px;top:1300px">0x1F</span><span class="hex" data-layout-ignore id="hx1" style="left:143px;top:1437px">MIPS</span><span class="hex" data-layout-ignore id="hx2" style="left:226px;top:1574px">01</span><span class="hex" data-layout-ignore id="hx3" style="left:309px;top:1711px">0xA0</span><span class="hex" data-layout-ignore id="hx4" style="left:392px;top:1848px">PPC</span><span class="hex" data-layout-ignore id="hx5" style="left:475px;top:1425px">C++</span><span class="hex" data-layout-ignore id="hx6" style="left:558px;top:1562px">10</span><span class="hex" data-layout-ignore id="hx7" style="left:641px;top:1699px">0x80</span><span class="hex" data-layout-ignore id="hx8" style="left:724px;top:1836px">x86</span><span class="hex" data-layout-ignore id="hx9" style="left:807px;top:1413px">0xFF</span><span class="hex" data-layout-ignore id="hx10" style="left:890px;top:1550px">jr ra</span><span class="hex" data-layout-ignore id="hx11" style="left:973px;top:1687px">01</span>
+  <div class="hud" style="left:48px;top:250px;border-right:none;border-bottom:none"></div>
+  <div class="hud" style="right:48px;top:250px;border-left:none;border-bottom:none"></div>
+  <audio id="voz" src="assets/audio/voz.wav" data-start="0" data-track-index="5"></audio>
+    <audio id="fx0" class="clip" src="assets/sfx/bubble-pop.wav" data-start="0.556" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx1" class="clip" src="assets/sfx/bubble-pop.wav" data-start="1.955" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx2" class="clip" src="assets/sfx/bubble-pop.wav" data-start="3.355" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx3" class="clip" src="assets/sfx/bubble-pop.wav" data-start="4.754" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx4" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="6.875" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx5" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="10.802" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx6" class="clip" src="assets/sfx/whoosh.wav" data-start="13.749" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx7" class="clip" src="assets/sfx/bubble-pop.wav" data-start="14.238" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx8" class="clip" src="assets/sfx/bubble-pop.wav" data-start="15.492" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx9" class="clip" src="assets/sfx/bubble-pop.wav" data-start="16.747" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx10" class="clip" src="assets/sfx/bubble-pop.wav" data-start="18.002" data-duration="0.224" data-volume="0.3" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx11" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="19.978" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx12" class="clip" src="assets/sfx/bubble-pop.wav" data-start="20.257" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx13" class="clip" src="assets/sfx/bubble-pop.wav" data-start="22.886" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx14" class="clip" src="assets/sfx/bubble-pop.wav" data-start="23.326" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx15" class="clip" src="assets/sfx/bubble-pop.wav" data-start="23.560" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx16" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="27.589" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx17" class="clip" src="assets/sfx/whoosh.wav" data-start="33.970" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx18" class="clip" src="assets/sfx/switch-click.wav" data-start="35.680" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx19" class="clip" src="assets/sfx/switch-click.wav" data-start="36.950" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx20" class="clip" src="assets/sfx/switch-click.wav" data-start="39.890" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx21" class="clip" src="assets/sfx/switch-click.wav" data-start="40.240" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx22" class="clip" src="assets/sfx/switch-click.wav" data-start="40.590" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="8"></audio>
+  <audio id="fx23" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="41.716" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx24" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="46.052" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx25" class="clip" src="assets/sfx/whoosh.wav" data-start="51.451" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx26" class="clip" src="assets/sfx/digital-glitch.wav" data-start="51.453" data-duration="0.600" data-volume="0.35" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx27" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="58.406" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx28" class="clip" src="assets/sfx/bubble-pop.wav" data-start="58.685" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx29" class="clip" src="assets/sfx/bubble-pop.wav" data-start="60.216" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx30" class="clip" src="assets/sfx/bubble-pop.wav" data-start="61.476" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx31" class="clip" src="assets/sfx/bubble-pop.wav" data-start="62.076" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx32" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="65.300" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx33" class="clip" src="assets/sfx/switch-click.wav" data-start="66.160" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx34" class="clip" src="assets/sfx/switch-click.wav" data-start="67.630" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx35" class="clip" src="assets/sfx/switch-click.wav" data-start="70.152" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx36" class="clip" src="assets/sfx/switch-click.wav" data-start="70.402" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx37" class="clip" src="assets/sfx/whoosh.wav" data-start="71.369" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx38" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="75.759" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx39" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="83.354" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx40" class="clip" src="assets/sfx/bubble-pop.wav" data-start="83.628" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx41" class="clip" src="assets/sfx/bubble-pop.wav" data-start="84.773" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx42" class="clip" src="assets/sfx/bubble-pop.wav" data-start="85.008" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx43" class="clip" src="assets/sfx/bubble-pop.wav" data-start="85.168" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx44" class="clip" src="assets/sfx/whoosh.wav" data-start="86.629" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx45" class="clip" src="assets/sfx/bubble-pop.wav" data-start="91.652" data-duration="0.224" data-volume="0.4" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx46" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="93.705" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx47" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="98.489" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx48" class="clip" src="assets/sfx/bubble-pop.wav" data-start="98.763" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx49" class="clip" src="assets/sfx/bubble-pop.wav" data-start="101.506" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx50" class="clip" src="assets/sfx/bubble-pop.wav" data-start="102.206" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx51" class="clip" src="assets/sfx/bubble-pop.wav" data-start="102.686" data-duration="0.224" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx52" class="clip" src="assets/sfx/whoosh.wav" data-start="105.266" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx53" class="clip" src="assets/sfx/bubble-pop.wav" data-start="109.036" data-duration="0.224" data-volume="0.4" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx54" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="111.099" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx55" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="115.910" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx56" class="clip" src="assets/sfx/switch-click.wav" data-start="116.078" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="7"></audio>
+  <audio id="fx57" class="clip" src="assets/sfx/switch-click.wav" data-start="120.440" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx58" class="clip" src="assets/sfx/switch-click.wav" data-start="121.460" data-duration="0.750" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx59" class="clip" src="assets/sfx/whoosh.wav" data-start="122.284" data-duration="0.490" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx60" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="123.279" data-duration="0.330" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx61" class="clip" src="assets/sfx/swipe-whoosh.wav" data-start="127.029" data-duration="0.448" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx62" class="clip" src="assets/sfx/bubble-pop.wav" data-start="129.176" data-duration="0.224" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx63" class="clip" src="assets/sfx/bubble-pop.wav" data-start="129.496" data-duration="0.224" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx64" class="clip" src="assets/sfx/bubble-pop.wav" data-start="129.816" data-duration="0.224" data-volume="0.35" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx65" class="clip" src="assets/sfx/swoosh-fast.wav" data-start="130.420" data-duration="0.330" data-volume="0.22" data-fade-out="0.05" data-track-index="6"></audio>
+  <audio id="fx66" class="clip" src="assets/sfx/switch-click.wav" data-start="131.648" data-duration="0.750" data-volume="0.45" data-fade-out="0.05" data-track-index="6"></audio>
+    <div id="sc-s1" class="clip scene" data-start="0.000" data-duration="6.798" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s1"><div class="stin" id="st-s1">
+  <div class="card abs chatwin" id="s1-c" style="left:150px;top:0px;width:780px;height:590px">
+    <div class="chathead"><span class="avbot">IA</span><b>Mi agente</b><i>en línea</i></div>
+    <div class="chatbody"><div class="msg me" id="s1-m0">¿Qué tengo hoy?</div><div class="msg bot" id="s1-m1">Reunión a las 10 y 3 correos importantes</div><div class="msg me" id="s1-m2">Resúmemelos</div><div class="msg bot" id="s1-m3">Hecho ✓</div></div>
+  </div></div></div></div></div>
+  <div id="sc-s2" class="clip scene" data-start="6.798" data-duration="3.922" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s2"><div class="stin" id="st-s2">
+  <div class="abs kicker" id="s2-k" style="left:0;right:0;top:40px;text-align:center">EN 2026</div>
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:69px;white-space:nowrap"><span class="tword" id="s2-w0">5</span><span class="tword" id="s2-w1">PROYECTOS</span><span class="tword" id="s2-w2">CON</span><span class="tword" id="s2-w3">IA</span></div></div></div></div></div>
+  <div id="sc-s3" class="clip scene" data-start="10.720" data-duration="2.962" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s3"><div class="stin" id="st-s3">
+  <div class="abs kicker" id="s3-k" style="left:0;right:0;top:40px;text-align:center">PROYECTO 1</div>
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:83px;white-space:nowrap"><span class="tword" id="s3-w0">AGENTE</span><span class="tword" id="s3-w1">PERSONAL</span></div></div></div></div></div>
+  <div id="sc-s4" class="clip scene" data-start="13.682" data-duration="6.219" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s4"><div class="stin" id="st-s4">
+  <div class="card abs chatwin" id="s4-c" style="left:150px;top:0px;width:780px;height:590px">
+    <div class="chathead"><span class="avbot">IA</span><b>Agente · Telegram</b><i>en línea</i></div>
+    <div class="chatbody"><div class="msg me" id="s4-m0">Apúntame dentista el jueves</div><div class="msg bot" id="s4-m1">Listo: jueves 17:00 ✓</div><div class="msg me" id="s4-m2">¿Algún correo urgente?</div><div class="msg bot" id="s4-m3">Sí, uno de tu banco. Te lo resumo:</div></div>
+  </div></div></div></div></div>
+  <div id="sc-s5" class="clip scene" data-start="19.901" data-duration="7.606" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s5"><div class="stin" id="st-s5"><div class="card badge abs" id="s5-b0" style="left:120px;top:30px;width:400px;height:230px;"><b>OpenClaw</b><span>código abierto</span></div><div class="card badge abs hot" id="s5-b1" style="left:560px;top:30px;width:400px;height:230px;"><b>Claude</b><span>Anthropic</span></div><div class="card badge abs" id="s5-b2" style="left:120px;top:300px;width:400px;height:230px;"><b>GPT</b><span>OpenAI</span></div><div class="card badge abs" id="s5-b3" style="left:560px;top:300px;width:400px;height:230px;"><b>Gemini</b><span>Google</span></div></div></div></div></div>
+  <div id="sc-s6" class="clip scene" data-start="27.507" data-duration="6.396" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s6"><div class="stin" id="st-s6">
+  <div class="abs kicker" id="s6-k" style="left:0;right:0;top:40px;text-align:center">EL AGENTE DECIDE, n8n EJECUTA</div>
+  <div class="card abs node" id="s6-n0" style="left:100px;top:170px;width:260px;height:220px"><b>TÚ</b></div><div class="card abs node" id="s6-n1" style="left:410px;top:170px;width:260px;height:220px"><b>AGENTE</b></div><div class="card abs node" id="s6-n2" style="left:720px;top:170px;width:260px;height:220px"><b>n8n</b></div><svg class="abs" id="s6-bm0" viewBox="0 0 46 40" style="left:362px;top:260px;width:46px;height:40px"><path d="M4 20 H16" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M6 4 L40 20 L6 36" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs" id="s6-bm1" viewBox="0 0 46 40" style="left:672px;top:260px;width:46px;height:40px"><path d="M4 20 H16" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M6 4 L40 20 L6 36" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs packet" id="s6-pk" style="left:205px;top:450px"></div>
+  <div class="abs track" style="left:220px;top:470px;width:640px"></div></div></div></div></div>
+  <div id="sc-s7" class="clip scene" data-start="33.903" data-duration="7.736" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s7"><div class="stin" id="st-s7">
+  <div class="card abs" id="s7-c" style="left:70px;top:0px;width:790px;height:600px">
+    <b class="mini">AGENTE PERSONAL · COSTES</b>
+    <div class="brow" id="s7-r0" style=""><span class="blbl">AGENTE</span><b>OpenClaw</b><span class="bprice">gratis</span></div><div class="brow" id="s7-r1" style=""><span class="blbl">AUTOMAT.</span><b>n8n autoalojado</b><span class="bprice">gratis</span></div><div class="brow" id="s7-r2" style=""><span class="blbl">AUTOMAT.</span><b>n8n Cloud Starter</b><span class="bprice">20 €/mes</span></div><div class="brow" id="s7-r3" style=""><span class="blbl">IA</span><b>Claude Pro / ChatGPT Plus</b><span class="bprice">≈22 €/mes</span></div><div class="brow" id="s7-r4" style=""><span class="blbl">IA</span><b>API de pago por uso</b><span class="bprice">variable</span></div>
+    
+  </div></div></div></div></div>
+  <div id="sc-s8" class="clip scene" data-start="41.639" data-duration="4.331" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s8"><div class="stin" id="st-s8">
+  <div class="abs kicker" id="s8-k" style="left:0;right:0;top:40px;text-align:center">PROYECTO 2</div>
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:90px;white-space:nowrap"><span class="tword" id="s8-w0">CANAL</span><span class="tword" id="s8-w1">CON</span><span class="tword" id="s8-w2">IA</span></div></div></div></div></div>
+  <div id="sc-s9" class="clip scene" data-start="45.970" data-duration="5.414" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s9"><div class="stin" id="st-s9">
+  <div class="abs kicker" id="s9-k" style="left:0;right:0;top:40px;text-align:center">ASÍ SE HACE ESTE VÍDEO</div>
+  <div class="card abs node" id="s9-n0" style="left:100px;top:170px;width:260px;height:220px"><b>GUION</b></div><div class="card abs node" id="s9-n1" style="left:410px;top:170px;width:260px;height:220px"><b>VOZ IA</b></div><div class="card abs node" id="s9-n2" style="left:720px;top:170px;width:260px;height:220px"><b>VÍDEO</b></div><svg class="abs" id="s9-bm0" viewBox="0 0 46 40" style="left:362px;top:260px;width:46px;height:40px"><path d="M4 20 H16" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M6 4 L40 20 L6 36" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs" id="s9-bm1" viewBox="0 0 46 40" style="left:672px;top:260px;width:46px;height:40px"><path d="M4 20 H16" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M6 4 L40 20 L6 36" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs packet" id="s9-pk" style="left:205px;top:450px"></div>
+  <div class="abs track" style="left:220px;top:470px;width:640px"></div></div></div></div></div>
+  <div id="sc-s10" class="clip scene" data-start="51.384" data-duration="6.945" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s10"><div class="stin" id="st-s10">
+  <div class="abs" id="s10-tri" style="left:390px;top:20px;width:300px;height:270px">
+    <svg viewBox="0 0 120 108" width="300"><path d="M60 6 L114 102 H6 Z" fill="rgba(255,59,107,0.12)" stroke="#FF3B6B" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M60 38 V68" stroke="#FF3B6B" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="84" r="5.5" fill="#FF3B6B"/></svg>
+  </div>
+  <div class="abs" style="left:0;right:0;top:320px;text-align:center"><b class="warnbig" id="s10-txt">OJO</b></div>
+  <div class="abs mini2" id="s10-sub" style="left:0;right:0;top:450px;text-align:center">contenido repetitivo = sin monetizar</div></div></div></div></div>
+  <div id="sc-s11" class="clip scene" data-start="58.329" data-duration="6.889" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s11"><div class="stin" id="st-s11"><div class="card badge abs" id="s11-b0" style="left:120px;top:30px;width:400px;height:230px;"><b>1.000</b><span>suscriptores</span></div><div class="card badge abs hot" id="s11-b1" style="left:560px;top:30px;width:400px;height:230px;"><b>4.000 h</b><span>de visualización</span></div><div class="card badge abs" id="s11-b2" style="left:120px;top:300px;width:400px;height:230px;"><b>10 M</b><span>vistas en Shorts</span></div><div class="card badge abs" id="s11-b3" style="left:560px;top:300px;width:400px;height:230px;"><b>90</b><span>días</span></div></div></div></div></div>
+  <div id="sc-s12" class="clip scene" data-start="65.218" data-duration="6.084" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s12"><div class="stin" id="st-s12">
+  <div class="card abs" id="s12-c" style="left:70px;top:0px;width:790px;height:600px">
+    <b class="mini">CANAL CON IA · COSTES</b>
+    <div class="brow" id="s12-r0" style=""><span class="blbl">VOZ</span><b>ElevenLabs Starter</b><span class="bprice">6 $/mes</span></div><div class="brow" id="s12-r1" style=""><span class="blbl">AVATAR</span><b>HeyGen Creator</b><span class="bprice">29 $/mes</span></div><div class="brow" id="s12-r2" style=""><span class="blbl">VOZ</span><b>IA local (Chatterbox)</b><span class="bprice">gratis</span></div><div class="brow" id="s12-r3" style=""><span class="blbl">VÍDEO</span><b>HyperFrames / Remotion</b><span class="bprice">gratis</span></div>
+    
+  </div></div></div></div></div>
+  <div id="sc-s13" class="clip scene" data-start="71.302" data-duration="4.380" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s13"><div class="stin" id="st-s13">
+  <div class="abs kicker" id="s13-k" style="left:0;right:0;top:40px;text-align:center">PROYECTO 3</div>
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:73px;white-space:nowrap"><span class="tword" id="s13-w0">CASA</span><span class="tword" id="s13-w1">CON</span><span class="tword" id="s13-w2">IA</span><span class="tword" id="s13-w3">LOCAL</span></div></div></div></div></div>
+  <div id="sc-s14" class="clip scene" data-start="75.682" data-duration="7.590" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s14"><div class="stin" id="st-s14">
+  <div class="abs kicker" id="s14-k" style="left:0;right:0;top:40px;text-align:center">TODO EN TU CASA</div>
+  <div class="card abs node" id="s14-n0" style="left:100px;top:170px;width:260px;height:220px"><b>TU VOZ</b></div><div class="card abs node" id="s14-n1" style="left:410px;top:170px;width:260px;height:220px"><b>OLLAMA</b></div><div class="card abs node" id="s14-n2" style="left:720px;top:170px;width:260px;height:220px"><b>HOME ASSISTANT</b></div><svg class="abs" id="s14-bm0" viewBox="0 0 46 40" style="left:362px;top:260px;width:46px;height:40px"><path d="M4 20 H16" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M6 4 L40 20 L6 36" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs" id="s14-bm1" viewBox="0 0 46 40" style="left:672px;top:260px;width:46px;height:40px"><path d="M4 20 H16" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M6 4 L40 20 L6 36" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs packet" id="s14-pk" style="left:205px;top:450px"></div>
+  <div class="abs track" style="left:220px;top:470px;width:640px"></div></div></div></div></div>
+  <div id="sc-s15" class="clip scene" data-start="83.272" data-duration="3.290" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s15"><div class="stin" id="st-s15"><div class="card badge abs" id="s15-b0" style="left:120px;top:30px;width:400px;height:230px;"><b>100%</b><span>privado</span></div><div class="card badge abs hot" id="s15-b1" style="left:560px;top:30px;width:400px;height:230px;"><b>0 €</b><span>sin cuotas</span></div><div class="card badge abs" id="s15-b2" style="left:120px;top:300px;width:400px;height:230px;"><b>OFF</b><span>sin internet</span></div><div class="card badge abs" id="s15-b3" style="left:560px;top:300px;width:400px;height:230px;"><b>OPEN</b><span>código abierto</span></div></div></div></div></div>
+  <div id="sc-s16" class="clip scene" data-start="86.562" data-duration="7.066" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s16"><div class="stin" id="st-s16">
+  <div class="tag abs" id="s16-tag" style="left:110px;top:0px">HARDWARE</div>
+  <div class="pricepill abs" id="s16-pr" style="left:110px;top:300px">≈150–230 €</div>
+  <div class="abs chipwrap" style="left:300px;top:70px;width:480px;height:480px">
+    <div class="chip3d" id="s16-chip">
+      <div class="pins top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins bottom"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="die"><b>Raspberry Pi 5</b><span>8 GB RAM</span></div>
+    </div>
+  </div></div></div></div></div>
+  <div id="sc-s17" class="clip scene" data-start="93.628" data-duration="4.779" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s17"><div class="stin" id="st-s17">
+  <div class="abs kicker" id="s17-k" style="left:0;right:0;top:40px;text-align:center">PROYECTO 4</div>
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:69px;white-space:nowrap"><span class="tword" id="s17-w0">TU</span><span class="tword" id="s17-w1">CHATGPT</span><span class="tword" id="s17-w2">PRIVADO</span></div></div></div></div></div>
+  <div id="sc-s18" class="clip scene" data-start="98.407" data-duration="6.792" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s18"><div class="stin" id="st-s18"><div class="card badge abs" id="s18-b0" style="left:120px;top:30px;width:400px;height:230px;"><b>Llama</b><span>Meta</span></div><div class="card badge abs hot" id="s18-b1" style="left:560px;top:30px;width:400px;height:230px;"><b>Qwen</b><span>Alibaba</span></div><div class="card badge abs" id="s18-b2" style="left:120px;top:300px;width:400px;height:230px;"><b>Gemma</b><span>Google</span></div><div class="card badge abs" id="s18-b3" style="left:560px;top:300px;width:400px;height:230px;"><b>WebUI</b><span>interfaz</span></div></div></div></div></div>
+  <div id="sc-s19" class="clip scene" data-start="105.199" data-duration="5.823" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s19"><div class="stin" id="st-s19">
+  <div class="tag abs" id="s19-tag" style="left:110px;top:0px">RECOMENDADA</div>
+  <div class="pricepill abs" id="s19-pr" style="left:110px;top:300px">≈700 €</div>
+  <div class="abs chipwrap" style="left:300px;top:70px;width:480px;height:480px">
+    <div class="chip3d" id="s19-chip">
+      <div class="pins top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins bottom"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pins right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="die"><b>RX 9060 XT</b><span>16 GB VRAM</span></div>
+    </div>
+  </div></div></div></div></div>
+  <div id="sc-s20" class="clip scene" data-start="111.022" data-duration="4.806" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s20"><div class="stin" id="st-s20">
+  <div class="abs kicker" id="s20-k" style="left:0;right:0;top:40px;text-align:center">PROYECTO 5</div>
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:78px;white-space:nowrap"><span class="tword" id="s20-w0">SERVICIOS</span><span class="tword" id="s20-w1">CON</span><span class="tword" id="s20-w2">IA</span></div></div></div></div></div>
+  <div id="sc-s21" class="clip scene" data-start="115.828" data-duration="6.389" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s21"><div class="stin" id="st-s21">
+  <div class="card abs" id="s21-box" style="left:150px;top:40px;width:780px;height:500px;padding-top:40px"><div class="crow" id="s21-r0"><span class="cmark">€</span><b>Gestión de redes</b></div><div class="crow" id="s21-r1"><span class="cmark">€</span><b>Chatbot de atención</b></div><div class="crow" id="s21-r2"><span class="cmark">€</span><b>Creación de contenido</b></div></div></div></div></div></div>
+  <div id="sc-s22" class="clip scene" data-start="122.217" data-duration="4.735" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s22"><div class="stin" id="st-s22">
+  <div class="card abs vs" id="s22-l" style="left:110px;top:90px;width:340px;height:300px"><b style="font-size:34px">HERRAMIENTAS</b><span class="vsp">≈50 €/mes</span></div>
+  <div class="abs vsmid" id="s22-m" style="left:470px;top:150px"><</div>
+  <div class="card abs vs hot" id="s22-r" style="left:630px;top:90px;width:340px;height:300px"><b style="font-size:45px">1 CLIENTE</b><span class="vsp">cuota mensual</span></div>
+  </div></div></div></div>
+  <div id="sc-s23" class="clip scene" data-start="126.952" data-duration="3.386" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s23"><div class="stin" id="st-s23">
+  <div class="card abs" id="s23-box" style="left:110px;top:20px;width:860px;height:530px;">
+    <b class="mini">COMENTARIOS</b>
+    <div class="input"><span id="s23-type">Yo montaría…</span><i class="caret" id="s23-caret"></i></div>
+    <div class="wish" id="s23-w0"><span class="av"></span>Agente personal</div><div class="wish" id="s23-w1"><span class="av"></span>Canal con IA</div><div class="wish" id="s23-w2"><span class="av"></span>Casa con IA</div>
+  </div></div></div></div></div>
+  <div id="sc-s24" class="clip scene" data-start="130.338" data-duration="6.312" data-track-index="1"><div class="stage"><div class="orbit" id="ob-s24"><div class="stin" id="st-s24">
+  <div class="abs ringav" id="s24-ring" style="left:420px;top:0px;width:240px;height:240px"><div class="center"><svg viewBox="0 0 100 100" width="110" height="110"><path d="M30 18 L84 50 L30 82 Z" fill="var(--neon)" stroke="var(--neon)" stroke-width="6" stroke-linejoin="round"/></svg></div></div>
+  <div class="abs" style="left:0;right:0;top:262px;text-align:center"><b class="endtxt" id="s24-t">MarceTech</b></div>
+  <div class="abs followbtn" id="s24-btn" style="left:0;right:0;margin:auto;width:max-content;top:410px">SEGUIR</div>
+  <svg class="abs" id="s24-cur" viewBox="0 0 40 60" style="left:640px;top:470px;width:60px;height:90px"><path d="M4 4 L4 48 L16 36 L24 56 L32 52 L24 33 L40 33 Z" fill="#EAFFF4" stroke="#03100A" stroke-width="3"/></svg></div></div></div></div>
+    <div id="pose-s1" class="clip pose" data-start="0.000" data-duration="6.798" data-track-index="2"><img id="pimg-s1" src="assets/personaje/sorpresa.png" alt="" style="width:933px;height:994px;left:74px;bottom:-264px"></div>
+  <div id="pose-s2" class="clip pose" data-start="6.798" data-duration="3.922" data-track-index="3"><img id="pimg-s2" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s3" class="clip pose" data-start="10.720" data-duration="2.962" data-track-index="2"><img id="pimg-s3" src="assets/personaje/senala-arriba.png" alt="" style="width:698px;height:760px;left:191px;bottom:0px"></div>
+  <div id="pose-s4" class="clip pose" data-start="13.682" data-duration="6.219" data-track-index="3"><img id="pimg-s4" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s5" class="clip pose" data-start="19.901" data-duration="7.606" data-track-index="2"><img id="pimg-s5" src="assets/personaje/piensa.png" alt="" style="width:437px;height:740px;left:322px;bottom:0px"></div>
+  <div id="pose-s6" class="clip pose" data-start="27.507" data-duration="6.396" data-track-index="3"><img id="pimg-s6" src="assets/personaje/senala-lado.png" alt="" style="width:452px;height:740px;left:314px;bottom:0px"></div>
+  <div id="pose-s7" class="clip pose" data-start="33.903" data-duration="7.736" data-track-index="2"><img id="pimg-s7" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s8" class="clip pose" data-start="41.639" data-duration="4.331" data-track-index="3"><img id="pimg-s8" src="assets/personaje/senala-arriba.png" alt="" style="width:698px;height:760px;left:191px;bottom:0px"></div>
+  <div id="pose-s9" class="clip pose" data-start="45.970" data-duration="5.414" data-track-index="2"><img id="pimg-s9" src="assets/personaje/emocionado.png" alt="" style="width:658px;height:700px;left:211px;bottom:0px"></div>
+  <div id="pose-s10" class="clip pose" data-start="51.384" data-duration="6.945" data-track-index="3"><img id="pimg-s10" src="assets/personaje/para.png" alt="" style="width:552px;height:740px;left:264px;bottom:0px"></div>
+  <div id="pose-s11" class="clip pose" data-start="58.329" data-duration="6.889" data-track-index="2"><img id="pimg-s11" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s12" class="clip pose" data-start="65.218" data-duration="6.084" data-track-index="3"><img id="pimg-s12" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s13" class="clip pose" data-start="71.302" data-duration="4.380" data-track-index="2"><img id="pimg-s13" src="assets/personaje/senala-arriba.png" alt="" style="width:698px;height:760px;left:191px;bottom:0px"></div>
+  <div id="pose-s14" class="clip pose" data-start="75.682" data-duration="7.590" data-track-index="3"><img id="pimg-s14" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s15" class="clip pose" data-start="83.272" data-duration="3.290" data-track-index="2"><img id="pimg-s15" src="assets/personaje/emocionado.png" alt="" style="width:658px;height:700px;left:211px;bottom:0px"></div>
+  <div id="pose-s16" class="clip pose" data-start="86.562" data-duration="7.066" data-track-index="3"><img id="pimg-s16" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s17" class="clip pose" data-start="93.628" data-duration="4.779" data-track-index="2"><img id="pimg-s17" src="assets/personaje/senala-arriba.png" alt="" style="width:698px;height:760px;left:191px;bottom:0px"></div>
+  <div id="pose-s18" class="clip pose" data-start="98.407" data-duration="6.792" data-track-index="3"><img id="pimg-s18" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s19" class="clip pose" data-start="105.199" data-duration="5.823" data-track-index="2"><img id="pimg-s19" src="assets/personaje/encoge.png" alt="" style="width:713px;height:700px;left:184px;bottom:0px"></div>
+  <div id="pose-s20" class="clip pose" data-start="111.022" data-duration="4.806" data-track-index="3"><img id="pimg-s20" src="assets/personaje/senala-arriba.png" alt="" style="width:698px;height:760px;left:191px;bottom:0px"></div>
+  <div id="pose-s21" class="clip pose" data-start="115.828" data-duration="6.389" data-track-index="2"><img id="pimg-s21" src="assets/personaje/explica.png" alt="" style="width:641px;height:700px;left:220px;bottom:0px"></div>
+  <div id="pose-s22" class="clip pose" data-start="122.217" data-duration="4.735" data-track-index="3"><img id="pimg-s22" src="assets/personaje/vamos.png" alt="" style="width:649px;height:700px;left:216px;bottom:0px"></div>
+  <div id="pose-s23" class="clip pose" data-start="126.952" data-duration="3.386" data-track-index="2"><img id="pimg-s23" src="assets/personaje/piensa.png" alt="" style="width:437px;height:740px;left:322px;bottom:0px"></div>
+  <div id="pose-s24" class="clip pose" data-start="130.338" data-duration="6.312" data-track-index="3"><img id="pimg-s24" src="assets/personaje/vamos.png" alt="" style="width:649px;height:700px;left:216px;bottom:0px"></div>
+    <div id="cap0" class="clip cap" data-start="0.100" data-duration="1.780" data-track-index="4"><div class="ci" id="ci0"><span class="w" id="w0">¿Sabías</span> <span class="w" id="w1">que</span> <span class="w" id="w2">hoy</span> <span class="w" id="w3">puedes</span> <span class="w" id="w4">tener</span> <span class="w" id="w5">tu</span> <span class="w" id="w6">propio</span> <span class="w k" id="w7">asistente</span></div></div>
+  <div id="cap1" class="clip cap" data-start="1.880" data-duration="4.990" data-track-index="4"><div class="ci" id="ci1"><span class="w" id="w8">de</span> <span class="w k" id="w9">inteligencia</span> <span class="w" id="w10">artificial</span> <span class="w" id="w11">trabajando</span> <span class="w" id="w12">para</span> <span class="w" id="w13">ti</span> <span class="w" id="w14">las</span> <span class="w k" id="w15">veinticuatro</span> <span class="w k" id="w16">horas?</span></div></div>
+  <div id="cap2" class="clip cap" data-start="6.870" data-duration="1.510" data-track-index="4"><div class="ci" id="ci2"><span class="w" id="w17">Te</span> <span class="w" id="w18">enseño</span> <span class="w k" id="w19">cinco</span> <span class="w k" id="w20">proyectos</span> <span class="w" id="w21">que</span> <span class="w" id="w22">puedes</span></div></div>
+  <div id="cap3" class="clip cap" data-start="8.380" data-duration="2.570" data-track-index="4"><div class="ci" id="ci3"><span class="w" id="w23">montar</span> <span class="w" id="w24">ahora</span> <span class="w" id="w25">mismo,</span> <span class="w" id="w26">y</span> <span class="w" id="w27">lo</span> <span class="w" id="w28">que</span> <span class="w k" id="w29">cuestan.</span></div></div>
+  <div id="cap4" class="clip cap" data-start="10.950" data-duration="3.080" data-track-index="4"><div class="ci" id="ci4"><span class="w k" id="w30">Proyecto</span> <span class="w k" id="w31">uno:</span> <span class="w" id="w32">tu</span> <span class="w" id="w33">propio</span> <span class="w k" id="w34">agente</span> <span class="w" id="w35">personal.</span></div></div>
+  <div id="cap5" class="clip cap" data-start="14.030" data-duration="3.330" data-track-index="4"><div class="ci" id="ci5"><span class="w" id="w36">Le</span> <span class="w" id="w37">escribes</span> <span class="w" id="w38">por</span> <span class="w k" id="w39">Telegram</span> <span class="w" id="w40">o</span> <span class="w k" id="w41">WhatsApp,</span> <span class="w" id="w42">y</span> <span class="w" id="w43">te</span> <span class="w" id="w44">organiza</span> <span class="w" id="w45">la</span> <span class="w k" id="w46">agenda,</span></div></div>
+  <div id="cap6" class="clip cap" data-start="17.360" data-duration="2.780" data-track-index="4"><div class="ci" id="ci6"><span class="w" id="w47">te</span> <span class="w" id="w48">resume</span> <span class="w k" id="w49">correos</span> <span class="w" id="w50">o</span> <span class="w" id="w51">te</span> <span class="w" id="w52">busca</span> <span class="w" id="w53">información.</span></div></div>
+  <div id="cap7" class="clip cap" data-start="20.140" data-duration="2.510" data-track-index="4"><div class="ci" id="ci7"><span class="w" id="w54">Herramientas</span> <span class="w" id="w55">como</span> <span class="w k" id="w56">OpenClaw</span> <span class="w" id="w57">lo</span> <span class="w" id="w58">hacen</span> <span class="w" id="w59">posible:</span></div></div>
+  <div id="cap8" class="clip cap" data-start="22.650" data-duration="1.090" data-track-index="4"><div class="ci" id="ci8"><span class="w" id="w60">es</span> <span class="w" id="w61">de</span> <span class="w k" id="w62">código</span> <span class="w k" id="w63">abierto,</span></div></div>
+  <div id="cap9" class="clip cap" data-start="23.740" data-duration="3.767" data-track-index="4"><div class="ci" id="ci9"><span class="w" id="w64">y</span> <span class="w" id="w65">por</span> <span class="w" id="w66">detrás</span> <span class="w" id="w67">puedes</span> <span class="w" id="w68">usar</span> <span class="w" id="w69">Claude,</span> <span class="w" id="w70">GPT</span> <span class="w" id="w71">o</span> <span class="w" id="w72">Gemini.</span></div></div>
+  <div id="cap10" class="clip cap" data-start="27.507" data-duration="2.673" data-track-index="4"><div class="ci" id="ci10"><span class="w" id="w73">Y</span> <span class="w" id="w74">si</span> <span class="w" id="w75">lo</span> <span class="w" id="w76">conectas</span> <span class="w" id="w77">con</span> <span class="w k" id="w78">n8n,</span> <span class="w" id="w79">hace</span> <span class="w" id="w80">cosas</span> <span class="w" id="w81">de</span> <span class="w" id="w82">verdad:</span></div></div>
+  <div id="cap11" class="clip cap" data-start="30.180" data-duration="3.723" data-track-index="4"><div class="ci" id="ci11"><span class="w" id="w83">manda</span> <span class="w k" id="w84">emails,</span> <span class="w" id="w85">guarda</span> <span class="w k" id="w86">archivos</span> <span class="w" id="w87">o</span> <span class="w" id="w88">publica</span> <span class="w" id="w89">en</span> <span class="w k" id="w90">redes.</span></div></div>
+  <div id="cap12" class="clip cap" data-start="33.903" data-duration="2.607" data-track-index="4"><div class="ci" id="ci12"><span class="w" id="w91">¿Y</span> <span class="w" id="w92">cuánto</span> <span class="w" id="w93">cuesta?</span> <span class="w" id="w94">El</span> <span class="w" id="w95">software</span> <span class="w" id="w96">es</span> <span class="w k" id="w97">gratis:</span></div></div>
+  <div id="cap13" class="clip cap" data-start="36.510" data-duration="1.640" data-track-index="4"><div class="ci" id="ci13"><span class="w" id="w98">pagas</span> <span class="w" id="w99">el</span> <span class="w k" id="w100">modelo</span> <span class="w" id="w101">que</span> <span class="w" id="w102">uses</span> <span class="w" id="w103">y,</span> <span class="w" id="w104">si</span></div></div>
+  <div id="cap14" class="clip cap" data-start="38.150" data-duration="3.360" data-track-index="4"><div class="ci" id="ci14"><span class="w" id="w105">lo</span> <span class="w" id="w106">quieres</span> <span class="w" id="w107">siempre</span> <span class="w" id="w108">encendido,</span> <span class="w" id="w109">un</span> <span class="w k" id="w110">servidor</span> <span class="w" id="w111">pequeño.</span></div></div>
+  <div id="cap15" class="clip cap" data-start="41.510" data-duration="1.770" data-track-index="4"><div class="ci" id="ci15"><span class="w k" id="w112">Proyecto</span> <span class="w k" id="w113">dos:</span> <span class="w" id="w114">un</span> <span class="w k" id="w115">canal</span> <span class="w" id="w116">hecho</span></div></div>
+  <div id="cap16" class="clip cap" data-start="43.280" data-duration="2.330" data-track-index="4"><div class="ci" id="ci16"><span class="w" id="w117">con</span> <span class="w" id="w118">inteligencia</span> <span class="w" id="w119">artificial,</span> <span class="w" id="w120">como</span> <span class="w" id="w121">este.</span></div></div>
+  <div id="cap17" class="clip cap" data-start="45.610" data-duration="2.600" data-track-index="4"><div class="ci" id="ci17"><span class="w k" id="w122">Guion</span> <span class="w" id="w123">investigado,</span> <span class="w k" id="w124">voz</span> <span class="w" id="w125">sintética,</span></div></div>
+  <div id="cap18" class="clip cap" data-start="48.210" data-duration="2.790" data-track-index="4"><div class="ci" id="ci18"><span class="w k" id="w126">animaciones</span> <span class="w" id="w127">hechas</span> <span class="w" id="w128">con</span> <span class="w" id="w129">código</span> <span class="w" id="w130">y</span> <span class="w" id="w131">un</span> <span class="w k" id="w132">personaje</span> <span class="w" id="w133">propio.</span></div></div>
+  <div id="cap19" class="clip cap" data-start="51.000" data-duration="4.440" data-track-index="4"><div class="ci" id="ci19"><span class="w" id="w134">Pero</span> <span class="w" id="w135">ojo:</span> <span class="w" id="w136">YouTube</span> <span class="w" id="w137">no</span> <span class="w" id="w138">te</span> <span class="w" id="w139">desmonetiza</span> <span class="w" id="w140">por</span> <span class="w" id="w141">usar</span> <span class="w" id="w142">inteligencia</span> <span class="w" id="w143">artificial,</span></div></div>
+  <div id="cap20" class="clip cap" data-start="55.440" data-duration="2.910" data-track-index="4"><div class="ci" id="ci20"><span class="w" id="w144">sino</span> <span class="w" id="w145">por</span> <span class="w" id="w146">subir</span> <span class="w" id="w147">contenido</span> <span class="w k" id="w148">repetitivo</span> <span class="w" id="w149">o</span> <span class="w" id="w150">sin</span> <span class="w k" id="w151">valor.</span></div></div>
+  <div id="cap21" class="clip cap" data-start="58.350" data-duration="3.690" data-track-index="4"><div class="ci" id="ci21"><span class="w" id="w152">Para</span> <span class="w" id="w153">monetizar</span> <span class="w" id="w154">necesitas</span> <span class="w k" id="w155">mil</span> <span class="w k" id="w156">suscriptores</span> <span class="w" id="w157">y</span> <span class="w" id="w158">cuatro</span> <span class="w k" id="w159">mil</span> <span class="w" id="w160">horas,</span></div></div>
+  <div id="cap22" class="clip cap" data-start="62.040" data-duration="0.900" data-track-index="4"><div class="ci" id="ci22"><span class="w" id="w161">o</span> <span class="w k" id="w162">diez</span> <span class="w k" id="w163">millones</span></div></div>
+  <div id="cap23" class="clip cap" data-start="62.940" data-duration="2.278" data-track-index="4"><div class="ci" id="ci23"><span class="w" id="w164">de</span> <span class="w" id="w165">vistas</span> <span class="w" id="w166">en</span> <span class="w" id="w167">Shorts</span> <span class="w" id="w168">en</span> <span class="w" id="w169">noventa</span> <span class="w" id="w170">días.</span></div></div>
+  <div id="cap24" class="clip cap" data-start="65.218" data-duration="2.542" data-track-index="4"><div class="ci" id="ci24"><span class="w" id="w171">Y</span> <span class="w" id="w172">una</span> <span class="w" id="w173">voz</span> <span class="w" id="w174">realista</span> <span class="w" id="w175">de</span> <span class="w k" id="w176">ElevenLabs</span> <span class="w" id="w177">cuesta</span> <span class="w" id="w178">desde</span></div></div>
+  <div id="cap25" class="clip cap" data-start="67.760" data-duration="3.470" data-track-index="4"><div class="ci" id="ci25"><span class="w k" id="w179">seis</span> <span class="w" id="w180">dólares</span> <span class="w" id="w181">al</span> <span class="w" id="w182">mes,</span> <span class="w" id="w183">aunque</span> <span class="w" id="w184">también</span> <span class="w" id="w185">hay</span> <span class="w" id="w186">opciones</span> <span class="w k" id="w187">gratis.</span></div></div>
+  <div id="cap26" class="clip cap" data-start="71.230" data-duration="2.450" data-track-index="4"><div class="ci" id="ci26"><span class="w k" id="w188">Proyecto</span> <span class="w k" id="w189">tres:</span> <span class="w" id="w190">una</span> <span class="w k" id="w191">casa</span> <span class="w" id="w192">inteligente,</span></div></div>
+  <div id="cap27" class="clip cap" data-start="73.680" data-duration="2.180" data-track-index="4"><div class="ci" id="ci27"><span class="w" id="w193">con</span> <span class="w" id="w194">todo</span> <span class="w" id="w195">en</span> <span class="w" id="w196">local</span> <span class="w" id="w197">y</span> <span class="w" id="w198">sin</span> <span class="w" id="w199">nube.</span></div></div>
+  <div id="cap28" class="clip cap" data-start="75.860" data-duration="1.270" data-track-index="4"><div class="ci" id="ci28"><span class="w" id="w200">Con</span> <span class="w k" id="w201">Home</span> <span class="w" id="w202">Assistant</span> <span class="w" id="w203">y</span> <span class="w k" id="w204">Ollama,</span></div></div>
+  <div id="cap29" class="clip cap" data-start="77.130" data-duration="2.940" data-track-index="4"><div class="ci" id="ci29"><span class="w" id="w205">un</span> <span class="w" id="w206">modelo</span> <span class="w" id="w207">en</span> <span class="w" id="w208">tu</span> <span class="w" id="w209">propio</span> <span class="w" id="w210">ordenador</span> <span class="w" id="w211">entiende</span> <span class="w" id="w212">lo</span> <span class="w" id="w213">que</span> <span class="w" id="w214">le</span></div></div>
+  <div id="cap30" class="clip cap" data-start="80.070" data-duration="3.280" data-track-index="4"><div class="ci" id="ci30"><span class="w" id="w215">dices</span> <span class="w" id="w216">y</span> <span class="w" id="w217">controla</span> <span class="w k" id="w218">luces,</span> <span class="w" id="w219">enchufes</span> <span class="w" id="w220">o</span> <span class="w" id="w221">la</span> <span class="w" id="w222">calefacción.</span></div></div>
+  <div id="cap31" class="clip cap" data-start="83.350" data-duration="1.540" data-track-index="4"><div class="ci" id="ci31"><span class="w" id="w223">Todo</span> <span class="w" id="w224">se</span> <span class="w" id="w225">queda</span> <span class="w" id="w226">en</span> <span class="w" id="w227">tu</span> <span class="w" id="w228">casa:</span></div></div>
+  <div id="cap32" class="clip cap" data-start="84.890" data-duration="1.930" data-track-index="4"><div class="ci" id="ci32"><span class="w" id="w229">más</span> <span class="w k" id="w230">privacidad</span> <span class="w" id="w231">y</span> <span class="w" id="w232">sin</span> <span class="w k" id="w233">cuotas.</span></div></div>
+  <div id="cap33" class="clip cap" data-start="86.820" data-duration="2.990" data-track-index="4"><div class="ci" id="ci33"><span class="w" id="w234">Te</span> <span class="w" id="w235">vale</span> <span class="w" id="w236">un</span> <span class="w" id="w237">mini</span> <span class="w" id="w238">PC</span> <span class="w" id="w239">o</span> <span class="w" id="w240">una</span> <span class="w k" id="w241">Raspberry</span> <span class="w" id="w242">Pi</span> <span class="w" id="w243">5,</span></div></div>
+  <div id="cap34" class="clip cap" data-start="89.810" data-duration="1.240" data-track-index="4"><div class="ci" id="ci34"><span class="w" id="w244">que</span> <span class="w" id="w245">ahora</span> <span class="w" id="w246">anda</span></div></div>
+  <div id="cap35" class="clip cap" data-start="91.050" data-duration="3.190" data-track-index="4"><div class="ci" id="ci35"><span class="w" id="w247">entre</span> <span class="w k" id="w248">ciento</span> <span class="w k" id="w249">cincuenta</span> <span class="w" id="w250">y</span> <span class="w" id="w251">doscientos</span> <span class="w" id="w252">treinta</span> <span class="w" id="w253">euros.</span></div></div>
+  <div id="cap36" class="clip cap" data-start="94.240" data-duration="3.220" data-track-index="4"><div class="ci" id="ci36"><span class="w k" id="w254">Proyecto</span> <span class="w k" id="w255">cuatro:</span> <span class="w" id="w256">tu</span> <span class="w" id="w257">propio</span> <span class="w" id="w258">chat</span> <span class="w" id="w259">de</span> <span class="w" id="w260">inteligencia</span> <span class="w" id="w261">artificial,</span></div></div>
+  <div id="cap37" class="clip cap" data-start="97.460" data-duration="1.200" data-track-index="4"><div class="ci" id="ci37"><span class="w k" id="w262">privado</span> <span class="w" id="w263">y</span> <span class="w" id="w264">gratis.</span></div></div>
+  <div id="cap38" class="clip cap" data-start="98.660" data-duration="3.570" data-track-index="4"><div class="ci" id="ci38"><span class="w" id="w265">Con</span> <span class="w k" id="w266">Ollama</span> <span class="w" id="w267">y</span> <span class="w" id="w268">Open</span> <span class="w" id="w269">WebUI</span> <span class="w" id="w270">ejecutas</span> <span class="w" id="w271">modelos</span> <span class="w" id="w272">como</span> <span class="w k" id="w273">Llama,</span></div></div>
+  <div id="cap39" class="clip cap" data-start="102.230" data-duration="3.220" data-track-index="4"><div class="ci" id="ci39"><span class="w k" id="w274">Qwen</span> <span class="w" id="w275">o</span> <span class="w k" id="w276">Gemma</span> <span class="w" id="w277">en</span> <span class="w" id="w278">tu</span> <span class="w" id="w279">PC,</span> <span class="w" id="w280">sin</span> <span class="w" id="w281">conexión.</span></div></div>
+  <div id="cap40" class="clip cap" data-start="105.450" data-duration="1.810" data-track-index="4"><div class="ci" id="ci40"><span class="w" id="w282">Eso</span> <span class="w" id="w283">sí,</span> <span class="w" id="w284">para</span> <span class="w" id="w285">que</span> <span class="w" id="w286">vaya</span> <span class="w" id="w287">fluido</span> <span class="w" id="w288">conviene</span></div></div>
+  <div id="cap41" class="clip cap" data-start="107.260" data-duration="3.880" data-track-index="4"><div class="ci" id="ci41"><span class="w" id="w289">una</span> <span class="w k" id="w290">gráfica</span> <span class="w" id="w291">con</span> <span class="w" id="w292">bastante</span> <span class="w k" id="w293">memoria,</span> <span class="w" id="w294">como</span> <span class="w" id="w295">la</span> <span class="w" id="w296">del</span> <span class="w" id="w297">vídeo</span> <span class="w" id="w298">anterior.</span></div></div>
+  <div id="cap42" class="clip cap" data-start="111.140" data-duration="1.050" data-track-index="4"><div class="ci" id="ci42"><span class="w" id="w299">Y</span> <span class="w k" id="w300">proyecto</span> <span class="w k" id="w301">cinco:</span></div></div>
+  <div id="cap43" class="clip cap" data-start="112.190" data-duration="3.590" data-track-index="4"><div class="ci" id="ci43"><span class="w" id="w302">ganar</span> <span class="w k" id="w303">dinero</span> <span class="w" id="w304">ayudando</span> <span class="w" id="w305">a</span> <span class="w" id="w306">negocios</span> <span class="w" id="w307">con</span> <span class="w" id="w308">inteligencia</span> <span class="w" id="w309">artificial.</span></div></div>
+  <div id="cap44" class="clip cap" data-start="115.780" data-duration="3.440" data-track-index="4"><div class="ci" id="ci44"><span class="w" id="w310">Muchos</span> <span class="w" id="w311">negocios</span> <span class="w" id="w312">pequeños</span> <span class="w" id="w313">pagan</span> <span class="w" id="w314">por</span> <span class="w" id="w315">automatizar</span> <span class="w" id="w316">sus</span> <span class="w k" id="w317">redes,</span></div></div>
+  <div id="cap45" class="clip cap" data-start="119.220" data-duration="3.280" data-track-index="4"><div class="ci" id="ci45"><span class="w" id="w318">atender</span> <span class="w" id="w319">clientes</span> <span class="w" id="w320">con</span> <span class="w" id="w321">un</span> <span class="w k" id="w322">chatbot</span> <span class="w" id="w323">o</span> <span class="w" id="w324">crear</span> <span class="w k" id="w325">contenido.</span></div></div>
+  <div id="cap46" class="clip cap" data-start="122.500" data-duration="1.600" data-track-index="4"><div class="ci" id="ci46"><span class="w" id="w326">Con</span> <span class="w" id="w327">un</span> <span class="w" id="w328">solo</span> <span class="w k" id="w329">cliente</span> <span class="w k" id="w330">fijo,</span></div></div>
+  <div id="cap47" class="clip cap" data-start="124.100" data-duration="2.852" data-track-index="4"><div class="ci" id="ci47"><span class="w" id="w331">ya</span> <span class="w" id="w332">cubres</span> <span class="w" id="w333">de</span> <span class="w k" id="w334">sobra</span> <span class="w" id="w335">lo</span> <span class="w" id="w336">que</span> <span class="w" id="w337">cuestan</span> <span class="w" id="w338">las</span> <span class="w" id="w339">herramientas.</span></div></div>
+  <div id="cap48" class="clip cap" data-start="126.952" data-duration="3.386" data-track-index="4"><div class="ci" id="ci48"><span class="w" id="w340">¿Cuál</span> <span class="w" id="w341">montarías</span> <span class="w" id="w342">tú</span> <span class="w k" id="w343">primero?</span> <span class="w" id="w344">Te</span> <span class="w" id="w345">leo</span> <span class="w" id="w346">en</span> <span class="w k" id="w347">comentarios.</span></div></div>
+  <div id="cap49" class="clip cap" data-start="130.338" data-duration="5.912" data-track-index="4"><div class="ci" id="ci49"><span class="w" id="w348">Y</span> <span class="w" id="w349">sígueme</span> <span class="w" id="w350">en</span> <span class="w k" id="w351">MarceTech</span> <span class="w" id="w352">para</span> <span class="w" id="w353">más</span> <span class="w" id="w354">proyectos</span> <span class="w" id="w355">como</span> <span class="w" id="w356">estos.</span></div></div>
+  <div id="scan"></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#s1-c", {"rotationY": -50, "z": -180, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 0.000);
+  tl.fromTo("#s1-m0", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 0.500);
+  tl.fromTo("#s1-m1", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 1.899);
+  tl.fromTo("#s1-m2", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 3.299);
+  tl.fromTo("#s1-m3", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 4.699);
+  tl.from("#s2-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, 6.798);
+  tl.fromTo("#s2-w0", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 6.918);
+  tl.fromTo("#s2-w1", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 7.008);
+  tl.fromTo("#s2-w2", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 7.098);
+  tl.fromTo("#s2-w3", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 7.188);
+  tl.from("#s3-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, 10.720);
+  tl.fromTo("#s3-w0", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 10.840);
+  tl.fromTo("#s3-w1", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 10.930);
+  tl.from("#s4-c", {"rotationY": -50, "z": -180, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 13.682);
+  tl.fromTo("#s4-m0", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 14.182);
+  tl.fromTo("#s4-m1", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 15.437);
+  tl.fromTo("#s4-m2", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 16.692);
+  tl.fromTo("#s4-m3", {"y": 30, "opacity": 0, "scale": 0.9}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.7)"}, 17.946);
+  tl.fromTo("#s5-b0", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 20.051);
+  tl.fromTo("#s5-b1", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 22.680);
+  tl.fromTo("#s5-b2", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 23.120);
+  tl.fromTo("#s5-b3", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 23.354);
+  tl.from("#s6-k", {"y": -30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, 27.507);
+  tl.from("#s6-n0", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 27.607);
+  tl.from("#s6-n1", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 29.210);
+  tl.from("#s6-bm0", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, 29.010);
+  tl.from("#s6-n2", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 31.870);
+  tl.from("#s6-bm1", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, 31.670);
+  tl.fromTo("#s6-pk", {"x": 0}, {"x": 640, "duration": 5.795999999999998, "ease": "power1.inOut"}, 27.807);
+  tl.fromTo("#s6-bm0 path", {"strokeDashoffset": 0}, {"strokeDashoffset": -364, "duration": 6.395999999999997, "ease": "none"}, 27.507);
+  tl.fromTo("#s6-bm1 path", {"strokeDashoffset": 0}, {"strokeDashoffset": -364, "duration": 6.395999999999997, "ease": "none"}, 27.507);
+  tl.from("#s7-c", {"rotationY": -60, "z": -200, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 33.903);
+  tl.fromTo("#s7-r0", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 35.680);
+  tl.from("#s7-r0 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 35.930);
+  tl.fromTo("#s7-r1", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 36.950);
+  tl.from("#s7-r1 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 37.200);
+  tl.fromTo("#s7-r2", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 39.890);
+  tl.from("#s7-r2 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 40.140);
+  tl.fromTo("#s7-r3", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 40.240);
+  tl.from("#s7-r3 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 40.490);
+  tl.fromTo("#s7-r4", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 40.590);
+  tl.from("#s7-r4 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 40.840);
+  tl.from("#s8-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, 41.639);
+  tl.fromTo("#s8-w0", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 41.759);
+  tl.fromTo("#s8-w1", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 41.849);
+  tl.fromTo("#s8-w2", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 41.939);
+  tl.from("#s9-k", {"y": -30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, 45.970);
+  tl.from("#s9-n0", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 46.070);
+  tl.from("#s9-n1", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 46.980);
+  tl.from("#s9-bm0", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, 46.780);
+  tl.from("#s9-n2", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 48.900);
+  tl.from("#s9-bm1", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, 48.700);
+  tl.fromTo("#s9-pk", {"x": 0}, {"x": 640, "duration": 4.814000000000002, "ease": "power1.inOut"}, 46.270);
+  tl.fromTo("#s9-bm0 path", {"strokeDashoffset": 0}, {"strokeDashoffset": -312, "duration": 5.4140000000000015, "ease": "none"}, 45.970);
+  tl.fromTo("#s9-bm1 path", {"strokeDashoffset": 0}, {"strokeDashoffset": -312, "duration": 5.4140000000000015, "ease": "none"}, 45.970);
+  tl.fromTo("#s10-tri", {"rotationY": 180, "scale": 0.3, "opacity": 0}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.8, "ease": "back.out(1.5)"}, 51.384);
+  tl.to("#s10-tri", {"scale": 1.08, "duration": 0.3, "yoyo": true, "repeat": 3, "ease": "sine.inOut"}, 52.284);
+  tl.from("#s10-txt", {"scale": 1.6, "opacity": 0, "duration": 0.5, "ease": "back.out(1.6)"}, 51.734);
+  tl.from("#s10-sub", {"y": 30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, 52.034);
+  tl.fromTo("#s11-b0", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 58.479);
+  tl.fromTo("#s11-b1", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 60.010);
+  tl.fromTo("#s11-b2", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 61.270);
+  tl.fromTo("#s11-b3", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 61.870);
+  tl.from("#s12-c", {"rotationY": -60, "z": -200, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 65.218);
+  tl.fromTo("#s12-r0", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 66.160);
+  tl.from("#s12-r0 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 66.410);
+  tl.fromTo("#s12-r1", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 67.630);
+  tl.from("#s12-r1 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 67.880);
+  tl.fromTo("#s12-r2", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 70.152);
+  tl.from("#s12-r2 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 70.402);
+  tl.fromTo("#s12-r3", {"x": -40, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"}, 70.402);
+  tl.from("#s12-r3 .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, 70.652);
+  tl.from("#s13-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, 71.302);
+  tl.fromTo("#s13-w0", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 71.422);
+  tl.fromTo("#s13-w1", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 71.512);
+  tl.fromTo("#s13-w2", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 71.602);
+  tl.fromTo("#s13-w3", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 71.692);
+  tl.from("#s14-k", {"y": -30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, 75.682);
+  tl.from("#s14-n0", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 75.782);
+  tl.from("#s14-n1", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 76.160);
+  tl.from("#s14-bm0", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, 75.960);
+  tl.from("#s14-n2", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, 79.890);
+  tl.from("#s14-bm1", {"scaleX": 0, "transformOrigin": "0% 50%", "duration": 0.35, "ease": "power2.out"}, 79.690);
+  tl.fromTo("#s14-pk", {"x": 0}, {"x": 640, "duration": 6.990000000000004, "ease": "power1.inOut"}, 75.982);
+  tl.fromTo("#s14-bm0 path", {"strokeDashoffset": 0}, {"strokeDashoffset": -416, "duration": 7.590000000000003, "ease": "none"}, 75.682);
+  tl.fromTo("#s14-bm1 path", {"strokeDashoffset": 0}, {"strokeDashoffset": -416, "duration": 7.590000000000003, "ease": "none"}, 75.682);
+  tl.fromTo("#s15-b0", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 83.422);
+  tl.fromTo("#s15-b1", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 84.962);
+  tl.fromTo("#s15-b2", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 84.567);
+  tl.fromTo("#s15-b3", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 84.802);
+  tl.fromTo("#s16-chip", {"rotationX": 55, "rotationZ": -12, "scale": 0.6, "opacity": 0}, {"rotationX": 16, "rotationZ": -5, "scale": 1, "opacity": 1, "duration": 0.8, "ease": "expo.out"}, 86.562);
+  tl.to("#s16-chip", {"rotationX": 10, "rotationZ": 5, "duration": 6.266000000000003, "ease": "sine.inOut"}, 87.362);
+  tl.from("#s16-tag", {"x": -60, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, 86.762);
+  tl.from("#s16-pr", {"scale": 0, "rotation": -12, "duration": 0.5, "ease": "back.out(2.2)"}, 91.496);
+  tl.fromTo("#s16-chip .die", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, {"boxShadow": "0 0 60px rgba(57,255,136,0.9)", "duration": 0.4, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 91.396);
+  tl.from("#s17-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, 93.628);
+  tl.fromTo("#s17-w0", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 93.748);
+  tl.fromTo("#s17-w1", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 93.838);
+  tl.fromTo("#s17-w2", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 93.928);
+  tl.fromTo("#s18-b0", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 98.557);
+  tl.fromTo("#s18-b1", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 101.300);
+  tl.fromTo("#s18-b2", {"rotationY": -85, "scale": 0.85, "opacity": 0, "transformOrigin": "0% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 102.000);
+  tl.fromTo("#s18-b3", {"rotationY": 85, "scale": 0.85, "opacity": 0, "transformOrigin": "100% 50%"}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"}, 102.480);
+  tl.fromTo("#s19-chip", {"rotationX": 55, "rotationZ": -12, "scale": 0.6, "opacity": 0}, {"rotationX": 16, "rotationZ": -5, "scale": 1, "opacity": 1, "duration": 0.8, "ease": "expo.out"}, 105.199);
+  tl.to("#s19-chip", {"rotationX": 10, "rotationZ": 5, "duration": 5.023000000000008, "ease": "sine.inOut"}, 105.999);
+  tl.from("#s19-tag", {"x": -60, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, 105.399);
+  tl.from("#s19-pr", {"scale": 0, "rotation": -12, "duration": 0.5, "ease": "back.out(2.2)"}, 108.880);
+  tl.fromTo("#s19-chip .die", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, {"boxShadow": "0 0 60px rgba(57,255,136,0.9)", "duration": 0.4, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 108.780);
+  tl.from("#s20-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, 111.022);
+  tl.fromTo("#s20-w0", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 111.142);
+  tl.fromTo("#s20-w1", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 111.232);
+  tl.fromTo("#s20-w2", {"y": 46, "opacity": 0, "scale": 0.92}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"}, 111.322);
+  tl.from("#s21-box", {"rotationX": 50, "z": -150, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 115.828);
+  tl.from("#s21-r0", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "back.out(1.6)"}, 116.178);
+  tl.from("#s21-r0 .cmark", {"scale": 0, "rotation": -90, "duration": 0.4, "ease": "back.out(2.5)"}, 116.328);
+  tl.from("#s21-r1", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "back.out(1.6)"}, 120.540);
+  tl.from("#s21-r1 .cmark", {"scale": 0, "rotation": -90, "duration": 0.4, "ease": "back.out(2.5)"}, 120.690);
+  tl.from("#s21-r2", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "back.out(1.6)"}, 121.560);
+  tl.from("#s21-r2 .cmark", {"scale": 0, "rotation": -90, "duration": 0.4, "ease": "back.out(2.5)"}, 121.710);
+  tl.from("#s22-l", {"rotationY": -90, "transformOrigin": "0% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 122.267);
+  tl.from("#s22-r", {"rotationY": 90, "transformOrigin": "100% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, 122.967);
+  tl.from("#s22-m", {"scale": 0, "rotation": -180, "duration": 0.6, "ease": "back.out(2)"}, 123.217);
+  tl.fromTo("#s22-l", {"rotationY": 0}, {"rotationY": 14, "duration": 3.9349999999999996, "ease": "sine.inOut"}, 123.017);
+  tl.from("#s23-box", {"rotationY": -70, "z": -200, "opacity": 0, "duration": 0.75, "ease": "expo.out"}, 126.952);
+  tl.fromTo("#s23-type", {"clipPath": "inset(0 100% 0 0)"}, {"clipPath": "inset(0 0% 0 0)", "duration": 1.0, "ease": "none"}, 127.352);
+  tl.to("#s23-caret", {"opacity": 0, "duration": 0.4, "yoyo": true, "repeat": 5, "ease": "steps(1)"}, 128.452);
+  tl.from("#s23-w0", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 128.970);
+  tl.from("#s23-w1", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 129.290);
+  tl.from("#s23-w2", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 129.610);
+  tl.fromTo("#s24-ring", {"rotationY": -180, "scale": 0.3, "opacity": 0}, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.9, "ease": "expo.out"}, 130.338);
+  tl.from("#s24-t", {"scale": 1.6, "opacity": 0, "duration": 0.5, "ease": "back.out(1.6)"}, 130.638);
+  tl.from("#s24-btn", {"rotationX": -90, "opacity": 0, "duration": 0.6, "ease": "back.out(1.6)"}, 130.838);
+  tl.fromTo("#s24-cur", {"x": 160, "y": 120, "opacity": 0}, {"x": -20, "y": -40, "opacity": 1, "duration": 0.7, "ease": "power2.out"}, 131.138);
+  tl.to("#s24-btn", {"scale": 0.9, "duration": 0.08, "yoyo": true, "repeat": 1}, 131.888);
+  tl.to("#s24-btn", {"backgroundColor": "#EAFFF4", "duration": 0.15}, 131.938);
+  tl.fromTo("#s24-ring", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, {"boxShadow": "0 0 80px rgba(57,255,136,0.9)", "duration": 0.5, "yoyo": true, "repeat": 3}, 132.038);
+  tl.fromTo("#ob-s1", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 6.798, "ease": "sine.inOut"}, 0.000);
+  tl.to("#st-s1", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 6.498);
+  tl.fromTo("#ob-s2", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 3.9220000000000006, "ease": "sine.inOut"}, 6.798);
+  tl.from("#st-s2", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 6.798);
+  tl.to("#st-s2", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 10.420);
+  tl.fromTo("#ob-s3", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 2.9619999999999997, "ease": "sine.inOut"}, 10.720);
+  tl.from("#st-s3", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 10.720);
+  tl.to("#st-s3", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 13.382);
+  tl.fromTo("#ob-s4", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 6.218999999999999, "ease": "sine.inOut"}, 13.682);
+  tl.from("#st-s4", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 13.682);
+  tl.to("#st-s4", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 19.601);
+  tl.fromTo("#ob-s5", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 7.606000000000002, "ease": "sine.inOut"}, 19.901);
+  tl.from("#st-s5", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 19.901);
+  tl.to("#st-s5", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 27.207);
+  tl.fromTo("#ob-s6", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 6.395999999999997, "ease": "sine.inOut"}, 27.507);
+  tl.from("#st-s6", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 27.507);
+  tl.to("#st-s6", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 33.603);
+  tl.fromTo("#ob-s7", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 7.736000000000004, "ease": "sine.inOut"}, 33.903);
+  tl.from("#st-s7", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 33.903);
+  tl.to("#st-s7", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 41.339);
+  tl.fromTo("#ob-s8", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 4.330999999999996, "ease": "sine.inOut"}, 41.639);
+  tl.from("#st-s8", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 41.639);
+  tl.to("#st-s8", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 45.670);
+  tl.fromTo("#ob-s9", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 5.4140000000000015, "ease": "sine.inOut"}, 45.970);
+  tl.from("#st-s9", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 45.970);
+  tl.to("#st-s9", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 51.084);
+  tl.fromTo("#ob-s10", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 6.945, "ease": "sine.inOut"}, 51.384);
+  tl.from("#st-s10", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 51.384);
+  tl.to("#st-s10", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 58.029);
+  tl.fromTo("#ob-s11", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 6.889000000000003, "ease": "sine.inOut"}, 58.329);
+  tl.from("#st-s11", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 58.329);
+  tl.to("#st-s11", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 64.918);
+  tl.fromTo("#ob-s12", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 6.084000000000003, "ease": "sine.inOut"}, 65.218);
+  tl.from("#st-s12", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 65.218);
+  tl.to("#st-s12", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 71.002);
+  tl.fromTo("#ob-s13", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 4.3799999999999955, "ease": "sine.inOut"}, 71.302);
+  tl.from("#st-s13", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 71.302);
+  tl.to("#st-s13", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 75.382);
+  tl.fromTo("#ob-s14", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 7.590000000000003, "ease": "sine.inOut"}, 75.682);
+  tl.from("#st-s14", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 75.682);
+  tl.to("#st-s14", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 82.972);
+  tl.fromTo("#ob-s15", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 3.289999999999992, "ease": "sine.inOut"}, 83.272);
+  tl.from("#st-s15", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 83.272);
+  tl.to("#st-s15", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 86.262);
+  tl.fromTo("#ob-s16", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 7.0660000000000025, "ease": "sine.inOut"}, 86.562);
+  tl.from("#st-s16", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 86.562);
+  tl.to("#st-s16", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 93.328);
+  tl.fromTo("#ob-s17", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 4.778999999999996, "ease": "sine.inOut"}, 93.628);
+  tl.from("#st-s17", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 93.628);
+  tl.to("#st-s17", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 98.107);
+  tl.fromTo("#ob-s18", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 6.792000000000002, "ease": "sine.inOut"}, 98.407);
+  tl.from("#st-s18", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 98.407);
+  tl.to("#st-s18", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 104.899);
+  tl.fromTo("#ob-s19", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 5.8230000000000075, "ease": "sine.inOut"}, 105.199);
+  tl.from("#st-s19", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 105.199);
+  tl.to("#st-s19", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 110.722);
+  tl.fromTo("#ob-s20", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 4.805999999999997, "ease": "sine.inOut"}, 111.022);
+  tl.from("#st-s20", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 111.022);
+  tl.to("#st-s20", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 115.528);
+  tl.fromTo("#ob-s21", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 6.388999999999996, "ease": "sine.inOut"}, 115.828);
+  tl.from("#st-s21", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 115.828);
+  tl.to("#st-s21", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 121.917);
+  tl.fromTo("#ob-s22", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 4.734999999999999, "ease": "sine.inOut"}, 122.217);
+  tl.from("#st-s22", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 122.217);
+  tl.to("#st-s22", {"rotationY": -55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 126.652);
+  tl.fromTo("#ob-s23", {"rotationY": -4, "rotationX": 2}, {"rotationY": 4, "rotationX": -2, "duration": 3.3859999999999957, "ease": "sine.inOut"}, 126.952);
+  tl.from("#st-s23", {"rotationY": -60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 126.952);
+  tl.to("#st-s23", {"rotationY": 55, "z": -200, "opacity": 0, "duration": 0.28, "ease": "power2.in"}, 130.038);
+  tl.fromTo("#ob-s24", {"rotationY": 4, "rotationX": 2}, {"rotationY": -4, "rotationX": -2, "duration": 6.312000000000012, "ease": "sine.inOut"}, 130.338);
+  tl.from("#st-s24", {"rotationY": 60, "z": -260, "opacity": 0, "duration": 0.55, "ease": "expo.out"}, 130.338);
+  tl.fromTo("#pimg-s1", {"y": 40, "opacity": 1}, {"y": 0, "duration": 0.6, "ease": "expo.out"}, 0.000);
+  tl.fromTo("#pimg-s1", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.399, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 0.300);
+  tl.fromTo("#pimg-s2", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 6.798);
+  tl.fromTo("#pimg-s2", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 1.9610000000000003, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 7.098);
+  tl.fromTo("#pimg-s3", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 10.720);
+  tl.fromTo("#pimg-s3", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 1.4809999999999999, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 11.020);
+  tl.fromTo("#pimg-s4", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 13.682);
+  tl.fromTo("#pimg-s4", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.1094999999999997, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 13.982);
+  tl.fromTo("#pimg-s5", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 19.901);
+  tl.fromTo("#pimg-s5", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.803000000000001, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 20.201);
+  tl.fromTo("#pimg-s6", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 27.507);
+  tl.fromTo("#pimg-s6", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.1979999999999986, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 27.807);
+  tl.fromTo("#pimg-s7", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 33.903);
+  tl.fromTo("#pimg-s7", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.868000000000002, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 34.203);
+  tl.fromTo("#pimg-s8", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 41.639);
+  tl.fromTo("#pimg-s8", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.165499999999998, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 41.939);
+  tl.fromTo("#pimg-s9", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 45.970);
+  tl.fromTo("#pimg-s9", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.7070000000000007, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 46.270);
+  tl.fromTo("#pimg-s10", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 51.384);
+  tl.fromTo("#pimg-s10", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.4725, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 51.684);
+  tl.fromTo("#pimg-s11", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 58.329);
+  tl.fromTo("#pimg-s11", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.4445000000000014, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 58.629);
+  tl.fromTo("#pimg-s12", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 65.218);
+  tl.fromTo("#pimg-s12", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.0420000000000016, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 65.518);
+  tl.fromTo("#pimg-s13", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 71.302);
+  tl.fromTo("#pimg-s13", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.1899999999999977, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 71.602);
+  tl.fromTo("#pimg-s14", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 75.682);
+  tl.fromTo("#pimg-s14", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.7950000000000017, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 75.982);
+  tl.fromTo("#pimg-s15", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 83.272);
+  tl.fromTo("#pimg-s15", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 1.644999999999996, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 83.572);
+  tl.fromTo("#pimg-s16", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 86.562);
+  tl.fromTo("#pimg-s16", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.5330000000000013, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 86.862);
+  tl.fromTo("#pimg-s17", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 93.628);
+  tl.fromTo("#pimg-s17", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.389499999999998, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 93.928);
+  tl.fromTo("#pimg-s18", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 98.407);
+  tl.fromTo("#pimg-s18", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.396000000000001, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 98.707);
+  tl.fromTo("#pimg-s19", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 105.199);
+  tl.fromTo("#pimg-s19", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.9115000000000038, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 105.499);
+  tl.fromTo("#pimg-s20", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 111.022);
+  tl.fromTo("#pimg-s20", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.4029999999999987, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 111.322);
+  tl.fromTo("#pimg-s21", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 115.828);
+  tl.fromTo("#pimg-s21", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.194499999999998, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 116.128);
+  tl.fromTo("#pimg-s22", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 122.217);
+  tl.fromTo("#pimg-s22", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 2.3674999999999997, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 122.517);
+  tl.fromTo("#pimg-s23", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 126.952);
+  tl.fromTo("#pimg-s23", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 1.6929999999999978, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 127.252);
+  tl.fromTo("#pimg-s24", {"y": 26, "scaleY": 0.93, "scaleX": 1.04}, {"y": 0, "scaleY": 1, "scaleX": 1, "duration": 0.34, "ease": "back.out(2.2)"}, 130.338);
+  tl.fromTo("#pimg-s24", {"rotation": -0.8, "x": -5}, {"rotation": 0.8, "x": 5, "duration": 3.156000000000006, "yoyo": true, "repeat": 1, "ease": "sine.inOut"}, 130.638);
+  tl.from("#ci0", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 0.100);
+  tl.to("#ci0", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 1.770);
+  tl.to("#w0", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 0.010);
+  tl.to("#w1", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 0.290);
+  tl.to("#w2", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 0.430);
+  tl.to("#w3", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 0.640);
+  tl.to("#w4", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 0.900);
+  tl.to("#w5", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 1.100);
+  tl.to("#w6", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 1.200);
+  tl.to("#w7", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 1.510);
+  tl.from("#ci1", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 1.880);
+  tl.to("#ci1", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 6.760);
+  tl.to("#w8", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 1.970);
+  tl.to("#w9", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 2.130);
+  tl.to("#w10", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 3.110);
+  tl.to("#w11", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 4.050);
+  tl.to("#w12", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 4.510);
+  tl.to("#w13", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 4.910);
+  tl.to("#w14", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 4.960);
+  tl.to("#w15", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 5.300);
+  tl.to("#w16", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 5.990);
+  tl.from("#ci2", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 6.870);
+  tl.to("#ci2", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 8.270);
+  tl.to("#w17", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 6.960);
+  tl.to("#w18", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 7.040);
+  tl.to("#w19", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 7.330);
+  tl.to("#w20", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 7.510);
+  tl.to("#w21", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 8.000);
+  tl.to("#w22", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 8.150);
+  tl.from("#ci3", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 8.380);
+  tl.to("#ci3", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 10.840);
+  tl.to("#w23", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 8.470);
+  tl.to("#w24", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 8.850);
+  tl.to("#w25", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 9.090);
+  tl.to("#w26", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 9.730);
+  tl.to("#w27", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 9.950);
+  tl.to("#w28", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 9.990);
+  tl.to("#w29", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 10.240);
+  tl.from("#ci4", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 10.950);
+  tl.to("#ci4", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 13.920);
+  tl.to("#w30", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 11.040);
+  tl.to("#w31", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 11.830);
+  tl.to("#w32", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 12.410);
+  tl.to("#w33", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 12.560);
+  tl.to("#w34", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 12.940);
+  tl.to("#w35", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 13.330);
+  tl.from("#ci5", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 14.030);
+  tl.to("#ci5", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 17.250);
+  tl.to("#w36", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 14.120);
+  tl.to("#w37", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 14.240);
+  tl.to("#w38", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 14.630);
+  tl.to("#w39", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 14.930);
+  tl.to("#w40", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 15.480);
+  tl.to("#w41", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 15.520);
+  tl.to("#w42", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 16.130);
+  tl.to("#w43", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 16.190);
+  tl.to("#w44", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 16.310);
+  tl.to("#w45", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 16.740);
+  tl.to("#w46", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 16.940);
+  tl.from("#ci6", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 17.360);
+  tl.to("#ci6", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 20.030);
+  tl.to("#w47", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 17.450);
+  tl.to("#w48", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 17.680);
+  tl.to("#w49", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 18.010);
+  tl.to("#w50", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 18.500);
+  tl.to("#w51", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 18.640);
+  tl.to("#w52", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 18.710);
+  tl.to("#w53", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 19.060);
+  tl.from("#ci7", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 20.140);
+  tl.to("#ci7", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 22.540);
+  tl.to("#w54", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 20.230);
+  tl.to("#w55", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 20.840);
+  tl.to("#w56", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 21.100);
+  tl.to("#w57", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 21.760);
+  tl.to("#w58", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 21.820);
+  tl.to("#w59", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 22.150);
+  tl.from("#ci8", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 22.650);
+  tl.to("#ci8", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 23.630);
+  tl.to("#w60", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 22.740);
+  tl.to("#w61", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 22.910);
+  tl.to("#w62", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 23.000);
+  tl.to("#w63", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 23.440);
+  tl.from("#ci9", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 23.740);
+  tl.to("#ci9", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 27.397);
+  tl.to("#w64", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 23.830);
+  tl.to("#w65", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 23.980);
+  tl.to("#w66", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 24.130);
+  tl.to("#w67", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 24.510);
+  tl.to("#w68", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 25.180);
+  tl.to("#w69", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 25.300);
+  tl.to("#w70", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 26.007);
+  tl.to("#w71", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 26.360);
+  tl.to("#w72", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 26.430);
+  tl.from("#ci10", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 27.507);
+  tl.to("#ci10", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 30.070);
+  tl.to("#w73", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 27.597);
+  tl.to("#w74", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 27.614);
+  tl.to("#w75", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 27.630);
+  tl.to("#w76", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 27.260);
+  tl.to("#w77", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 27.880);
+  tl.to("#w78", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 28.110);
+  tl.to("#w79", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 28.630);
+  tl.to("#w80", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 29.070);
+  tl.to("#w81", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 29.340);
+  tl.to("#w82", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 29.480);
+  tl.from("#ci11", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 30.180);
+  tl.to("#ci11", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 33.793);
+  tl.to("#w83", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 30.270);
+  tl.to("#w84", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 30.670);
+  tl.to("#w85", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 31.400);
+  tl.to("#w86", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 31.580);
+  tl.to("#w87", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 32.040);
+  tl.to("#w88", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 32.140);
+  tl.to("#w89", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 32.560);
+  tl.to("#w90", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 32.680);
+  tl.from("#ci12", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 33.903);
+  tl.to("#ci12", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 36.400);
+  tl.to("#w91", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 33.993);
+  tl.to("#w92", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 34.019);
+  tl.to("#w93", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 34.070);
+  tl.to("#w94", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 34.990);
+  tl.to("#w95", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 35.290);
+  tl.to("#w96", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 35.760);
+  tl.to("#w97", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 35.900);
+  tl.from("#ci13", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 36.510);
+  tl.to("#ci13", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 38.040);
+  tl.to("#w98", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 36.600);
+  tl.to("#w99", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 37.070);
+  tl.to("#w100", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 37.170);
+  tl.to("#w101", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 37.750);
+  tl.to("#w102", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 37.780);
+  tl.to("#w103", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 38.030);
+  tl.to("#w104", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 38.090);
+  tl.from("#ci14", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 38.150);
+  tl.to("#ci14", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 41.400);
+  tl.to("#w105", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 38.240);
+  tl.to("#w106", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 38.350);
+  tl.to("#w107", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 38.810);
+  tl.to("#w108", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 39.280);
+  tl.to("#w109", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 40.000);
+  tl.to("#w110", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 40.110);
+  tl.to("#w111", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 40.630);
+  tl.from("#ci15", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 41.510);
+  tl.to("#ci15", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 43.170);
+  tl.to("#w112", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 41.600);
+  tl.to("#w113", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 41.970);
+  tl.to("#w114", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 42.450);
+  tl.to("#w115", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 42.790);
+  tl.to("#w116", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 43.240);
+  tl.from("#ci16", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 43.280);
+  tl.to("#ci16", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 45.500);
+  tl.to("#w117", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 43.370);
+  tl.to("#w118", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 43.560);
+  tl.to("#w119", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 44.320);
+  tl.to("#w120", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 44.960);
+  tl.to("#w121", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 45.210);
+  tl.from("#ci17", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 45.610);
+  tl.to("#ci17", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 48.100);
+  tl.to("#w122", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 45.700);
+  tl.to("#w123", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 46.070);
+  tl.to("#w124", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 47.130);
+  tl.to("#w125", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 47.250);
+  tl.from("#ci18", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 48.210);
+  tl.to("#ci18", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 50.890);
+  tl.to("#w126", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 48.300);
+  tl.to("#w127", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 48.800);
+  tl.to("#w128", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 49.170);
+  tl.to("#w129", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 49.360);
+  tl.to("#w130", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 49.720);
+  tl.to("#w131", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 49.820);
+  tl.to("#w132", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 49.920);
+  tl.to("#w133", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 50.540);
+  tl.from("#ci19", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 51.000);
+  tl.to("#ci19", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 55.330);
+  tl.to("#w134", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 51.090);
+  tl.to("#w135", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 51.500);
+  tl.to("#w136", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 52.190);
+  tl.to("#w137", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 52.460);
+  tl.to("#w138", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 52.600);
+  tl.to("#w139", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 52.740);
+  tl.to("#w140", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 53.750);
+  tl.to("#w141", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 53.760);
+  tl.to("#w142", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 54.010);
+  tl.to("#w143", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 54.800);
+  tl.from("#ci20", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 55.440);
+  tl.to("#ci20", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 58.240);
+  tl.to("#w144", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 55.530);
+  tl.to("#w145", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 55.800);
+  tl.to("#w146", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 56.000);
+  tl.to("#w147", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 56.280);
+  tl.to("#w148", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 56.870);
+  tl.to("#w149", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 57.460);
+  tl.to("#w150", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 57.650);
+  tl.to("#w151", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 57.750);
+  tl.from("#ci21", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 58.350);
+  tl.to("#ci21", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 61.930);
+  tl.to("#w152", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 58.440);
+  tl.to("#w153", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 58.720);
+  tl.to("#w154", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 59.070);
+  tl.to("#w155", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 59.610);
+  tl.to("#w156", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 60.330);
+  tl.to("#w157", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 61.050);
+  tl.to("#w158", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 61.110);
+  tl.to("#w159", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 61.590);
+  tl.to("#w160", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 61.830);
+  tl.from("#ci22", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 62.040);
+  tl.to("#ci22", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 62.830);
+  tl.to("#w161", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 62.130);
+  tl.to("#w162", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 62.190);
+  tl.to("#w163", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 62.610);
+  tl.from("#ci23", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 62.940);
+  tl.to("#ci23", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 65.108);
+  tl.to("#w164", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 63.030);
+  tl.to("#w165", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 63.160);
+  tl.to("#w166", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 63.510);
+  tl.to("#w167", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 63.750);
+  tl.to("#w168", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 63.990);
+  tl.to("#w169", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 64.130);
+  tl.to("#w170", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 64.640);
+  tl.from("#ci24", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 65.218);
+  tl.to("#ci24", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 67.650);
+  tl.to("#w171", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 65.308);
+  tl.to("#w172", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 65.375);
+  tl.to("#w173", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 65.510);
+  tl.to("#w174", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 65.710);
+  tl.to("#w175", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 66.250);
+  tl.to("#w176", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 66.380);
+  tl.to("#w177", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 67.060);
+  tl.to("#w178", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 67.520);
+  tl.from("#ci25", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 67.760);
+  tl.to("#ci25", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 71.120);
+  tl.to("#w179", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 67.850);
+  tl.to("#w180", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 68.210);
+  tl.to("#w181", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 68.520);
+  tl.to("#w182", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 68.650);
+  tl.to("#w183", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 69.000);
+  tl.to("#w184", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 69.380);
+  tl.to("#w185", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 69.890);
+  tl.to("#w186", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 70.220);
+  tl.to("#w187", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 70.620);
+  tl.from("#ci26", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 71.230);
+  tl.to("#ci26", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 73.570);
+  tl.to("#w188", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 71.320);
+  tl.to("#w189", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 71.840);
+  tl.to("#w190", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 72.320);
+  tl.to("#w191", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 72.520);
+  tl.to("#w192", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 72.790);
+  tl.from("#ci27", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 73.680);
+  tl.to("#ci27", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 75.750);
+  tl.to("#w193", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 73.770);
+  tl.to("#w194", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 74.170);
+  tl.to("#w195", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 74.330);
+  tl.to("#w196", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 74.450);
+  tl.to("#w197", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 74.810);
+  tl.to("#w198", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 74.850);
+  tl.to("#w199", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 75.070);
+  tl.from("#ci28", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 75.860);
+  tl.to("#ci28", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 77.020);
+  tl.to("#w200", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 75.950);
+  tl.to("#w201", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 76.080);
+  tl.to("#w202", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 76.280);
+  tl.to("#w203", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 76.430);
+  tl.to("#w204", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 76.870);
+  tl.from("#ci29", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 77.130);
+  tl.to("#ci29", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 79.960);
+  tl.to("#w205", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 77.220);
+  tl.to("#w206", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 77.400);
+  tl.to("#w207", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 77.780);
+  tl.to("#w208", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 77.960);
+  tl.to("#w209", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 78.060);
+  tl.to("#w210", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 78.480);
+  tl.to("#w211", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 79.160);
+  tl.to("#w212", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 79.670);
+  tl.to("#w213", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 79.800);
+  tl.to("#w214", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 80.020);
+  tl.from("#ci30", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 80.070);
+  tl.to("#ci30", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 83.240);
+  tl.to("#w215", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 80.160);
+  tl.to("#w216", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 80.510);
+  tl.to("#w217", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 80.810);
+  tl.to("#w218", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 81.140);
+  tl.to("#w219", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 81.610);
+  tl.to("#w220", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 82.210);
+  tl.to("#w221", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 82.390);
+  tl.to("#w222", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 82.420);
+  tl.from("#ci31", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 83.350);
+  tl.to("#ci31", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 84.780);
+  tl.to("#w223", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 83.440);
+  tl.to("#w224", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 83.760);
+  tl.to("#w225", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 83.920);
+  tl.to("#w226", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 84.200);
+  tl.to("#w227", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 84.340);
+  tl.to("#w228", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 84.480);
+  tl.from("#ci32", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 84.890);
+  tl.to("#ci32", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 86.710);
+  tl.to("#w229", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 84.980);
+  tl.to("#w230", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 85.190);
+  tl.to("#w231", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 85.990);
+  tl.to("#w232", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 86.140);
+  tl.to("#w233", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 86.290);
+  tl.from("#ci33", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 86.820);
+  tl.to("#ci33", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 89.700);
+  tl.to("#w234", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 86.910);
+  tl.to("#w235", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 87.080);
+  tl.to("#w236", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 87.430);
+  tl.to("#w237", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 87.490);
+  tl.to("#w238", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 87.830);
+  tl.to("#w239", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 87.850);
+  tl.to("#w240", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 87.950);
+  tl.to("#w241", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 88.320);
+  tl.to("#w242", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 89.200);
+  tl.to("#w243", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 89.390);
+  tl.from("#ci34", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 89.810);
+  tl.to("#ci34", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 90.940);
+  tl.to("#w244", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 89.900);
+  tl.to("#w245", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 90.210);
+  tl.to("#w246", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 90.720);
+  tl.from("#ci35", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 91.050);
+  tl.to("#ci35", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 94.130);
+  tl.to("#w247", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 91.140);
+  tl.to("#w248", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 91.466);
+  tl.to("#w249", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 91.791);
+  tl.to("#w250", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 92.280);
+  tl.to("#w251", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 92.370);
+  tl.to("#w252", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 92.946);
+  tl.to("#w253", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 93.330);
+  tl.from("#ci36", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 94.240);
+  tl.to("#ci36", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 97.350);
+  tl.to("#w254", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 94.330);
+  tl.to("#w255", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 94.660);
+  tl.to("#w256", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 95.000);
+  tl.to("#w257", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 95.110);
+  tl.to("#w258", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 95.460);
+  tl.to("#w259", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 95.730);
+  tl.to("#w260", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 95.920);
+  tl.to("#w261", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 96.710);
+  tl.from("#ci37", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 97.460);
+  tl.to("#ci37", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 98.550);
+  tl.to("#w262", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 97.550);
+  tl.to("#w263", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 98.040);
+  tl.to("#w264", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 98.160);
+  tl.from("#ci38", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 98.660);
+  tl.to("#ci38", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 102.120);
+  tl.to("#w265", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 98.750);
+  tl.to("#w266", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 98.920);
+  tl.to("#w267", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 99.230);
+  tl.to("#w268", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 99.290);
+  tl.to("#w269", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 99.510);
+  tl.to("#w270", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 100.080);
+  tl.to("#w271", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 100.630);
+  tl.to("#w272", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 101.380);
+  tl.to("#w273", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 101.620);
+  tl.from("#ci39", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 102.230);
+  tl.to("#ci39", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 105.340);
+  tl.to("#w274", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 102.320);
+  tl.to("#w275", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 102.790);
+  tl.to("#w276", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 102.800);
+  tl.to("#w277", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 103.310);
+  tl.to("#w278", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 103.520);
+  tl.to("#w279", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 103.730);
+  tl.to("#w280", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 103.940);
+  tl.to("#w281", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 104.270);
+  tl.from("#ci40", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 105.450);
+  tl.to("#ci40", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 107.150);
+  tl.to("#w282", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 105.540);
+  tl.to("#w283", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 105.700);
+  tl.to("#w284", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 105.920);
+  tl.to("#w285", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 106.150);
+  tl.to("#w286", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 106.410);
+  tl.to("#w287", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 106.550);
+  tl.to("#w288", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 106.890);
+  tl.from("#ci41", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 107.260);
+  tl.to("#ci41", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 111.030);
+  tl.to("#w289", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 107.350);
+  tl.to("#w290", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 107.780);
+  tl.to("#w291", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 108.080);
+  tl.to("#w292", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 108.290);
+  tl.to("#w293", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 108.850);
+  tl.to("#w294", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 109.480);
+  tl.to("#w295", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 109.750);
+  tl.to("#w296", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 109.900);
+  tl.to("#w297", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 110.110);
+  tl.to("#w298", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 110.460);
+  tl.from("#ci42", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 111.140);
+  tl.to("#ci42", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 112.080);
+  tl.to("#w299", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 111.230);
+  tl.to("#w300", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 111.300);
+  tl.to("#w301", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 111.850);
+  tl.from("#ci43", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 112.190);
+  tl.to("#ci43", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 115.670);
+  tl.to("#w302", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 112.280);
+  tl.to("#w303", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 112.810);
+  tl.to("#w304", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 113.280);
+  tl.to("#w305", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 113.590);
+  tl.to("#w306", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 113.650);
+  tl.to("#w307", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 114.150);
+  tl.to("#w308", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 114.330);
+  tl.to("#w309", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 115.070);
+  tl.from("#ci44", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 115.780);
+  tl.to("#ci44", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 119.110);
+  tl.to("#w310", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 115.870);
+  tl.to("#w311", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 116.240);
+  tl.to("#w312", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 116.740);
+  tl.to("#w313", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 117.230);
+  tl.to("#w314", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 117.540);
+  tl.to("#w315", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 117.720);
+  tl.to("#w316", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 118.690);
+  tl.to("#w317", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 118.730);
+  tl.from("#ci45", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 119.220);
+  tl.to("#ci45", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 122.390);
+  tl.to("#w318", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 119.310);
+  tl.to("#w319", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 119.820);
+  tl.to("#w320", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 120.400);
+  tl.to("#w321", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 120.620);
+  tl.to("#w322", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 120.760);
+  tl.to("#w323", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 121.270);
+  tl.to("#w324", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 121.370);
+  tl.to("#w325", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 121.780);
+  tl.from("#ci46", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 122.500);
+  tl.to("#ci46", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 123.990);
+  tl.to("#w326", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 122.590);
+  tl.to("#w327", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 122.860);
+  tl.to("#w328", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 122.950);
+  tl.to("#w329", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 123.240);
+  tl.to("#w330", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 123.750);
+  tl.from("#ci47", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 124.100);
+  tl.to("#ci47", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 126.842);
+  tl.to("#w331", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 124.190);
+  tl.to("#w332", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 124.380);
+  tl.to("#w333", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 124.670);
+  tl.to("#w334", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 124.870);
+  tl.to("#w335", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 125.120);
+  tl.to("#w336", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 125.210);
+  tl.to("#w337", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 125.420);
+  tl.to("#w338", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 125.900);
+  tl.to("#w339", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 126.000);
+  tl.from("#ci48", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 126.952);
+  tl.to("#ci48", {"opacity": 0, "y": -10, "duration": 0.1, "ease": "power2.in"}, 130.228);
+  tl.to("#w340", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 127.042);
+  tl.to("#w341", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 127.330);
+  tl.to("#w342", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 127.910);
+  tl.to("#w343", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 128.270);
+  tl.to("#w344", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 128.690);
+  tl.to("#w345", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 128.820);
+  tl.to("#w346", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 129.060);
+  tl.to("#w347", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 129.140);
+  tl.from("#ci49", {"y": 22, "opacity": 0, "duration": 0.35, "ease": "expo.out"}, 130.338);
+  tl.to("#w348", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 130.428);
+  tl.to("#w349", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 130.110);
+  tl.to("#w350", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 130.500);
+  tl.to("#w351", {"color": "#39FF88", "duration": 0.12, "ease": "power1.out"}, 130.640);
+  tl.to("#w352", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 131.290);
+  tl.to("#w353", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 131.640);
+  tl.to("#w354", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 131.820);
+  tl.to("#w355", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 132.450);
+  tl.to("#w356", {"color": "#EAFFF4", "duration": 0.12, "ease": "power1.out"}, 132.740);
+  tl.fromTo("#floor", {"backgroundPositionY": "0px"}, {"backgroundPositionY": "8199px", "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#ring1", {"rotationX": 74, "rotationZ": 0}, {"rotationX": 74, "rotationZ": 360, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#ring2", {"rotationX": 74, "rotationZ": 0}, {"rotationX": 74, "rotationZ": -540, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx0", {"y": 0, "opacity": 0}, {"y": -900, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx1", {"y": 0, "opacity": 0}, {"y": -1020, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx2", {"y": 0, "opacity": 0}, {"y": -1140, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx3", {"y": 0, "opacity": 0}, {"y": -1260, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx4", {"y": 0, "opacity": 0}, {"y": -900, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx5", {"y": 0, "opacity": 0}, {"y": -1020, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx6", {"y": 0, "opacity": 0}, {"y": -1140, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx7", {"y": 0, "opacity": 0}, {"y": -1260, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx8", {"y": 0, "opacity": 0}, {"y": -900, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx9", {"y": 0, "opacity": 0}, {"y": -1020, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx10", {"y": 0, "opacity": 0}, {"y": -1140, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  tl.fromTo("#hx11", {"y": 0, "opacity": 0}, {"y": -1260, "opacity": 0.5, "duration": 136.65, "ease": "none"}, 0.000);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

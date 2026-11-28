@@ -128,11 +128,12 @@ def v_chip(sid, p, a, b):
 
 def v_title(sid, p, a, b):
     words = p["text"].split(" ")
-    size = min(96, int(800 / (max(len(w) for w in words) * 0.66)))
+    one_line = len(p["text"]) <= 20  # títulos cortos en una sola línea (sin palabras huérfanas)
+    size = min(90, int(800 / (len(p["text"]) * 0.64))) if one_line else min(96, int(800 / (max(len(w) for w in words) * 0.66)))
     spans = "".join(f'<span class="tword" id="{sid}-w{k}">{w}</span>' for k, w in enumerate(words))
     html = f'''
   <div class="abs kicker" id="{sid}-k" style="left:0;right:0;top:40px;text-align:center">{p["kicker"]}</div>
-  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:{size}px">{spans}</div>'''
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:{size}px;{"white-space:nowrap" if one_line else ""}">{spans}</div>'''
     tw("from", f"#{sid}-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, a)
     for k in range(len(words)):
         tw("fromTo", f"#{sid}-w{k}", {"y": 46, "opacity": 0, "scale": 0.92}, a + 0.12 + k * 0.09,
@@ -664,15 +665,18 @@ def v_build(sid, p, a, b):
     tot = p.get("total")
     total_html = (f'<div class="btotal" id="{sid}-tot" style="{"" if p.get("show_total") else "opacity:0"}"><span>TOTAL</span><b>{tot}</b></div>' if tot else "")
     html = f"""
-  <div class="card abs" id="{sid}-c" style="left:100px;top:0px;width:840px;height:600px">
+  <div class="card abs" id="{sid}-c" style="left:70px;top:0px;width:790px;height:600px">
     {card_title(p.get("title", "MI PC CALIDAD-PRECIO · NOV 2026"))}
     {out}
     {total_html}
   </div>"""
     if show and min(show) == 0:
         tw("from", f"#{sid}-c", {"rotationY": -60, "z": -200, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
+    ncl, prev = len(CLAVE(sid)), a
     for j, k in enumerate(show):
-        t = max(a + 0.3 + j * 0.3, kw(sid, j) - 0.25)
+        # filas ligadas a palabras clave mientras las haya; el resto, seguidas (sin huecos que tarden en llenarse)
+        t = max(a + 0.3 + j * 0.3, kw(sid, j) - 0.25) if j < ncl else prev + 0.35
+        prev = t
         t = min(t, b - 0.9 - (len(show) - 1 - j) * 0.25)
         tw("fromTo", f"#{sid}-r{k}", {"x": -40, "opacity": 0}, t, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"})
         tw("from", f"#{sid}-r{k} .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, t + 0.25)

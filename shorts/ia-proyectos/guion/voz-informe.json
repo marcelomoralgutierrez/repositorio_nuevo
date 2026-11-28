@@ -1,0 +1,134 @@
+[
+ {
+  "bloque": "b1",
+  "frases": [
+   "s1",
+   "s2"
+  ],
+  "probs": [],
+  "mos": 3.74,
+  "sim": 0.97,
+  "oido": "¿Sabías que hoy puedes tener tu propio asistente de Inteligencia Artificial trabajando para ti las 24 horas? Te enseño cinco proyectos que puedes montar ahora mismo y lo que cuesta."
+ },
+ {
+  "bloque": "b2",
+  "frases": [
+   "s3",
+   "s4"
+  ],
+  "probs": [],
+  "mos": 3.54,
+  "sim": 1.0,
+  "oido": "Proyecto 1, tu propio agente personal, le escribes por Telegram o WhatsApp y te organiza la agenda, te resume correos o te busca información."
+ },
+ {
+  "bloque": "b3",
+  "frases": [
+   "s5",
+   "s6"
+  ],
+  "probs": [],
+  "mos": 3.54,
+  "sim": 0.88,
+  "oido": "Herramientas como Penclo lo hacen posible, es de código abierto y por detrás puedes usar Cloud, ChatGPT o Gemini. Ysi lo conectas con N8n, hace cosas de verdad, manda emails, guarda archivos o publica en redes."
+ },
+ {
+  "bloque": "b4",
+  "frases": [
+   "s7",
+   "s8"
+  ],
+  "probs": [],
+  "mos": 3.6,
+  "sim": 0.95,
+  "oido": "Ycuánto cuesta, el software es gratis, pagas el modelo que uses y si lo quieres siempre encendido, un servidor pequeño. Proyecto 2, un canal hecho con inteligencia artificial, como este."
+ },
+ {
+  "bloque": "b5",
+  "frases": [
+   "s9",
+   "s10"
+  ],
+  "probs": [],
+  "mos": 3.68,
+  "sim": 1.0,
+  "oido": "guión investigado, voz sintética, animaciones hechas con código y un personaje propio. Pero, ojo, YouTube no te desmonetiza por usar inteligencia artificial, sino por subir contenido repetitivo o sin valor."
+ },
+ {
+  "bloque": "b6",
+  "frases": [
+   "s11",
+   "s12"
+  ],
+  "probs": [],
+  "mos": 3.75,
+  "sim": 0.92,
+  "oido": "para monetizar necesitas 1000 suscriptores y 4000 horas o 10 millones de vistas en shorts en 90 días. Yuna voz realista de Eleven Labs cuesta desde 6 dólares al mes, aunque también hay opciones gratis."
+ },
+ {
+  "bloque": "b7",
+  "frases": [
+   "s13",
+   "s14"
+  ],
+  "probs": [],
+  "mos": 3.86,
+  "sim": 0.93,
+  "oido": "Proyecto 3, una casa inteligente, con todo en local y sin nube, con home assistant y olama, un modelo en tu propio ordenador entiende lo que le dices y controla luces, en chufes o la calefacción."
+ },
+ {
+  "bloque": "b8",
+  "frases": [
+   "s15",
+   "s16"
+  ],
+  "probs": [],
+  "mos": 3.81,
+  "sim": 1.0,
+  "oido": "Todo se queda en tu casa, más privacidad y sin cuotas,¿te vale un mini PC o una Raspberry Pi 5, que ahora anda entre 150 y 230 euros?"
+ },
+ {
+  "bloque": "b9",
+  "frases": [
+   "s17",
+   "s18"
+  ],
+  "probs": [],
+  "mos": 3.55,
+  "sim": 0.84,
+  "oido": "Proyecto 4, tu propio chat de inteligencia artificial, privado y gratis. Con olama y open web UI, ejecutas modelos como llama, cuén o yema en tu PC sin conexión."
+ },
+ {
+  "bloque": "b10",
+  "frases": [
+   "s19",
+   "s20"
+  ],
+  "probs": [],
+  "mos": 3.89,
+  "sim": 1.0,
+  "oido": "Eso sí, para que vaya fluido conviene una gráfica con bastante memoria, como la del vídeo anterior, y proyecto 5, ganar dinero ayudando a negocios con inteligencia artificial."
+ },
+ {
+  "bloque": "b11",
+  "frases": [
+   "s21",
+   "s22"
+  ],
+  "probs": [],
+  "mos": 3.58,
+  "sim": 1.0,
+  "oido": "Muchos negocios pequeños pagan por automatizar sus redes, atender clientes con un chatbot o crear contenido, con un solo cliente fijo, ya cubres de sobra lo que cuestan las herramientas."
+ },
+ {
+  "bloque": "b12",
+  "frases": [
+   "s23",
+   "s24"
+  ],
+  "probs": [],
+  "mos": 3.99,
+  "sim": 0.94,
+  "oido": "¿Cuál montarías tú primero? Te leo en comentarios y sígueme en Marsetech para más proyectos como estos."
+ }
+]
