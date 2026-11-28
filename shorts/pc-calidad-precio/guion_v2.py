@@ -44,7 +44,7 @@ s("sorpresa", "Mira: 32 GB de RAM DDR5 costaban unos 100 € en 2025.",
 s("facepalm+", "Hoy, en tiendas españolas, están entre 450 y 650 €. Una locura.",
   "Hoy, en tiendas españolas, están entre cuatrocientos cincuenta y seiscientos cincuenta euros. Una locura.", ["450", "650"], "pricechart",
   item="RAM DDR5 · 32 GB", old="~100 €", oldlbl="2025", new="450–650 €", newlbl="HOY", phase=2)
-s("encoge", "Con las gráficas, igual: la RX 9060 XT de 16 GB salió por unos 400 €…",
+s("encoge", "Con las gráficas, igual: la Radeon 9060 XT de 16 GB salió por unos 400 €…",
   f"Con las gráficas, igual: la {RX}, de dieciséis gigas, salió por unos cuatrocientos euros...", ["gráficas,", "400"], "pricechart",
   item="RX 9060 XT · 16 GB", old="~400 €", oldlbl="LANZAMIENTO", new="≈700 €", newlbl="HOY", phase=1)
 s("sorpresa+", "…y ahora, nueva, anda por los 700.", "y ahora, nueva, anda por los setecientos.", ["700."], "pricechart",
@@ -69,7 +69,7 @@ s("emocionado", "Y cuando bajen los precios, amplías a treinta y dos.", None, [
 s("senala-arriba", "Regla cuatro: en la gráfica, busca dieciséis gigas de memoria.", None, ["Regla", "cuatro:", "dieciséis"], "title",
   text="16 GB DE VRAM", kicker="REGLA 4")
 s("encoge", "Las de ocho se quedan cortas en muchos juegos nuevos.", None, ["ocho", "cortas"], "warning", text="8 GB", sub="se quedan cortos")
-s("explica", "Ahora mismo, la mejor opción es la RX 9060 XT de 16 GB, por unos 700 €.",
+s("explica", "Ahora mismo, la mejor opción es la Radeon 9060 XT de 16 GB, por unos 700 €.",
   f"Ahora mismo, la mejor opción es la {RX}, de dieciséis gigas, por unos setecientos euros.", ["mejor", "700"], "chip",
   name="RX 9060 XT", spec="16 GB GDDR6", tag="MEJOR VALOR", price="≈700 €")
 s("para", "La Nvidia RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
@@ -84,14 +84,14 @@ s("piensa", "Ah, y compara siempre con PCs ya montados: a veces salen más barat
   l="POR PIEZAS", r="PREMONTADO", mid="?")
 s("vamos", "Vale, pues con todo esto, este es el PC que yo me montaría.", "Vale, pues con todo esto, este es el pecé que yo me montaría.",
   ["PC", "montaría."], "title", text="MI PC RECOMENDADO", kicker="CALIDAD-PRECIO")
-s("explica", "Ryzen 5 7500F, placa MSI B650 Gaming Plus WiFi y dieciséis gigas de Kingston FURY a 6000.",
-  f"{CPU}, placa eme ese i, be seiscientos cincuenta gaming plus wifi, y dieciséis gigas de Kingston fiury a seis mil.",
-  ["Ryzen", "MSI", "Kingston"], "build", rows=ROWS, show=[0, 1, 2], total="≈1.700 €")
-s("emocionado", "Gráfica Sapphire Pulse RX 9060 XT de 16 GB y un SSD Kingston NV3 de 1 TB…",
-  f"Gráfica Safáier Puls {RX}, de dieciséis gigas, y un ese ese de Kingston ene uve tres, de un tera...", ["Sapphire", "SSD"], "build",
+s("explica", "De procesador, el Ryzen que te decía. De placa, una MSI B650. Y de RAM, dieciséis gigas de Kingston.",
+  "De procesador, el Ryzen que te decía. De placa, una eme ese i, be seiscientos cincuenta. Y de RAM, dieciséis gigas de Kingston.",
+  ["procesador,", "placa,", "RAM,"], "build", rows=ROWS, show=[0, 1, 2], total="≈1.700 €")
+s("emocionado", "De gráfica, la Sapphire Pulse de 16 GB, y un SSD Kingston de 1 TB.",
+  "De gráfica, la Safáier Puls de dieciséis gigas, y un ese ese de Kingston, de un tera.", ["gráfica,", "SSD"], "build",
   rows=ROWS, show=[3, 4], total="≈1.700 €")
-s("explica", "…fuente Corsair RM650e y caja Montech XR.", "fuente Corsair erre eme seiscientos cincuenta e, y caja Móntek equis erre.",
-  ["Corsair", "Montech"], "build", rows=ROWS, show=[5, 6], total="≈1.700 €")
+s("explica", "Y para terminar, fuente Corsair y caja Montech.", "Y para terminar, fuente Corsair, y caja Móntek.",
+  ["fuente", "caja"], "build", rows=ROWS, show=[5, 6], total="≈1.700 €")
 s("sorpresa+", "Total: unos 1.700 €.", "Total: unos mil setecientos euros.", ["1.700"], "build", rows=ROWS, show=[], total="≈1.700 €",
   reveal_total=True)
 s("vamos", "Con él juegas muy bien en 1080p y con soltura en 1440p.",

@@ -9,6 +9,7 @@ Salida: assets/audio/voz-raw.wav, guion/tiempos-frases.json, guion/voz-informe.j
 Uso: HF_HUB_DISABLE_XET=1 /root/cb-venv/bin/python voz2.py [b3 b7 ...]   (rehace esos bloques)
 """
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -43,15 +44,17 @@ def norm(s):
     s = unicodedata.normalize("NFD", s.lower().replace("1.700", "1700"))
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     out = []
-    for w in re.findall(r"[a-z0-9]+", s):
+    for w in re.findall(r"[a-z]+|[0-9]+", s):  # separa "9060xt" -> "9060", "xt"
         out += NUM.get(w, w).split()
     return out
 
 
 # ---- bloques: 2-3 frases seguidas, sin pasar de ~230 caracteres hablados ----
+# cortes fijos para conservar la agrupación de bloques ya validados (resto: agrupación automática)
+BREAK_BEFORE = {"s1", "s4", "s7", "s9", "s11", "s14", "s16", "s19", "s22", "s23", "s26", "s28", "s29", "s30", "s31"}
 blocks, cur = [], []
 for s in G:
-    if cur and (len(cur) >= 3 or sum(len(x["voz"]) for x in cur) + len(s["voz"]) > 230):
+    if cur and (s["id"] in BREAK_BEFORE or len(cur) >= 3 or sum(len(x["voz"]) for x in cur) + len(s["voz"]) > 230):
         blocks.append(cur)
         cur = []
     cur.append(s)
@@ -148,9 +151,11 @@ model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 report, segs, timing = [], [], []
 for bi, blk in enumerate(blocks):
     bid = f"b{bi + 1}"
-    path = f"guion/voz2/{bid}.wav"
-    meta = f"guion/voz2/{bid}.json"
-    if os.path.exists(path) and os.path.exists(meta) and bid not in REDO:
+    key = hashlib.sha1(" ".join(s["voz"] for s in blk).encode()).hexdigest()[:12]  # caché por contenido
+    path = f"guion/voz2/{key}.wav"
+    meta = f"guion/voz2/{key}.json"
+    redo = bid in REDO or any(s["id"] in REDO for s in blk)
+    if os.path.exists(path) and os.path.exists(meta) and not redo:
         a = ta.load(path)[0][0].numpy()
         info = json.load(open(meta))
     else:

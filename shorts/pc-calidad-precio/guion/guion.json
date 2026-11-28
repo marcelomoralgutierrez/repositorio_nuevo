@@ -137,8 +137,8 @@
  {
   "id": "s9",
   "pose": "encoge",
-  "texto": "Con las gráficas, igual: la RX 9060 XT de 16 GB salió por unos 400 €…",
-  "voz": "Con las gráficas, igual: la erre, equis, nueve mil sesenta, equis, te, de dieciséis gigas, salió por unos cuatrocientos euros...",
+  "texto": "Con las gráficas, igual: la Radeon 9060 XT de 16 GB salió por unos 400 €…",
+  "voz": "Con las gráficas, igual: la Radeon noventa sesenta equis te, de dieciséis gigas, salió por unos cuatrocientos euros...",
   "clave": [
    "gráficas,",
    "400"
@@ -352,8 +352,8 @@
  {
   "id": "s22",
   "pose": "explica",
-  "texto": "Ahora mismo, la mejor opción es la RX 9060 XT de 16 GB, por unos 700 €.",
-  "voz": "Ahora mismo, la mejor opción es la erre, equis, nueve mil sesenta, equis, te, de dieciséis gigas, por unos setecientos euros.",
+  "texto": "Ahora mismo, la mejor opción es la Radeon 9060 XT de 16 GB, por unos 700 €.",
+  "voz": "Ahora mismo, la mejor opción es la Radeon noventa sesenta equis te, de dieciséis gigas, por unos setecientos euros.",
   "clave": [
    "mejor",
    "700"
@@ -467,12 +467,12 @@
  {
   "id": "s28",
   "pose": "explica",
-  "texto": "Ryzen 5 7500F, placa MSI B650 Gaming Plus WiFi y dieciséis gigas de Kingston FURY a 6000.",
-  "voz": "Ryzen cinco, setenta y cinco cero cero efe, placa eme ese i, be seiscientos cincuenta gaming plus wifi, y dieciséis gigas de Kingston fiury a seis mil.",
+  "texto": "De procesador, el Ryzen que te decía. De placa, una MSI B650. Y de RAM, dieciséis gigas de Kingston.",
+  "voz": "De procesador, el Ryzen que te decía. De placa, una eme ese i, be seiscientos cincuenta. Y de RAM, dieciséis gigas de Kingston.",
   "clave": [
-   "Ryzen",
-   "MSI",
-   "Kingston"
+   "procesador,",
+   "placa,",
+   "RAM,"
   ],
   "vis": "build",
   "p": {
@@ -524,10 +524,10 @@
  {
   "id": "s29",
   "pose": "emocionado",
-  "texto": "Gráfica Sapphire Pulse RX 9060 XT de 16 GB y un SSD Kingston NV3 de 1 TB…",
-  "voz": "Gráfica Safáier Puls erre, equis, nueve mil sesenta, equis, te, de dieciséis gigas, y un ese ese de Kingston ene uve tres, de un tera...",
+  "texto": "De gráfica, la Sapphire Pulse de 16 GB, y un SSD Kingston de 1 TB.",
+  "voz": "De gráfica, la Safáier Puls de dieciséis gigas, y un ese ese de Kingston, de un tera.",
   "clave": [
-   "Sapphire",
+   "gráfica,",
    "SSD"
   ],
   "vis": "build",
@@ -579,11 +579,11 @@
  {
   "id": "s30",
   "pose": "explica",
-  "texto": "…fuente Corsair RM650e y caja Montech XR.",
-  "voz": "fuente Corsair erre eme seiscientos cincuenta e, y caja Móntek equis erre.",
+  "texto": "Y para terminar, fuente Corsair y caja Montech.",
+  "voz": "Y para terminar, fuente Corsair, y caja Móntek.",
   "clave": [
-   "Corsair",
-   "Montech"
+   "fuente",
+   "caja"
   ],
   "vis": "build",
   "p": {
