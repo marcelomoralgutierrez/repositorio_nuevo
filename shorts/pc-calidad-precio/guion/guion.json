@@ -510,27 +510,33 @@
    "rows": [
     [
      "CPU",
-     "Ryzen 5 7500F"
+     "Ryzen 5 7500F",
+     "—"
     ],
     [
      "PLACA",
-     "B650"
+     "B650",
+     "—"
     ],
     [
      "RAM",
-     "16 GB DDR5-6000 (2×8)"
+     "16 GB DDR5-6000 (2×8)",
+     "—"
     ],
     [
      "GRÁFICA",
-     "RX 9060 XT 16 GB"
+     "RX 9060 XT 16 GB",
+     "—"
     ],
     [
      "SSD",
-     "1 TB NVMe"
+     "1 TB NVMe",
+     "—"
     ],
     [
      "FUENTE",
-     "650 W 80+ Gold"
+     "650 W 80+ Gold",
+     "—"
     ]
    ],
    "show": [
@@ -555,27 +561,33 @@
    "rows": [
     [
      "CPU",
-     "Ryzen 5 7500F"
+     "Ryzen 5 7500F",
+     "—"
     ],
     [
      "PLACA",
-     "B650"
+     "B650",
+     "—"
     ],
     [
      "RAM",
-     "16 GB DDR5-6000 (2×8)"
+     "16 GB DDR5-6000 (2×8)",
+     "—"
     ],
     [
      "GRÁFICA",
-     "RX 9060 XT 16 GB"
+     "RX 9060 XT 16 GB",
+     "—"
     ],
     [
      "SSD",
-     "1 TB NVMe"
+     "1 TB NVMe",
+     "—"
     ],
     [
      "FUENTE",
-     "650 W 80+ Gold"
+     "650 W 80+ Gold",
+     "—"
     ]
    ],
    "show": [

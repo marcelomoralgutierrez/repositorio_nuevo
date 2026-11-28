@@ -95,10 +95,11 @@ def cart3d(id_, style, label):
 
 def cube(id_, size, text):
     h = size / 2
-    faces = [("0", "0", text), ("90", "0", "</>"), ("180", "0", text), ("-90", "0", "01"), ("0", "90", ""), ("0", "-90", "")]
+    faces = [("0", "0", text, "#39FF88"), ("90", "0", "</>", "#21C26A"), ("180", "0", text, "#2BE07A"),
+             ("-90", "0", "01", "#1A9E57"), ("0", "90", "", "#7DFFB5"), ("0", "-90", "", "#128045")]
     out = []
-    for ry, rx, t in faces:
-        out.append(f'<div class="cface" data-layout-ignore style="width:{size}px;height:{size}px;transform:rotateY({ry}deg) rotateX({rx}deg) translateZ({h}px)">{t}</div>')
+    for ry, rx, t, col in faces:
+        out.append(f'<div class="cface" data-layout-ignore style="width:{size}px;height:{size}px;background:{col};transform:rotateY({ry}deg) rotateX({rx}deg) translateZ({h}px)">{t}</div>')
     return f'<div class="cube" id="{id_}" style="width:{size}px;height:{size}px">{"".join(out)}</div>'
 
 
@@ -240,7 +241,7 @@ for i, (t, name, vol, dur) in enumerate(sorted(SFX)):
                      f'data-volume="{vol}" data-fade-out="0.05" data-track-index="{6 + lane}"></audio>')
 
 MUSIC = ""
-if (ROOT / "assets/audio/musica.wav").exists():  # música de fondo CC0 (ver assets/audio/MUSICA.md)
+if False and (ROOT / "assets/audio/musica.wav").exists():  # música desactivada: la añade el creador en TikTok
     MUSIC = (f'\n  <audio id="musica" class="clip" src="assets/audio/musica.wav" data-start="0" data-duration="{f(END)}" '
              f'data-volume="0.22" data-fade-in="0.8" data-fade-out="2.5" data-track-index="30"></audio>')
 

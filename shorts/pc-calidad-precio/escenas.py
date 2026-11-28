@@ -89,9 +89,9 @@ def v_question(sid, p, a, b):
 def v_versus(sid, p, a, b):
     sub = f'<div class="tag abs" id="{sid}-sub" style="left:340px;top:470px">{p["sub"]}</div>' if p.get("sub") else ""
     html = f'''
-  <div class="card abs vs" id="{sid}-l" style="left:110px;top:90px;width:340px;height:300px"><b style="font-size:{min(54, int(410 / len(p['l'])))}px">{p["l"]}</b></div>
+  <div class="card abs vs" id="{sid}-l" style="left:110px;top:90px;width:340px;height:300px"><b style="font-size:{min(54, int(410 / len(p['l'])))}px">{p["l"]}</b>{f'<span class="vsp">{p["lp"]}</span>' if p.get("lp") else ""}</div>
   <div class="abs vsmid" id="{sid}-m" style="left:470px;top:150px">{p["mid"]}</div>
-  <div class="card abs vs hot" id="{sid}-r" style="left:630px;top:90px;width:340px;height:300px"><b style="font-size:{min(54, int(410 / len(p['r'])))}px">{p["r"]}</b></div>
+  <div class="card abs vs hot" id="{sid}-r" style="left:630px;top:90px;width:340px;height:300px"><b style="font-size:{min(54, int(410 / len(p['r'])))}px">{p["r"]}</b>{f'<span class="vsp">{p["rp"]}</span>' if p.get("rp") else ""}</div>
   {sub}'''
     tw("from", f"#{sid}-l", {"rotationY": -90, "transformOrigin": "0% 50%", "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a + 0.05)
     t_r = min(max(a + 0.3, kw(sid, 1) - 0.35), a + 0.75)
@@ -107,37 +107,36 @@ def v_versus(sid, p, a, b):
 def v_chip(sid, p, a, b):
     html = f'''
   <div class="tag abs" id="{sid}-tag" style="left:110px;top:0px">{p["tag"]}</div>
+  {f'<div class="pricepill abs" id="{sid}-pr" style="left:690px;top:440px">{p["price"]}</div>' if p.get("price") else ""}
   <div class="abs chipwrap" style="left:300px;top:70px;width:480px;height:480px">
     <div class="chip3d" id="{sid}-chip">
       {pins(9, "top")}{pins(9, "bottom")}{pins(9, "left")}{pins(9, "right")}
       <div class="die"><b>{p["name"]}</b><span>{p["spec"]}</span></div>
     </div>
   </div>'''
-    tw("fromTo", f"#{sid}-chip", {"rotationX": 75, "rotationZ": -60, "scale": 0.4, "opacity": 0}, a,
-       {"rotationX": 38, "rotationZ": -18, "scale": 1, "opacity": 1, "duration": 0.9, "ease": "expo.out"})
-    tw("to", f"#{sid}-chip", {"rotationX": 22, "rotationZ": 12, "duration": max(0.5, b - a - 0.9), "ease": "sine.inOut"}, a + 0.9)
+    tw("fromTo", f"#{sid}-chip", {"rotationX": 55, "rotationZ": -12, "scale": 0.6, "opacity": 0}, a,
+       {"rotationX": 16, "rotationZ": -5, "scale": 1, "opacity": 1, "duration": 0.8, "ease": "expo.out"})
+    tw("to", f"#{sid}-chip", {"rotationX": 10, "rotationZ": 5, "duration": max(0.5, b - a - 0.8), "ease": "sine.inOut"}, a + 0.8)
     tw("from", f"#{sid}-tag", {"x": -60, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, a + 0.2)
+    if p.get("price"):
+        tw("from", f"#{sid}-pr", {"scale": 0, "rotation": -12, "duration": 0.5, "ease": "back.out(2.2)"}, min(kw(sid, 1), b - 1.0))
+        sfx("bubble-pop", min(kw(sid, 1), b - 1.0) + 0.2, 0.4)
     tw("fromTo", f"#{sid}-chip .die", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, kw(sid, 1) - 0.1,
        {"boxShadow": "0 0 60px rgba(57,255,136,0.9)", "duration": 0.4, "yoyo": True, "repeat": 1, "ease": "sine.inOut"})
     return html
 
 
 def v_title(sid, p, a, b):
-    lines = p["text"].split(" ")
-    blocks, sels = [], []
-    for li, word in enumerate(lines):
-        h, s_ = letters(f"{sid}-t{li}", word, "ttl")
-        blocks.append(h)
-        sels += s_
-    size = min(96, int(800 / (max(len(w) for w in lines) * 0.66)))
+    words = p["text"].split(" ")
+    size = min(96, int(800 / (max(len(w) for w in words) * 0.66)))
+    spans = "".join(f'<span class="tword" id="{sid}-w{k}">{w}</span>' for k, w in enumerate(words))
     html = f'''
   <div class="abs kicker" id="{sid}-k" style="left:0;right:0;top:40px;text-align:center">{p["kicker"]}</div>
-  <div class="abs titlewrap" style="left:60px;right:60px;top:150px;text-align:center;font-size:{size}px">{"".join(blocks)}</div>
-  <div class="abs scanbar" id="{sid}-bar" style="left:110px;width:860px;top:140px"></div>'''
-    tw("from", f"#{sid}-k", {"y": -30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, a)
-    for i, sel in enumerate(sels):
-        tw("from", sel, {"rotationX": -100, "z": 120, "opacity": 0, "transformOrigin": "50% 100%", "duration": 0.55, "ease": "back.out(1.8)"}, a + 0.15 + i * 0.035)
-    tw("fromTo", f"#{sid}-bar", {"y": 0, "opacity": 0.9}, a + 0.2, {"y": 330, "opacity": 0, "duration": 1.1, "ease": "power2.inOut"})
+  <div class="abs titlewrap ttl" style="left:60px;right:60px;top:150px;text-align:center;font-size:{size}px">{spans}</div>'''
+    tw("from", f"#{sid}-k", {"y": -24, "opacity": 0, "duration": 0.45, "ease": "power3.out"}, a)
+    for k in range(len(words)):
+        tw("fromTo", f"#{sid}-w{k}", {"y": 46, "opacity": 0, "scale": 0.92}, a + 0.12 + k * 0.09,
+           {"y": 0, "opacity": 1, "scale": 1, "duration": 0.55, "ease": "power4.out"})
     return html
 
 
@@ -300,9 +299,10 @@ def v_warning(sid, p, a, b):
   <div class="abs mini2" id="{sid}-sub" style="left:0;right:0;top:450px;text-align:center">{p.get("sub", "")}</div>'''
     tw("fromTo", f"#{sid}-tri", {"rotationY": 180, "scale": 0.3, "opacity": 0}, a, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.8, "ease": "back.out(1.5)"})
     tw("to", f"#{sid}-tri", {"scale": 1.08, "duration": 0.3, "yoyo": True, "repeat": 3, "ease": "sine.inOut"}, a + 0.9)
-    tw("from", f"#{sid}-txt", {"scale": 2, "opacity": 0, "z": 300, "duration": 0.5, "ease": "back.out(1.6)"}, kw(sid, 0) - 0.2)
-    sfx("digital-glitch", kw(sid, 0) - 0.1, 0.35)
-    tw("from", f"#{sid}-sub", {"y": 30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, kw(sid, 0) + 0.2)
+    t_txt = min(kw(sid, 0) - 0.2, a + 0.35)
+    tw("from", f"#{sid}-txt", {"scale": 1.6, "opacity": 0, "duration": 0.5, "ease": "back.out(1.6)"}, t_txt)
+    sfx("digital-glitch", t_txt + 0.1, 0.35)
+    tw("from", f"#{sid}-sub", {"y": 30, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, t_txt + 0.3)
     return html
 
 
@@ -361,7 +361,9 @@ def v_badges(sid, p, a, b):
         if i == 0:
             t = a + 0.15
         t = min(t, b - 1.2 - (n - 1 - i) * 0.2)
-        tw("from", f"#{sid}-b{i}", {ax: 360 * (1 if i % 2 == 0 else -1), "scale": 0.3, "opacity": 0, "duration": 0.8, "ease": "expo.out"}, t)
+        tw("fromTo", f"#{sid}-b{i}", {"rotationY": -85 if i % 2 == 0 else 85, "scale": 0.85, "opacity": 0,
+           "transformOrigin": "0% 50%" if i % 2 == 0 else "100% 50%"}, t,
+           {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.7, "ease": "power4.out"})
         sfx("bubble-pop", t + 0.25, 0.45)
     return html
 
@@ -637,7 +639,8 @@ def v_ram(sid, p, a, b):
     {dimm(f"{sid}-d0", lab, "left:220px;top:60px")}
     {dimm(f"{sid}-d1", lab, "left:220px;top:230px")}
   </div>
-  <div class="tag abs" id="{sid}-t" style="left:0;right:0;margin:auto;width:max-content;top:470px">{tot}</div>"""
+  <div class="tag abs" id="{sid}-t" style="left:0;right:0;margin:auto;width:max-content;top:470px">{tot}</div>
+  {f'<div class="abs mini2" id="{sid}-mdl" style="left:0;right:0;top:12px;text-align:center">{p["model"]}</div>' if p.get("model") else ""}"""
     for k in range(2):
         tw("fromTo", f"#{sid}-d{k}", {"rotationX": 55, "y": -260, "opacity": 0}, a + 0.15 + k * 0.3,
            {"rotationX": 28, "y": 0, "opacity": 1, "duration": 0.7, "ease": "expo.out"})
@@ -651,25 +654,35 @@ def v_ram(sid, p, a, b):
 
 
 def v_build(sid, p, a, b):
-    rows, show = p["rows"], p["show"]
+    rows, show = p["rows"], p.get("show", [])
+    last = max(show) if show else len(rows) - 1
     out = ""
-    for k, (lbl, val) in enumerate(rows):
-        hidden = k > max(show)
+    for k, (lbl, val, price) in enumerate(rows):
+        hidden = k > last
         out += (f'<div class="brow" id="{sid}-r{k}" style="{"opacity:0" if hidden else ""}"><span class="blbl">{lbl}</span><b>{val}</b>'
-                f'<i class="bcheck">✓</i></div>')
+                f'<span class="bprice">{price}</span></div>')
+    tot = p.get("total")
+    total_html = (f'<div class="btotal" id="{sid}-tot" style="{"" if p.get("show_total") else "opacity:0"}"><span>TOTAL</span><b>{tot}</b></div>' if tot else "")
     html = f"""
-  <div class="card abs" id="{sid}-c" style="left:130px;top:10px;width:780px;height:560px">
-    {card_title("MI PC CALIDAD-PRECIO")}
+  <div class="card abs" id="{sid}-c" style="left:100px;top:0px;width:840px;height:600px">
+    {card_title("MI PC CALIDAD-PRECIO · NOV 2026")}
     {out}
+    {total_html}
   </div>"""
-    if min(show) == 0:
-        tw("from", f"#{sid}-c", {"rotationY": -70, "z": -200, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
+    if show and min(show) == 0:
+        tw("from", f"#{sid}-c", {"rotationY": -60, "z": -200, "opacity": 0, "duration": 0.7, "ease": "expo.out"}, a)
     for j, k in enumerate(show):
         t = max(a + 0.3 + j * 0.3, kw(sid, j) - 0.25)
-        tw("fromTo", f"#{sid}-r{k}", {"rotationX": -90, "opacity": 0, "transformOrigin": "50% 0%"}, t,
-           {"rotationX": 0, "opacity": 1, "duration": 0.5, "ease": "back.out(1.6)"})
-        tw("from", f"#{sid}-r{k} .bcheck", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, t + 0.3)
-        sfx("switch-click", t + 0.3, 0.35)
+        t = min(t, b - 0.9 - (len(show) - 1 - j) * 0.25)
+        tw("fromTo", f"#{sid}-r{k}", {"x": -40, "opacity": 0}, t, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"})
+        tw("from", f"#{sid}-r{k} .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, t + 0.25)
+        sfx("switch-click", t + 0.25, 0.35)
+    if tot and p.get("reveal_total"):
+        tt = min(kw(sid, 0), b - 1.2)
+        tw("fromTo", f"#{sid}-tot", {"opacity": 0, "scale": 0.8}, tt, {"opacity": 1, "scale": 1, "duration": 0.5, "ease": "back.out(1.8)"})
+        tw("fromTo", f"#{sid}-tot", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, tt + 0.5,
+           {"boxShadow": "0 0 50px rgba(57,255,136,0.9)", "duration": 0.45, "yoyo": True, "repeat": 3})
+        sfx("impact-hit", tt + 0.1, 0.3)
     return html
 
 
@@ -696,7 +709,7 @@ def v_history(sid, p, a, b):
 def v_endcard(sid, p, a, b):
     html = f"""
   <div class="abs ringav" id="{sid}-ring" style="left:420px;top:0px;width:240px;height:240px"><div class="center">{ICON_PLAY.format(s=110)}</div></div>
-  <div class="abs" style="left:0;right:0;top:268px;text-align:center"><b class="endtxt" id="{sid}-t">MÁS GUÍAS DE PC</b></div>
+  <div class="abs" style="left:0;right:0;top:262px;text-align:center"><b class="endtxt" id="{sid}-t">{p.get("canal", "MÁS GUÍAS DE PC")}</b></div>
   <div class="abs followbtn" id="{sid}-btn" style="left:0;right:0;margin:auto;width:max-content;top:410px">SEGUIR</div>
   <svg class="abs" id="{sid}-cur" viewBox="0 0 40 60" style="left:640px;top:470px;width:60px;height:90px"><path d="M4 4 L4 48 L16 36 L24 56 L32 52 L24 33 L40 33 Z" fill="#EAFFF4" stroke="#03100A" stroke-width="3"/></svg>"""
     tw("fromTo", f"#{sid}-ring", {"rotationY": -180, "scale": 0.3, "opacity": 0}, a, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.9, "ease": "expo.out"})
@@ -711,6 +724,15 @@ def v_endcard(sid, p, a, b):
     return html
 
 CSS = '''
+  .vs {{ flex-direction:column; gap:14px; }}
+  .vsp {{ font-size:44px; font-weight:800; color:var(--neon); }}
+  .vs.hot .vsp {{ color:var(--hot); }}
+  .pricepill {{ background:#EAFFF4; color:#03100A; font-size:46px; font-weight:800; padding:10px 28px; border-radius:999px; box-shadow:0 0 30px rgba(57,255,136,0.6); }}
+  .bprice {{ font-size:36px; font-weight:800; color:var(--neon); white-space:nowrap; }}
+  .btotal {{ position:absolute; left:34px; right:34px; bottom:22px; height:84px; border-radius:16px; background:var(--neon); color:#03100A; display:flex; align-items:center; justify-content:space-between; padding:0 30px; }}
+  .btotal span {{ font:800 32px "JetBrains Mono"; letter-spacing:0.1em; }}
+  .btotal b {{ font-size:50px; font-weight:800; }}
+
   .tower3d {{ position:absolute; transform-style:preserve-3d; }}
   .tower3d .tface {{ position:absolute; border:3px solid var(--neon); }}
   .tower3d .front {{ inset:0; background:#0B2A1D; border-radius:16px; transform:translateZ(60px); box-shadow:0 0 30px rgba(57,255,136,0.35); }}
@@ -745,9 +767,9 @@ CSS = '''
   .dimm .chips i {{ width:40px; height:60px; border-radius:4px; background:#030B07; border:2px solid rgba(57,255,136,0.5); }}
   .dimm .dl {{ position:absolute; right:26px; top:30px; font-size:52px; font-weight:800; color:var(--neon); }}
   .dimm .pins2 {{ position:absolute; left:10px; right:10px; bottom:6px; height:14px; background:repeating-linear-gradient(90deg, #E6C35C 0 8px, transparent 8px 13px); }}
-  .brow {{ display:flex; align-items:center; gap:24px; height:74px; margin:0 34px; border-bottom:2px solid rgba(57,255,136,0.18); }}
-  .blbl {{ width:170px; font:700 28px "JetBrains Mono"; color:var(--neon); flex:none; }}
-  .brow b {{ flex:1; font-size:38px; font-weight:800; }}
+  .brow {{ display:flex; align-items:center; gap:18px; height:62px; margin:0 34px; border-bottom:2px solid rgba(57,255,136,0.18); }}
+  .blbl {{ width:140px; font:700 26px "JetBrains Mono"; color:var(--neon); flex:none; }}
+  .brow b {{ flex:1; font-size:32px; font-weight:800; }}
   .bcheck {{ font-style:normal; width:46px; height:46px; border-radius:50%; background:var(--neon); color:#03100A; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; }}
   .dealtag {{ background:var(--hot); color:#fff; font-size:46px; font-weight:800; padding:10px 26px; border-radius:14px; box-shadow:0 0 30px rgba(255,59,107,0.6); }}
   .dealtag s {{ font-size:30px; opacity:0.85; margin-left:10px; }}
@@ -760,7 +782,8 @@ CSS = '''
   .vs.hot b {{ color:var(--hot); }}
   .vsmid {{ width:140px; text-align:center; font-size:150px; font-weight:800; color:var(--neon); text-shadow:0 0 30px rgba(57,255,136,0.7); line-height:1; }}
   .qmark {{ width:300px; text-align:center; font-size:340px; font-weight:800; line-height:1; color:var(--neon); text-shadow:0 0 50px rgba(57,255,136,0.8); }}
-  .titlewrap .ttl {{ display:inline-block; margin:0 0.18em; font-size:inherit; }}
+  .titlewrap.ttl {{ font-size:inherit; }}
+  .tword {{ display:inline-block; margin:0 0.16em; }}
   .ttl {{ font-size:96px; font-weight:800; line-height:1.05; letter-spacing:0.01em; color:var(--ink); text-shadow:0 0 26px rgba(57,255,136,0.5); perspective:800px; }}
   .ttl.huge {{ font-size:110px; color:var(--neon); }}
   .lt {{ display:inline-block; }}
@@ -769,8 +792,8 @@ CSS = '''
   .chipwrap {{ perspective:1000px; }}
   .chip3d {{ position:absolute; inset:60px; transform-style:preserve-3d; }}
   .chip3d .die {{ position:absolute; inset:0; background:#0B2A1D; border:4px solid var(--neon); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; box-shadow:0 0 30px rgba(57,255,136,0.4); }}
-  .chip3d .die b {{ font-size:46px; font-weight:800; color:var(--ink); text-align:center; line-height:1.1; padding:0 16px; }}
-  .chip3d .die span {{ font:600 30px "JetBrains Mono"; color:var(--neon); }}
+  .chip3d .die b {{ font-size:52px; font-weight:800; color:var(--ink); text-align:center; line-height:1.1; padding:0 16px; }}
+  .chip3d .die span {{ font:600 32px "JetBrains Mono"; color:var(--neon); }}
   .pins {{ position:absolute; display:flex; justify-content:space-around; }}
   .pins i {{ background:var(--neon); border-radius:3px; }}
   .pins.top, .pins.bottom {{ left:20px; right:20px; height:34px; }}
