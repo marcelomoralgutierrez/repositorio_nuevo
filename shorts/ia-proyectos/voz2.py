@@ -37,7 +37,9 @@ os.makedirs("guion/voz2", exist_ok=True)
 
 NUM = {"2026": "dos mil veintiseis", "2025": "dos mil veinticinco", "32": "treinta y dos", "100": "cien", "450": "cuatrocientos cincuenta",
        "650": "seiscientos cincuenta", "400": "cuatrocientos", "700": "setecientos", "800": "ochocientos", "16": "dieciseis",
-       "130": "ciento treinta", "6000": "seis mil", "1700": "mil setecientos", "1": "uno", "5": "cinco", "8": "ocho", "40": "cuarenta"}
+       "130": "ciento treinta", "6000": "seis mil", "1700": "mil setecientos", "1": "uno", "5": "cinco", "8": "ocho", "40": "cuarenta", "2": "dos", "3": "tres", "4": "cuatro", "6": "seis",
+       "10": "diez", "24": "veinticuatro", "90": "noventa", "1000": "mil", "4000": "cuatro mil", "150": "ciento cincuenta",
+       "230": "doscientos treinta", "22": "veintidos", "29": "veintinueve"}
 
 
 def norm(s):

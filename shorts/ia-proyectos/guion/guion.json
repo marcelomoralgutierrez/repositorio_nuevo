@@ -2,11 +2,11 @@
  {
   "id": "s1",
   "pose": "sorpresa+",
-  "texto": "¿Sabías que hoy puedes tener tu propio asistente de IA trabajando para ti las veinticuatro horas?",
-  "voz": "¿Sabías que hoy puedes tener tu propio asistente de IA trabajando para ti las veinticuatro horas?",
+  "texto": "¿Sabías que hoy puedes tener tu propio asistente de inteligencia artificial trabajando para ti las veinticuatro horas?",
+  "voz": "¿Sabías que hoy puedes tener tu propio asistente de inteligencia artificial trabajando para ti las veinticuatro horas?",
   "clave": [
    "asistente",
-   "IA",
+   "inteligencia",
    "veinticuatro",
    "horas?"
   ],
@@ -36,8 +36,8 @@
  {
   "id": "s2",
   "pose": "explica",
-  "texto": "Te enseño cinco proyectos que puedes montar con IA ahora mismo, y lo que cuestan.",
-  "voz": "Te enseño cinco proyectos que puedes montar con IA ahora mismo, y lo que cuestan.",
+  "texto": "Te enseño cinco proyectos que puedes montar ahora mismo, y lo que cuestan.",
+  "voz": "Te enseño cinco proyectos que puedes montar ahora mismo, y lo que cuestan.",
   "clave": [
    "cinco",
    "proyectos",
@@ -103,7 +103,7 @@
   "id": "s5",
   "pose": "piensa",
   "texto": "Herramientas como OpenClaw lo hacen posible: es de código abierto, y por detrás puedes usar Claude, GPT o Gemini.",
-  "voz": "Herramientas como Open Clo lo hacen posible: es de código abierto, y por detrás puedes usar Clod, ge pe te, o Yémini.",
+  "voz": "Herramientas como Open Clo lo hacen posible: es de código abierto, y por detrás puedes usar Clod, Chat ge pe te, o Yémini.",
   "clave": [
    "OpenClaw",
    "código",
@@ -160,8 +160,8 @@
  {
   "id": "s7",
   "pose": "explica",
-  "texto": "¿Y cuánto cuesta? El software es gratis: pagas el modelo de IA y, si lo quieres siempre encendido, un servidor pequeño.",
-  "voz": "¿Y cuánto cuesta? El software es gratis: pagas el modelo de IA, y si lo quieres siempre encendido, un servidor pequeño.",
+  "texto": "¿Y cuánto cuesta? El software es gratis: pagas el modelo que uses y, si lo quieres siempre encendido, un servidor pequeño.",
+  "voz": "¿Y cuánto cuesta? El software es gratis: pagas el modelo que uses, y si lo quieres siempre encendido, un servidor pequeño.",
   "clave": [
    "gratis:",
    "modelo",
@@ -209,8 +209,8 @@
  {
   "id": "s8",
   "pose": "senala-arriba",
-  "texto": "Proyecto dos: un canal automatizado con IA, como este.",
-  "voz": "Proyecto dos: un canal automatizado con IA, como este.",
+  "texto": "Proyecto dos: un canal hecho con inteligencia artificial, como este.",
+  "voz": "Proyecto dos: un canal hecho con inteligencia artificial, como este.",
   "clave": [
    "Proyecto",
    "dos:",
@@ -225,8 +225,8 @@
  {
   "id": "s9",
   "pose": "emocionado",
-  "texto": "Guion investigado, voz con IA, animaciones hechas con código y un personaje propio.",
-  "voz": "Guion investigado, voz con IA, animaciones hechas con código y un personaje propio.",
+  "texto": "Guion investigado, voz sintética, animaciones hechas con código y un personaje propio.",
+  "voz": "Guion investigado, voz sintética, animaciones hechas con código y un personaje propio.",
   "clave": [
    "Guion",
    "voz",
@@ -251,8 +251,8 @@
  {
   "id": "s10",
   "pose": "para",
-  "texto": "Pero ojo: YouTube no te desmonetiza por usar IA, sino por subir contenido repetitivo o sin valor.",
-  "voz": "Pero ojo: Yutub no te desmonetiza por usar IA, sino por subir contenido repetitivo, o sin valor.",
+  "texto": "Pero ojo: YouTube no te desmonetiza por usar inteligencia artificial, sino por subir contenido repetitivo o sin valor.",
+  "voz": "Pero ojo: Yutub no te desmonetiza por usar inteligencia artificial, sino por subir contenido repetitivo, o sin valor.",
   "clave": [
    "repetitivo",
    "valor."
@@ -299,8 +299,8 @@
  {
   "id": "s12",
   "pose": "explica",
-  "texto": "Y la voz con IA de ElevenLabs cuesta desde seis dólares al mes, aunque también hay opciones gratis.",
-  "voz": "Y la voz con IA de Ílevenlabs cuesta desde seis dólares al mes, aunque también hay opciones gratis.",
+  "texto": "Y una voz realista de ElevenLabs cuesta desde seis dólares al mes, aunque también hay opciones gratis.",
+  "voz": "Y una voz realista de Ílevenlabs cuesta desde seis dólares al mes, aunque también hay opciones gratis.",
   "clave": [
    "ElevenLabs",
    "seis",
@@ -342,8 +342,8 @@
  {
   "id": "s13",
   "pose": "senala-arriba",
-  "texto": "Proyecto tres: una casa inteligente con IA local, sin nube.",
-  "voz": "Proyecto tres: una casa inteligente con IA local, sin nube.",
+  "texto": "Proyecto tres: una casa inteligente, con todo en local y sin nube.",
+  "voz": "Proyecto tres: una casa inteligente, con todo en local y sin nube.",
   "clave": [
    "Proyecto",
    "tres:",
@@ -358,8 +358,8 @@
  {
   "id": "s14",
   "pose": "explica",
-  "texto": "Con Home Assistant y Ollama, una IA en tu propio ordenador entiende lo que le dices y controla luces, enchufes o la calefacción.",
-  "voz": "Con Jom Asístant y Olama, una IA en tu propio ordenador entiende lo que le dices, y controla luces, enchufes, o la calefacción.",
+  "texto": "Con Home Assistant y Ollama, un modelo en tu propio ordenador entiende lo que le dices y controla luces, enchufes o la calefacción.",
+  "voz": "Con Jom Asístant y Olama, un modelo en tu propio ordenador entiende lo que le dices, y controla luces, enchufes, o la calefacción.",
   "clave": [
    "Home",
    "Ollama,",
@@ -432,8 +432,8 @@
  {
   "id": "s17",
   "pose": "senala-arriba",
-  "texto": "Proyecto cuatro: tu propio chat de IA, privado y gratis.",
-  "voz": "Proyecto cuatro: tu propio chat de IA, privado y gratis.",
+  "texto": "Proyecto cuatro: tu propio chat de inteligencia artificial, privado y gratis.",
+  "voz": "Proyecto cuatro: tu propio chat de inteligencia artificial, privado y gratis.",
   "clave": [
    "Proyecto",
    "cuatro:",
@@ -498,8 +498,8 @@
  {
   "id": "s20",
   "pose": "senala-arriba",
-  "texto": "Y proyecto cinco: ganar dinero ayudando a negocios con IA.",
-  "voz": "Y proyecto cinco: ganar dinero ayudando a negocios con IA.",
+  "texto": "Y proyecto cinco: ganar dinero ayudando a negocios con inteligencia artificial.",
+  "voz": "Y proyecto cinco: ganar dinero ayudando a negocios con inteligencia artificial.",
   "clave": [
    "proyecto",
    "cinco:",
