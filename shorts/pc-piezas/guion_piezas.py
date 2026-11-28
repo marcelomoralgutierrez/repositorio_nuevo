@@ -87,7 +87,7 @@ s("explica", "El jefe da las órdenes, y la gráfica lo dibuja en tu pantalla.",
 s("encoge", "Y si una pieza se queda corta, frena a todas las demás: es el famoso cuello de botella.", None,
   ["corta,", "frena", "cuello", "botella."], "warning", text="CUELLO DE BOTELLA", sub="la pieza más lenta frena al resto")
 s("emocionado", "Con todas estas piezas, el equipo completo sale por unos 1.735 €.", "Con todas estas piezas, el equipo completo sale por unos mil setecientos treinta y cinco euros.",
-  ["piezas,", "completo", "1.735"], "build", rows=ROWS, show=[0, 1, 2, 3, 4, 5, 6, 7], total="≈1.735 €", reveal_total=True,
+  ["piezas,", "completo", "1.735"], "build", rows=ROWS, show=[0, 1, 2, 3, 4, 5, 6, 7], total="≈1.735 €", reveal_total=True, fast=True,
   title="EL PC DE ESTE VÍDEO · NOV 2026")
 s("saluda", "¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios.", None, ["pieza", "comentarios."], "comments",
   placeholder="Explícame…", wishes=["La gráfica", "El procesador", "La placa base"])

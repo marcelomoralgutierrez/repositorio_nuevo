@@ -524,8 +524,9 @@ def v_comments(sid, p, a, b):
     tw("fromTo", f"#{sid}-type", {"clipPath": "inset(0 100% 0 0)"}, a + 0.4, {"clipPath": "inset(0 0% 0 0)", "duration": 1.0, "ease": "none"})
     tw("to", f"#{sid}-caret", {"opacity": 0, "duration": 0.4, "yoyo": True, "repeat": 5, "ease": "steps(1)"}, a + 1.5)
     for i in range(3):
-        tw("from", f"#{sid}-w{i}", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, kw(sid, 1) - 0.2 + i * 0.32)
-        sfx("bubble-pop", kw(sid, 1) + 0.05 + i * 0.32, 0.35)
+        tw0 = min(kw(sid, 1) - 0.2, a + 1.6)
+        tw("from", f"#{sid}-w{i}", {"rotationX": -90, "transformOrigin": "50% 0%", "opacity": 0, "duration": 0.55, "ease": "expo.out"}, tw0 + i * 0.32)
+        sfx("bubble-pop", tw0 + 0.25 + i * 0.32, 0.35)
     return html
 
 
@@ -667,7 +668,7 @@ def v_build(sid, p, a, b):
     tot = p.get("total")
     total_html = (f'<div class="btotal" id="{sid}-tot" style="{"" if p.get("show_total") else "opacity:0"}"><span>TOTAL</span><b>{tot}</b></div>' if tot else "")
     html = f"""
-  <div class="card abs" id="{sid}-c" style="left:70px;top:0px;width:790px;height:600px">
+  <div class="card abs{" dense" if len(rows) > 7 else ""}" id="{sid}-c" style="left:70px;top:0px;width:790px;height:600px">
     {card_title(p.get("title", "MI PC CALIDAD-PRECIO · NOV 2026"))}
     {out}
     {total_html}
@@ -678,6 +679,8 @@ def v_build(sid, p, a, b):
     for j, k in enumerate(show):
         # filas ligadas a palabras clave mientras las haya; el resto, seguidas (sin huecos que tarden en llenarse)
         t = max(a + 0.3 + j * 0.3, kw(sid, j) - 0.25) if j < ncl else prev + 0.35
+        if p.get("fast"):  # lista larga: filas seguidas desde el principio
+            t = a + 0.35 + j * 0.2
         t = min(t, a + 0.45 + j * 0.4)  # la tarjeta nunca se queda vacía: primera fila casi al entrar
         prev = t
         t = min(t, b - 0.9 - (len(show) - 1 - j) * 0.25)
@@ -685,7 +688,7 @@ def v_build(sid, p, a, b):
         tw("from", f"#{sid}-r{k} .bprice", {"scale": 0, "duration": 0.35, "ease": "back.out(2.5)"}, t + 0.25)
         sfx("switch-click", t + 0.25, 0.35)
     if tot and p.get("reveal_total"):
-        tt = min(kw(sid, 0), b - 1.2)
+        tt = min(max(kw(sid, 2) - 0.2, a + 0.55 + len(show) * 0.2), b - 1.0) if p.get("fast") else min(kw(sid, 0), b - 1.2)
         tw("fromTo", f"#{sid}-tot", {"opacity": 0, "scale": 0.8}, tt, {"opacity": 1, "scale": 1, "duration": 0.5, "ease": "back.out(1.8)"})
         tw("fromTo", f"#{sid}-tot", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, tt + 0.5,
            {"boxShadow": "0 0 50px rgba(57,255,136,0.9)", "duration": 0.45, "yoyo": True, "repeat": 3})
@@ -978,7 +981,7 @@ def v_part(sid, p, a, b):
     tw("fromTo", f"#{sid}-svg > *", {"strokeDashoffset": 1}, a + 0.15, {"strokeDashoffset": 0, "duration": 0.9, "stagger": 0.02, "ease": "power2.out"})
     for i, el in enumerate(["br", "nm", "sp"]):
         tw("from", f"#{sid}-{el}", {"x": 50, "opacity": 0, "duration": 0.5, "ease": "expo.out"}, a + 0.3 + i * 0.12)
-    tp = min(max(a + 0.8, kw(sid, len(CLAVE(sid)) - 1) - 0.2), b - 0.9)
+    tp = min(max(a + 0.8, kw(sid, len(CLAVE(sid)) - 1) - 0.2), a + 1.1, b - 1.2)  # el precio, siempre a la vista pronto
     tw("fromTo", f"#{sid}-pr", {"scale": 0, "rotation": -10}, tp, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"})
     sfx("bubble-pop", tp + 0.15, 0.4)
     for fan in ("fan", "fan2"):
@@ -1006,4 +1009,11 @@ CSS += '''
   .pcorner {{ position:absolute; width:46px; height:46px; border:4px solid var(--hot); }}
   .pcorner.tl {{ left:-12px; top:-12px; border-right:none; border-bottom:none; }}
   .pcorner.br {{ right:-12px; bottom:-12px; border-left:none; border-top:none; }}
+'''
+
+CSS += '''
+  .dense .brow {{ height:46px; }}
+  .dense .brow b {{ font-size:28px; }}
+  .dense .blbl {{ font-size:23px; width:150px; }}
+  .dense .bprice {{ font-size:32px; }}
 '''
