@@ -37,8 +37,8 @@ s("emocionado", "Un Ryzen 5 7500F cuesta unos 130 €. Tiene seis núcleos: como
 # --- refrigeración (va con el procesador)
 s("encoge", "Y como el jefe trabaja tanto, se calienta: por eso lleva encima un extractor, el disipador.", None,
   ["calienta:", "extractor,", "disipador."], "board", part="cool", label="DISIPADOR = EXTRACTOR")
-s("explica", "Uno bueno, como este Thermalright, ronda los 40 €.", "Uno bueno, como este Térmalrait, ronda los cuarenta euros.",
-  ["Thermalright,", "40"], "part", kind="cooler", name="Peerless Assassin 120 SE", brand="THERMALRIGHT", spec="2 ventiladores · 6 heatpipes",
+s("explica", "Uno bueno, de torre, ronda los 40 €.", "Uno bueno, de torre, ronda los cuarenta euros.",
+  ["bueno,", "40"], "part", kind="cooler", name="Peerless Assassin 120 SE", brand="THERMALRIGHT", spec="2 ventiladores · 6 heatpipes",
   price="≈40 €")
 # --- RAM
 s("senala-lado", "La memoria RAM es la encimera: donde se pone lo que estás usando ahora mismo.", None, ["RAM", "encimera:", "ahora"],
@@ -86,8 +86,8 @@ s("explica", "El jefe da las órdenes, y la gráfica lo dibuja en tu pantalla.",
   steps=["CPU", "GPU", "PANTALLA"], kicker="…Y LLEGA A TU PANTALLA", at=[1, 6, 10])
 s("encoge", "Y si una pieza se queda corta, frena a todas las demás: es el famoso cuello de botella.", None,
   ["corta,", "frena", "cuello", "botella."], "warning", text="CUELLO DE BOTELLA", sub="la pieza más lenta frena al resto")
-s("emocionado", "Con todas estas piezas, el PC entero sale por unos 1.735 €.", "Con todas estas piezas, el pecé entero sale por unos mil setecientos treinta y cinco euros.",
-  ["PC", "entero", "1.735"], "build", rows=ROWS, show=[0, 1, 2, 3, 4, 5, 6, 7], total="≈1.735 €", reveal_total=True,
+s("emocionado", "Con todas estas piezas, el equipo completo sale por unos 1.735 €.", "Con todas estas piezas, el equipo completo sale por unos mil setecientos treinta y cinco euros.",
+  ["piezas,", "completo", "1.735"], "build", rows=ROWS, show=[0, 1, 2, 3, 4, 5, 6, 7], total="≈1.735 €", reveal_total=True,
   title="EL PC DE ESTE VÍDEO · NOV 2026")
 s("saluda", "¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios.", None, ["pieza", "comentarios."], "comments",
   placeholder="Explícame…", wishes=["La gráfica", "El procesador", "La placa base"])

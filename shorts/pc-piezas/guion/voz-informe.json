@@ -1,0 +1,142 @@
+[
+ {
+  "bloque": "b1",
+  "frases": [
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "probs": [],
+  "mos": 3.55,
+  "sim": 0.94,
+  "oido": "Sabes qué pasa dentro de tu PC cuando abres un juego? Hoy te explico qué hace cada pieza con modelos reales y lo que cuestan. Ypara que se encienda fácil, imagina que tu PC es la cocina de un restaurante."
+ },
+ {
+  "bloque": "b2",
+  "frases": [
+   "s4",
+   "s5"
+  ],
+  "probs": [],
+  "mos": 3.68,
+  "sim": 0.96,
+  "oido": "Primero, el procesador es el jefe de cocina. Le cada orden y decide qué hay que hacer, miles de millones de veces por segundo."
+ },
+ {
+  "bloque": "b3",
+  "frases": [
+   "s6",
+   "s7"
+  ],
+  "probs": [
+   "naturalidad 3.42"
+  ],
+  "mos": 3.42,
+  "sim": 0.93,
+  "oido": "Un Ryzen 5 75 00F por unos 130€ tiene 6 núcleos, 6 cocineros trabajando a la vez y como el jefe trabaja tanto se calienta, por eso lleva encima un extractor, el disipador."
+ },
+ {
+  "bloque": "b4",
+  "frases": [
+   "s8",
+   "s9",
+   "s10"
+  ],
+  "probs": [],
+  "mos": 3.71,
+  "sim": 0.91,
+  "oido": "Uno bueno, como este termogrive, ronda los 40 euros. La memoria RAM es la enzimera, donde se pone lo que estás usando ahora mismo. Cuanta más enzimera, más cosas a la vez. Para jugar, 16 gigas van bien."
+ },
+ {
+  "bloque": "b5",
+  "frases": [
+   "s11",
+   "s12",
+   "s13"
+  ],
+  "probs": [],
+  "mos": 3.97,
+  "sim": 0.92,
+  "oido": "Pero, ojo, cuando apagas el PC, la encimera se vacía. Por eso existe el almacenamiento, la despensa. Ahí se guarda todo, aunque apagues. Un SS de Kingston, de 1 tera, cuesta unos 145 euros."
+ },
+ {
+  "bloque": "b6",
+  "frases": [
+   "s14",
+   "s15",
+   "s16"
+  ],
+  "probs": [],
+  "mos": 3.52,
+  "sim": 0.96,
+  "oido": "y es muchísimo más rápido que un disco duro de los de antes. La tarjeta gráfica es el chef que en plata dibuja cada imagen que ves en un juego a 60 fotogramas por segundo. Dibuja 60 imágenes cada segundo."
+ },
+ {
+  "bloque": "b7",
+  "frases": [
+   "s17",
+   "s18"
+  ],
+  "probs": [],
+  "mos": 3.64,
+  "sim": 1.0,
+  "oido": "Una Radeón 9060 XT de 16 GB anda ahora por los 700 €, todo esto va conectado a la placa base, los pasillos de la cocina."
+ },
+ {
+  "bloque": "b8",
+  "frases": [
+   "s19",
+   "s20"
+  ],
+  "probs": [
+   "palabra larga 1.83s"
+  ],
+  "mos": 3.68,
+  "sim": 0.94,
+  "oido": "Por ella viajan los datos entre las piezas. Una MSIE B650 cuesta unos 160 euros. La fuente de alimentación es la electricidad que reparte la energía a cada pieza."
+ },
+ {
+  "bloque": "b9",
+  "frases": [
+   "s21",
+   "s22"
+  ],
+  "probs": [],
+  "mos": 3.6,
+  "sim": 0.8,
+  "oido": "Yaquí no ahora es una buena como esta Corsair de 650 vatios ronda los 85 euros y la caja es el local, lo protege todo y mueve el aire, una monte que quise herre, unos 75 euros."
+ },
+ {
+  "bloque": "b10",
+  "frases": [
+   "s23",
+   "s24",
+   "s25"
+  ],
+  "probs": [],
+  "mos": 3.5,
+  "sim": 0.95,
+  "oido": "Ahora, todo junto, abres un juego y sale de la despensa la encimera. El jefe da las órdenes y la gráfica lo dibuja en tu pantalla. Ysi una pieza se queda corta, frena a todas las demás, es el famoso cuello de botella."
+ },
+ {
+  "bloque": "b11",
+  "frases": [
+   "s26",
+   "s27"
+  ],
+  "probs": [],
+  "mos": 3.66,
+  "sim": 0.93,
+  "oido": "Con todas estas piezas, el Pescéntero sale por unos 1.735 euros.¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios."
+ },
+ {
+  "bloque": "b12",
+  "frases": [
+   "s28"
+  ],
+  "probs": [],
+  "mos": 4.16,
+  "sim": 0.9,
+  "oido": "y sígueme en Marsetech para entender la tecnología sin complicaciones."
+ }
+]

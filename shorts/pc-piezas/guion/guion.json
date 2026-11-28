@@ -89,10 +89,10 @@
  {
   "id": "s6",
   "pose": "emocionado",
-  "texto": "Un Ryzen 5 7500F, por unos 130 €, tiene seis núcleos: seis cocineros trabajando a la vez.",
-  "voz": "Un Ryzen cinco, setenta y cinco cero cero efe, por unos ciento treinta euros, tiene seis núcleos: seis cocineros trabajando a la vez.",
+  "texto": "Un Ryzen 5 7500F cuesta unos 130 €. Tiene seis núcleos: como seis cocineros a la vez.",
+  "voz": "Un Ryzen cinco, setenta y cinco cero cero efe, cuesta unos ciento treinta euros. Tiene seis núcleos: como seis cocineros a la vez.",
   "clave": [
-   "7500F,",
+   "7500F",
    "130",
    "seis",
    "núcleos:"
@@ -124,10 +124,10 @@
  {
   "id": "s8",
   "pose": "explica",
-  "texto": "Uno bueno, como este Thermalright, ronda los 40 €.",
-  "voz": "Uno bueno, como este Térmalrait, ronda los cuarenta euros.",
+  "texto": "Uno bueno, de torre, ronda los 40 €.",
+  "voz": "Uno bueno, de torre, ronda los cuarenta euros.",
   "clave": [
-   "Thermalright,",
+   "bueno,",
    "40"
   ],
   "vis": "part",
@@ -360,10 +360,10 @@
  {
   "id": "s21",
   "pose": "para",
-  "texto": "Y aquí no ahorres: una buena, como esta Corsair de 650 W, ronda los 85 €.",
-  "voz": "Y aquí no ahorres: una buena, como esta Corsair de seiscientos cincuenta vatios, ronda los ochenta y cinco euros.",
+  "texto": "Y aquí, mejor no ahorrar: una buena, como esta Corsair de 650 W, ronda los 85 €.",
+  "voz": "Y aquí, mejor no ahorrar: una buena, como esta Corsair de seiscientos cincuenta vatios, ronda los ochenta y cinco euros.",
   "clave": [
-   "ahorres:",
+   "ahorrar:",
    "Corsair",
    "85"
   ],
@@ -379,8 +379,8 @@
  {
   "id": "s22",
   "pose": "explica",
-  "texto": "Y la caja es el local: lo protege todo y mueve el aire. Una Montech XR, unos 75 €.",
-  "voz": "Y la caja es el local: lo protege todo, y mueve el aire. Una Móntek equis erre, unos setenta y cinco euros.",
+  "texto": "Y la caja es el local: lo protege todo y mueve el aire. Una caja Montech, por unos 75 €.",
+  "voz": "Y la caja es el local: lo protege todo, y mueve el aire. Una caja Móntek, por unos setenta y cinco euros.",
   "clave": [
    "caja",
    "local:",
@@ -466,11 +466,11 @@
  {
   "id": "s26",
   "pose": "emocionado",
-  "texto": "Con todas estas piezas, el PC entero sale por unos 1.735 €.",
-  "voz": "Con todas estas piezas, el pecé entero sale por unos mil setecientos treinta y cinco euros.",
+  "texto": "Con todas estas piezas, el equipo completo sale por unos 1.735 €.",
+  "voz": "Con todas estas piezas, el equipo completo sale por unos mil setecientos treinta y cinco euros.",
   "clave": [
-   "PC",
-   "entero",
+   "piezas,",
+   "completo",
    "1.735"
   ],
   "vis": "build",
