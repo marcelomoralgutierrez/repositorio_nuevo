@@ -1,0 +1,567 @@
+[
+ {
+  "id": "s1",
+  "pose": "piensa+",
+  "texto": "¿Sabes qué pasa dentro de tu PC cuando abres un juego?",
+  "voz": "¿Sabes qué pasa dentro de tu pecé cuando abres un juego?",
+  "clave": [
+   "pasa",
+   "dentro",
+   "juego?"
+  ],
+  "vis": "board",
+  "p": {
+   "part": "all",
+   "label": "¿QUÉ PASA AQUÍ DENTRO?"
+  }
+ },
+ {
+  "id": "s2",
+  "pose": "explica",
+  "texto": "Hoy te explico qué hace cada pieza, con modelos reales y lo que cuestan.",
+  "voz": "Hoy te explico qué hace cada pieza, con modelos reales y lo que cuestan.",
+  "clave": [
+   "cada",
+   "pieza,",
+   "cuestan."
+  ],
+  "vis": "title",
+  "p": {
+   "text": "PIEZA A PIEZA",
+   "kicker": "CÓMO FUNCIONA UN PC"
+  }
+ },
+ {
+  "id": "s3",
+  "pose": "vamos",
+  "texto": "Y para que se entienda fácil, imagina que tu PC es la cocina de un restaurante.",
+  "voz": "Y para que se entienda fácil, imagina que tu pecé es la cocina de un restaurante.",
+  "clave": [
+   "cocina",
+   "restaurante."
+  ],
+  "vis": "title",
+  "p": {
+   "text": "TU PC ES UNA COCINA",
+   "kicker": "LA IDEA"
+  }
+ },
+ {
+  "id": "s4",
+  "pose": "senala-arriba",
+  "texto": "Primero, el procesador: es el jefe de cocina.",
+  "voz": "Primero, el procesador: es el jefe de cocina.",
+  "clave": [
+   "procesador:",
+   "jefe"
+  ],
+  "vis": "board",
+  "p": {
+   "part": "cpu",
+   "label": "CPU = JEFE DE COCINA"
+  }
+ },
+ {
+  "id": "s5",
+  "pose": "explica",
+  "texto": "Lee cada orden y decide qué hay que hacer, miles de millones de veces por segundo.",
+  "voz": "Lee cada orden y decide qué hay que hacer, miles de millones de veces por segundo.",
+  "clave": [
+   "orden",
+   "decide",
+   "millones"
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "ORDEN",
+    "CPU DECIDE",
+    "RESULTADO"
+   ],
+   "kicker": "MILES DE MILLONES POR SEGUNDO",
+   "at": [
+    2,
+    5,
+    9
+   ]
+  }
+ },
+ {
+  "id": "s6",
+  "pose": "emocionado",
+  "texto": "Un Ryzen 5 7500F, por unos 130 €, tiene seis núcleos: seis cocineros trabajando a la vez.",
+  "voz": "Un Ryzen cinco, setenta y cinco cero cero efe, por unos ciento treinta euros, tiene seis núcleos: seis cocineros trabajando a la vez.",
+  "clave": [
+   "7500F,",
+   "130",
+   "seis",
+   "núcleos:"
+  ],
+  "vis": "chip",
+  "p": {
+   "name": "Ryzen 5 7500F",
+   "spec": "6 núcleos · AM5",
+   "tag": "CPU",
+   "price": "≈130 €"
+  }
+ },
+ {
+  "id": "s7",
+  "pose": "encoge",
+  "texto": "Y como el jefe trabaja tanto, se calienta: por eso lleva encima un extractor, el disipador.",
+  "voz": "Y como el jefe trabaja tanto, se calienta: por eso lleva encima un extractor, el disipador.",
+  "clave": [
+   "calienta:",
+   "extractor,",
+   "disipador."
+  ],
+  "vis": "board",
+  "p": {
+   "part": "cool",
+   "label": "DISIPADOR = EXTRACTOR"
+  }
+ },
+ {
+  "id": "s8",
+  "pose": "explica",
+  "texto": "Uno bueno, como este Thermalright, ronda los 40 €.",
+  "voz": "Uno bueno, como este Térmalrait, ronda los cuarenta euros.",
+  "clave": [
+   "Thermalright,",
+   "40"
+  ],
+  "vis": "part",
+  "p": {
+   "kind": "cooler",
+   "name": "Peerless Assassin 120 SE",
+   "brand": "THERMALRIGHT",
+   "spec": "2 ventiladores · 6 heatpipes",
+   "price": "≈40 €"
+  }
+ },
+ {
+  "id": "s9",
+  "pose": "senala-lado",
+  "texto": "La memoria RAM es la encimera: donde se pone lo que estás usando ahora mismo.",
+  "voz": "La memoria RAM es la encimera: donde se pone lo que estás usando ahora mismo.",
+  "clave": [
+   "RAM",
+   "encimera:",
+   "ahora"
+  ],
+  "vis": "board",
+  "p": {
+   "part": "ram",
+   "label": "RAM = ENCIMERA"
+  }
+ },
+ {
+  "id": "s10",
+  "pose": "explica",
+  "texto": "Cuanta más encimera, más cosas a la vez. Para jugar, dieciséis gigas van bien.",
+  "voz": "Cuanta más encimera, más cosas a la vez. Para jugar, dieciséis gigas van bien.",
+  "clave": [
+   "más",
+   "encimera,",
+   "dieciséis"
+  ],
+  "vis": "ram",
+  "p": {
+   "phase": 1,
+   "model": "Kingston FURY Beast 2×8 GB DDR5-6000 · ≈400 €"
+  }
+ },
+ {
+  "id": "s11",
+  "pose": "para",
+  "texto": "Pero ojo: cuando apagas el PC, la encimera se vacía.",
+  "voz": "Pero ojo: cuando apagas el pecé, la encimera se vacía.",
+  "clave": [
+   "apagas",
+   "vacía."
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "SE BORRA",
+   "sub": "la RAM se vacía al apagar"
+  }
+ },
+ {
+  "id": "s12",
+  "pose": "senala-arriba",
+  "texto": "Por eso existe el almacenamiento: la despensa.",
+  "voz": "Por eso existe el almacenamiento: la despensa.",
+  "clave": [
+   "almacenamiento:",
+   "despensa."
+  ],
+  "vis": "board",
+  "p": {
+   "part": "ssd",
+   "label": "SSD = DESPENSA"
+  }
+ },
+ {
+  "id": "s13",
+  "pose": "explica",
+  "texto": "Ahí se guarda todo aunque apagues. Un SSD Kingston de 1 TB cuesta unos 145 €.",
+  "voz": "Ahí se guarda todo, aunque apagues. Un ese ese de Kingston, de un tera, cuesta unos ciento cuarenta y cinco euros.",
+  "clave": [
+   "guarda",
+   "SSD",
+   "145"
+  ],
+  "vis": "part",
+  "p": {
+   "kind": "ssd",
+   "name": "NV3 · 1 TB",
+   "brand": "KINGSTON",
+   "spec": "M.2 NVMe · hasta 6.000 MB/s",
+   "price": "≈145 €"
+  }
+ },
+ {
+  "id": "s14",
+  "pose": "sorpresa",
+  "texto": "Y es muchísimo más rápido que un disco duro de los de antes.",
+  "voz": "Y es muchísimo más rápido que un disco duro de los de antes.",
+  "clave": [
+   "muchísimo",
+   "rápido",
+   "disco"
+  ],
+  "vis": "versus",
+  "p": {
+   "l": "DISCO DURO",
+   "r": "SSD NVMe",
+   "mid": "vs",
+   "lp": "≈150 MB/s",
+   "rp": "≈6.000 MB/s",
+   "sub": "hasta 40 veces más rápido"
+  }
+ },
+ {
+  "id": "s15",
+  "pose": "senala-lado",
+  "texto": "La tarjeta gráfica es el chef que emplata: dibuja cada imagen que ves.",
+  "voz": "La tarjeta gráfica es el chef que emplata: dibuja cada imagen que ves.",
+  "clave": [
+   "gráfica",
+   "emplata:",
+   "imagen"
+  ],
+  "vis": "board",
+  "p": {
+   "part": "gpu",
+   "label": "GPU = CHEF QUE EMPLATA"
+  }
+ },
+ {
+  "id": "s16",
+  "pose": "emocionado",
+  "texto": "En un juego a sesenta fotogramas por segundo, dibuja sesenta imágenes cada segundo.",
+  "voz": "En un juego a sesenta fotogramas por segundo, dibuja sesenta imágenes cada segundo.",
+  "clave": [
+   "sesenta",
+   "fotogramas",
+   "imágenes"
+  ],
+  "vis": "badges",
+  "p": {
+   "items": [
+    [
+     "60",
+     "FPS"
+    ],
+    [
+     "1080p",
+     "2 M píxeles"
+    ],
+    [
+     "×60",
+     "cada segundo"
+    ],
+    [
+     "GPU",
+     "miles de núcleos"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "s17",
+  "pose": "explica",
+  "texto": "Una Radeon 9060 XT de 16 GB anda ahora por los 700 €.",
+  "voz": "Una Radeon noventa sesenta equis te, de dieciséis gigas, anda ahora por los setecientos euros.",
+  "clave": [
+   "Radeon",
+   "700"
+  ],
+  "vis": "part",
+  "p": {
+   "kind": "gpu",
+   "name": "RX 9060 XT · 16 GB",
+   "brand": "SAPPHIRE PULSE",
+   "spec": "16 GB GDDR6",
+   "price": "≈700 €"
+  }
+ },
+ {
+  "id": "s18",
+  "pose": "vamos",
+  "texto": "Todo esto va conectado a la placa base: los pasillos de la cocina.",
+  "voz": "Todo esto va conectado a la placa base: los pasillos de la cocina.",
+  "clave": [
+   "placa",
+   "base:",
+   "pasillos"
+  ],
+  "vis": "board",
+  "p": {
+   "part": "bus",
+   "label": "PLACA = PASILLOS"
+  }
+ },
+ {
+  "id": "s19",
+  "pose": "explica",
+  "texto": "Por ella viajan los datos entre las piezas. Una MSI B650 cuesta unos 160 €.",
+  "voz": "Por ella viajan los datos entre las piezas. Una eme ese i, be seiscientos cincuenta, cuesta unos ciento sesenta euros.",
+  "clave": [
+   "datos",
+   "MSI",
+   "160"
+  ],
+  "vis": "part",
+  "p": {
+   "kind": "board",
+   "name": "B650 Gaming Plus WiFi",
+   "brand": "MSI",
+   "spec": "socket AM5 · DDR5 · WiFi",
+   "price": "≈160 €"
+  }
+ },
+ {
+  "id": "s20",
+  "pose": "senala-arriba",
+  "texto": "La fuente de alimentación es la electricidad: reparte la energía a cada pieza.",
+  "voz": "La fuente de alimentación es la electricidad: reparte la energía a cada pieza.",
+  "clave": [
+   "fuente",
+   "electricidad:",
+   "energía"
+  ],
+  "vis": "board",
+  "p": {
+   "part": "psu",
+   "label": "FUENTE = ELECTRICIDAD"
+  }
+ },
+ {
+  "id": "s21",
+  "pose": "para",
+  "texto": "Y aquí no ahorres: una buena, como esta Corsair de 650 W, ronda los 85 €.",
+  "voz": "Y aquí no ahorres: una buena, como esta Corsair de seiscientos cincuenta vatios, ronda los ochenta y cinco euros.",
+  "clave": [
+   "ahorres:",
+   "Corsair",
+   "85"
+  ],
+  "vis": "part",
+  "p": {
+   "kind": "psu",
+   "name": "RM650e · 650 W",
+   "brand": "CORSAIR",
+   "spec": "80+ Gold · modular",
+   "price": "≈85 €"
+  }
+ },
+ {
+  "id": "s22",
+  "pose": "explica",
+  "texto": "Y la caja es el local: lo protege todo y mueve el aire. Una Montech XR, unos 75 €.",
+  "voz": "Y la caja es el local: lo protege todo, y mueve el aire. Una Móntek equis erre, unos setenta y cinco euros.",
+  "clave": [
+   "caja",
+   "local:",
+   "aire.",
+   "75"
+  ],
+  "vis": "part",
+  "p": {
+   "kind": "case",
+   "name": "XR",
+   "brand": "MONTECH",
+   "spec": "ATX · 3 ventiladores",
+   "price": "≈75 €"
+  }
+ },
+ {
+  "id": "s23",
+  "pose": "vamos",
+  "texto": "Ahora, todo junto: abres un juego, y sale de la despensa a la encimera.",
+  "voz": "Ahora, todo junto: abres un juego, y sale de la despensa a la encimera.",
+  "clave": [
+   "juego,",
+   "despensa",
+   "encimera."
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "SSD",
+    "RAM",
+    "CPU"
+   ],
+   "kicker": "ASÍ SE ABRE UN JUEGO",
+   "at": [
+    3,
+    9,
+    12
+   ]
+  }
+ },
+ {
+  "id": "s24",
+  "pose": "explica",
+  "texto": "El jefe da las órdenes, y la gráfica lo dibuja en tu pantalla.",
+  "voz": "El jefe da las órdenes, y la gráfica lo dibuja en tu pantalla.",
+  "clave": [
+   "órdenes,",
+   "gráfica",
+   "pantalla."
+  ],
+  "vis": "pipeline",
+  "p": {
+   "steps": [
+    "CPU",
+    "GPU",
+    "PANTALLA"
+   ],
+   "kicker": "…Y LLEGA A TU PANTALLA",
+   "at": [
+    1,
+    6,
+    10
+   ]
+  }
+ },
+ {
+  "id": "s25",
+  "pose": "encoge",
+  "texto": "Y si una pieza se queda corta, frena a todas las demás: es el famoso cuello de botella.",
+  "voz": "Y si una pieza se queda corta, frena a todas las demás: es el famoso cuello de botella.",
+  "clave": [
+   "corta,",
+   "frena",
+   "cuello",
+   "botella."
+  ],
+  "vis": "warning",
+  "p": {
+   "text": "CUELLO DE BOTELLA",
+   "sub": "la pieza más lenta frena al resto"
+  }
+ },
+ {
+  "id": "s26",
+  "pose": "emocionado",
+  "texto": "Con todas estas piezas, el PC entero sale por unos 1.735 €.",
+  "voz": "Con todas estas piezas, el pecé entero sale por unos mil setecientos treinta y cinco euros.",
+  "clave": [
+   "PC",
+   "entero",
+   "1.735"
+  ],
+  "vis": "build",
+  "p": {
+   "rows": [
+    [
+     "CPU",
+     "AMD Ryzen 5 7500F",
+     "≈130 €"
+    ],
+    [
+     "DISIPADOR",
+     "Thermalright PA120 SE",
+     "≈40 €"
+    ],
+    [
+     "PLACA",
+     "MSI B650 Gaming Plus WiFi",
+     "≈160 €"
+    ],
+    [
+     "RAM",
+     "Kingston FURY 2×8 GB",
+     "≈400 €"
+    ],
+    [
+     "GRÁFICA",
+     "Sapphire Pulse RX 9060 XT",
+     "≈700 €"
+    ],
+    [
+     "SSD",
+     "Kingston NV3 1 TB",
+     "≈145 €"
+    ],
+    [
+     "FUENTE",
+     "Corsair RM650e 80+ Gold",
+     "≈85 €"
+    ],
+    [
+     "CAJA",
+     "Montech XR",
+     "≈75 €"
+    ]
+   ],
+   "show": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "total": "≈1.735 €",
+   "reveal_total": true,
+   "title": "EL PC DE ESTE VÍDEO · NOV 2026"
+  }
+ },
+ {
+  "id": "s27",
+  "pose": "saluda",
+  "texto": "¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios.",
+  "voz": "¿Qué pieza quieres que te explique más a fondo? Dímelo en comentarios.",
+  "clave": [
+   "pieza",
+   "comentarios."
+  ],
+  "vis": "comments",
+  "p": {
+   "placeholder": "Explícame…",
+   "wishes": [
+    "La gráfica",
+    "El procesador",
+    "La placa base"
+   ]
+  }
+ },
+ {
+  "id": "s28",
+  "pose": "vamos",
+  "texto": "Y sígueme en MarceTech para entender la tecnología sin complicaciones.",
+  "voz": "Y sígueme en Marce Tec, para entender la tecnología sin complicaciones.",
+  "clave": [
+   "MarceTech"
+  ],
+  "vis": "endcard",
+  "p": {
+   "canal": "MarceTech"
+  }
+ }
+]
