@@ -28,7 +28,7 @@ s("explica", "¿Y cuánto cuesta? El software es gratis: pagas el modelo que use
   "¿Y cuánto cuesta? El software es gratis: pagas el modelo que uses, y si lo quieres siempre encendido, un servidor pequeño.",
   ["gratis:", "modelo", "servidor"], "build", title="AGENTE PERSONAL · COSTES",
   rows=[["AGENTE", "OpenClaw", "gratis"], ["AUTOMAT.", "n8n autoalojado", "gratis"], ["AUTOMAT.", "n8n Cloud Starter", "20 €/mes"],
-        ["IA", "Claude Pro / ChatGPT Plus", "≈22 €/mes"], ["IA", "API de pago por uso", "variable"]], show=[0, 1, 2, 3, 4])
+        ["IA", "Claude o ChatGPT (pro)", "≈22 €/mes"], ["IA", "API de pago por uso", "variable"]], show=[0, 1, 2, 3, 4])
 s("senala-arriba", "Proyecto dos: un canal hecho con inteligencia artificial, como este.", None, ["Proyecto", "dos:", "canal"], "title", text="CANAL CON IA", kicker="PROYECTO 2")
 s("emocionado", "Guion investigado, voz sintética, animaciones hechas con código y un personaje propio.", None, ["Guion", "voz", "animaciones", "personaje"],
   "pipeline", steps=["GUION", "VOZ IA", "VÍDEO"], kicker="ASÍ SE HACE ESTE VÍDEO", at=[0, 3, 6])

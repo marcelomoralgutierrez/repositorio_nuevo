@@ -192,10 +192,11 @@ def v_pipeline(sid, p, a, b):
     span = max(0.6, (b - a) - 1.0)
     prev = a - 0.25
     for i in range(n):
+        even = a + 0.15 + i * min(0.6, (b - a) * 0.18)  # nunca más tarde que un reparto regular al inicio
         if p.get("at"):
-            t = at(sid, p["at"][i]) - 0.3
+            t = min(at(sid, p["at"][i]) - 0.3, even)
         else:
-            t = a + 0.2 + i * span / n
+            t = min(a + 0.2 + i * span / n, even)
         t = max(prev + 0.35, a + 0.05, t)
         prev = t
         tw("from", f"#{sid}-n{i}", {"rotationY": -90, "z": -150, "opacity": 0, "duration": 0.6, "ease": "expo.out"}, t)
@@ -676,6 +677,7 @@ def v_build(sid, p, a, b):
     for j, k in enumerate(show):
         # filas ligadas a palabras clave mientras las haya; el resto, seguidas (sin huecos que tarden en llenarse)
         t = max(a + 0.3 + j * 0.3, kw(sid, j) - 0.25) if j < ncl else prev + 0.35
+        t = min(t, a + 0.45 + j * 0.4)  # la tarjeta nunca se queda vacía: primera fila casi al entrar
         prev = t
         t = min(t, b - 0.9 - (len(show) - 1 - j) * 0.25)
         tw("fromTo", f"#{sid}-r{k}", {"x": -40, "opacity": 0}, t, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "power3.out"})
