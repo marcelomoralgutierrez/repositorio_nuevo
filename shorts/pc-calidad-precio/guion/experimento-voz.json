@@ -1,0 +1,91 @@
+{
+ "configs": {
+  "A_actual_por_frase": {
+   "mos": 3.62,
+   "tono_st": 21.3,
+   "texto": 0.89,
+   "oido": "Oye, montar un PC este año está carísimo. Yno es culpa tuya,¿eh? Es por la inteligencia artificial. Los centros de datos se están queriendo con casi toda la memoria. Yclaro, los precios se han disparado."
+  },
+  "B_bloque": {
+   "mos": 3.66,
+   "tono_st": 8.5,
+   "texto": 0.99,
+   "oido": "Oye, montar un PC este año está carísimo, y no es culpa tuya,¿eh? Es por la inteligencia artificial. Los centros de datos están quedando con casi toda la memoria y, claro, los precios se han disparado."
+  },
+  "C_bloque_expresivo": {
+   "mos": 3.75,
+   "tono_st": 10.3,
+   "texto": 0.92,
+   "oido": "Oye, montar un PC este año está carísimo. Yno es culpa tuya, eh? Es por la inteligencia artificial. Los centros de datos se están quedando con casi toda la memoria. Yclaro, los precios se han disparado."
+  },
+  "D_bloque_muy_expresivo": {
+   "mos": 3.78,
+   "tono_st": 9.5,
+   "texto": 1.0,
+   "oido": "Oye, montar un PC este año está carísimo, y no es culpa tuya,¿eh? Es por la inteligencia artificial, los centros de datos se están quedando con casi toda la memoria, y claro, los precios se han disparado."
+  },
+  "E_voz_por_defecto": {
+   "mos": 3.56,
+   "tono_st": 9.0,
+   "texto": 0.96,
+   "oido": "Oye, montar un PC este año está carísimo y no es culpa tuya, es por la inteligencia artificial. Los centros de datos se están queriendo con casi toda la memoria y claro, los precios se han disparado."
+  }
+ },
+ "mejor": "A_actual_por_frase",
+ "pronunciacion": {
+  "rx_a": {
+   "mos": 3.35,
+   "tono_st": 8.4,
+   "texto": 0.67,
+   "oido": "la Erle X 9060 XT."
+  },
+  "rx_b": {
+   "mos": 3.39,
+   "tono_st": 6.3,
+   "texto": 0.75,
+   "oido": "la RX-900060 XT"
+  },
+  "rx_c": {
+   "mos": 4.0,
+   "tono_st": 7.5,
+   "texto": 0.57,
+   "oido": "la Radeón 9060XT."
+  },
+  "am5_a": {
+   "mos": 3.68,
+   "tono_st": 14.2,
+   "texto": 1.0,
+   "oido": "la plataforma AM5."
+  },
+  "am5_b": {
+   "mos": 4.19,
+   "tono_st": 8.2,
+   "texto": 0.57,
+   "oido": "La plataforma AMI-5."
+  },
+  "cpu_a": {
+   "mos": 3.32,
+   "tono_st": 6.7,
+   "texto": 0.22,
+   "oido": "un raíz en 57500 F."
+  },
+  "cpu_b": {
+   "mos": 4.09,
+   "tono_st": 9.1,
+   "texto": 1.0,
+   "oido": "un Ryzen 5 7500F."
+  },
+  "rtx_a": {
+   "mos": 3.6,
+   "tono_st": 6.8,
+   "texto": 0.29,
+   "oido": "La RT-506020."
+  },
+  "rtx_b": {
+   "mos": 4.03,
+   "tono_st": 12.7,
+   "texto": 0.89,
+   "oido": "La Nvidia RTX 5060."
+  }
+ }
+}

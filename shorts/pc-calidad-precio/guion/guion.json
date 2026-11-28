@@ -2,10 +2,10 @@
  {
   "id": "s1",
   "pose": "sorpresa+",
-  "texto": "Montar un PC en 2026 cuesta muchísimo más que hace un año.",
-  "voz": "Montar un pecé en dos mil veintiséis cuesta muchísimo más que hace un año.",
+  "texto": "¿Montar un PC en 2026? Prepárate, porque cuesta muchísimo más que hace un año.",
+  "voz": "¿Montar un pecé en dos mil veintiséis? Prepárate, porque cuesta muchísimo más que hace un año.",
   "clave": [
-   "2026",
+   "2026?",
    "muchísimo",
    "más"
   ],
@@ -15,11 +15,10 @@
  {
   "id": "s2",
   "pose": "explica",
-  "texto": "Hoy te enseño cómo sacar el máximo rendimiento por cada euro.",
-  "voz": "Hoy te enseño cómo sacar el máximo rendimiento por cada euro.",
+  "texto": "Pero tranquilo, que te voy a enseñar a sacarle el máximo a cada euro.",
+  "voz": "Pero tranquilo, que te voy a enseñar a sacarle el máximo a cada euro.",
   "clave": [
    "máximo",
-   "rendimiento",
    "euro."
   ],
   "vis": "title",
@@ -31,8 +30,8 @@
  {
   "id": "s3",
   "pose": "piensa",
-  "texto": "Pero primero: ¿por qué está todo tan caro?",
-  "voz": "Pero primero: ¿por qué está todo tan caro?",
+  "texto": "Primero: ¿por qué está todo tan caro?",
+  "voz": "Primero: ¿por qué está todo tan caro?",
   "clave": [
    "¿por",
    "qué"
@@ -45,8 +44,8 @@
  {
   "id": "s4",
   "pose": "explica",
-  "texto": "La culpa es de la inteligencia artificial.",
-  "voz": "La culpa es de la inteligencia artificial.",
+  "texto": "Pues por la inteligencia artificial.",
+  "voz": "Pues por la inteligencia artificial.",
   "clave": [
    "inteligencia",
    "artificial."
@@ -60,13 +59,13 @@
  {
   "id": "s5",
   "pose": "senala-lado",
-  "texto": "Los centros de datos de inteligencia artificial están comprando memoria en cantidades enormes.",
-  "voz": "Los centros de datos de inteligencia artificial están comprando memoria en cantidades enormes.",
+  "texto": "Los centros de datos están comprando memoria a lo bestia…",
+  "voz": "Los centros de datos están comprando memoria a lo bestia...",
   "clave": [
    "centros",
    "datos",
    "memoria",
-   "enormes."
+   "bestia…"
   ],
   "vis": "datacenter",
   "p": {}
@@ -74,11 +73,11 @@
  {
   "id": "s6",
   "pose": "encoge",
-  "texto": "Y los fabricantes priorizan esos pedidos antes que los nuestros.",
-  "voz": "Y los fabricantes priorizan esos pedidos antes que los nuestros.",
+  "texto": "…y los fabricantes les venden a ellos primero. A nosotros nos llega lo que sobra.",
+  "voz": "y los fabricantes les venden a ellos primero. A nosotros, nos llega lo que sobra.",
   "clave": [
-   "priorizan",
-   "nuestros."
+   "primero.",
+   "sobra."
   ],
   "vis": "pipeline",
   "p": {
@@ -87,19 +86,19 @@
     "CENTROS IA",
     "TU PC"
    ],
-   "kicker": "PRIORIDAD DE PEDIDOS",
+   "kicker": "QUIÉN COMPRA PRIMERO",
    "at": [
-    2,
-    4,
-    9
+    1,
+    5,
+    12
    ]
   }
  },
  {
   "id": "s7",
   "pose": "sorpresa",
-  "texto": "Resultado: 32 GB de RAM DDR5 costaban unos 100 € en 2025.",
-  "voz": "Resultado: treinta y dos gigas de RAM de de erre cinco costaban unos cien euros en dos mil veinticinco.",
+  "texto": "Mira: 32 GB de RAM DDR5 costaban unos 100 € en 2025.",
+  "voz": "Mira: treinta y dos gigas de RAM de de erre cinco costaban unos cien euros en dos mil veinticinco.",
   "clave": [
    "32",
    "GB",
@@ -119,8 +118,8 @@
  {
   "id": "s8",
   "pose": "facepalm+",
-  "texto": "Hoy, en tiendas españolas, cuestan entre 450 y 650 €.",
-  "voz": "Hoy, en tiendas españolas, cuestan entre cuatrocientos cincuenta y seiscientos cincuenta euros.",
+  "texto": "Hoy, en tiendas españolas, están entre 450 y 650 €. Una locura.",
+  "voz": "Hoy, en tiendas españolas, están entre cuatrocientos cincuenta y seiscientos cincuenta euros. Una locura.",
   "clave": [
    "450",
    "650"
@@ -138,10 +137,10 @@
  {
   "id": "s9",
   "pose": "encoge",
-  "texto": "Y las gráficas también: la RX 9060 XT de 16 GB salió por unos 400 €.",
-  "voz": "Y las gráficas también: la erre equis noventa sesenta equis te, de dieciséis gigas, salió por unos cuatrocientos euros.",
+  "texto": "Con las gráficas, igual: la RX 9060 XT de 16 GB salió por unos 400 €…",
+  "voz": "Con las gráficas, igual: la erre, equis, nueve mil sesenta, equis, te, de dieciséis gigas, salió por unos cuatrocientos euros...",
   "clave": [
-   "gráficas",
+   "gráficas,",
    "400"
   ],
   "vis": "pricechart",
@@ -149,7 +148,7 @@
    "item": "RX 9060 XT · 16 GB",
    "old": "~400 €",
    "oldlbl": "LANZAMIENTO",
-   "new": "700–800 €",
+   "new": "≈700 €",
    "newlbl": "HOY",
    "phase": 1
   }
@@ -157,18 +156,17 @@
  {
   "id": "s10",
   "pose": "sorpresa+",
-  "texto": "Y ahora, nueva, ronda los 700 u 800 €.",
-  "voz": "Y ahora, nueva, ronda los setecientos u ochocientos euros.",
+  "texto": "…y ahora, nueva, anda por los 700.",
+  "voz": "y ahora, nueva, anda por los setecientos.",
   "clave": [
-   "700",
-   "800"
+   "700."
   ],
   "vis": "pricechart",
   "p": {
    "item": "RX 9060 XT · 16 GB",
    "old": "~400 €",
    "oldlbl": "LANZAMIENTO",
-   "new": "700–800 €",
+   "new": "≈700 €",
    "newlbl": "HOY",
    "phase": 2
   }
@@ -176,12 +174,11 @@
  {
   "id": "s11",
   "pose": "para",
-  "texto": "Así que la clave es no tirar el dinero. Vamos con las reglas.",
-  "voz": "Así que la clave es no tirar el dinero. Vamos con las reglas.",
+  "texto": "Así que vamos a lo importante: cinco reglas para no tirar el dinero.",
+  "voz": "Así que vamos a lo importante: cinco reglas para no tirar el dinero.",
   "clave": [
-   "no",
-   "tirar",
-   "reglas."
+   "cinco",
+   "reglas"
   ],
   "vis": "title",
   "p": {
@@ -192,12 +189,11 @@
  {
   "id": "s12",
   "pose": "senala-arriba",
-  "texto": "Regla uno: si es para jugar, la tarjeta gráfica es lo más importante.",
-  "voz": "Regla uno: si es para jugar, la tarjeta gráfica es lo más importante.",
+  "texto": "Regla uno: si es para jugar, la gráfica es lo que más importa.",
+  "voz": "Regla uno: si es para jugar, la gráfica es lo que más importa.",
   "clave": [
    "Regla",
    "uno:",
-   "tarjeta",
    "gráfica"
   ],
   "vis": "title",
@@ -221,8 +217,8 @@
  {
   "id": "s14",
   "pose": "senala-arriba",
-  "texto": "Regla dos: no necesitas el procesador más caro.",
-  "voz": "Regla dos: no necesitas el procesador más caro.",
+  "texto": "Regla dos: no te hace falta el procesador más caro.",
+  "voz": "Regla dos: no te hace falta el procesador más caro.",
   "clave": [
    "Regla",
    "dos:",
@@ -237,56 +233,25 @@
  {
   "id": "s15",
   "pose": "explica",
-  "texto": "Un Ryzen 5 7500F o un 9600X mueven prácticamente cualquier juego.",
-  "voz": "Un Raizen cinco siete mil quinientos efe, o un nueve mil seiscientos equis, mueven prácticamente cualquier juego.",
+  "texto": "Un Ryzen 5 7500F, que ronda los 130 €, mueve prácticamente cualquier juego.",
+  "voz": "Un Ryzen cinco, setenta y cinco cero cero efe, que ronda los ciento treinta euros, mueve prácticamente cualquier juego.",
   "clave": [
-   "7500F",
-   "9600X"
+   "7500F,",
+   "130"
   ],
   "vis": "chip",
   "p": {
    "name": "Ryzen 5 7500F",
    "spec": "6 núcleos · AM5",
-   "tag": "CPU"
+   "tag": "CPU",
+   "price": "≈130 €"
   }
  },
  {
   "id": "s16",
   "pose": "vamos",
-  "texto": "El 7500F es el que más rinde por cada euro.",
-  "voz": "El siete mil quinientos efe es el que más rinde por cada euro.",
-  "clave": [
-   "7500F",
-   "rinde",
-   "euro."
-  ],
-  "vis": "badges",
-  "p": {
-   "items": [
-    [
-     "7500F",
-     "más FPS por €"
-    ],
-    [
-     "9600X",
-     "algo más rápido"
-    ],
-    [
-     "6",
-     "núcleos"
-    ],
-    [
-     "AM5",
-     "plataforma"
-    ]
-   ]
-  }
- },
- {
-  "id": "s17",
-  "pose": "senala-lado",
-  "texto": "Y como usan la plataforma AM5, en el futuro podrás cambiar solo el procesador.",
-  "voz": "Y como usan la plataforma a eme cinco, en el futuro podrás cambiar solo el procesador.",
+  "texto": "Y como va en la plataforma AM5, mañana puedes cambiar solo el procesador.",
+  "voz": "Y como va en la plataforma a eme cinco, mañana puedes cambiar solo el procesador.",
   "clave": [
    "AM5,",
    "procesador."
@@ -294,20 +259,20 @@
   "vis": "pipeline",
   "p": {
    "steps": [
-    "HOY",
+    "HOY: 7500F",
     "PLACA AM5",
-    "MAÑANA"
+    "MAÑANA: OTRA CPU"
    ],
    "kicker": "ACTUALIZA SIN CAMBIAR TODO",
    "at": [
-    3,
-    4,
+    0,
+    6,
     10
    ]
   }
  },
  {
-  "id": "s18",
+  "id": "s17",
   "pose": "senala-arriba",
   "texto": "Regla tres: con la RAM por las nubes, no te pases.",
   "voz": "Regla tres: con la RAM por las nubes, no te pases.",
@@ -323,22 +288,23 @@
   }
  },
  {
-  "id": "s19",
+  "id": "s18",
   "pose": "explica",
-  "texto": "Dieciséis gigas, en dos módulos, bastan para la mayoría de juegos.",
-  "voz": "Dieciséis gigas, en dos módulos, bastan para la mayoría de juegos.",
+  "texto": "Dieciséis gigas en dos módulos van sobrados para la mayoría de juegos.",
+  "voz": "Dieciséis gigas en dos módulos van sobrados para la mayoría de juegos.",
   "clave": [
    "Dieciséis",
    "dos",
-   "módulos,"
+   "módulos"
   ],
   "vis": "ram",
   "p": {
-   "phase": 1
+   "phase": 1,
+   "model": "Kingston FURY Beast 2×8 GB DDR5-6000 · ≈400 €"
   }
  },
  {
-  "id": "s20",
+  "id": "s19",
   "pose": "emocionado",
   "texto": "Y cuando bajen los precios, amplías a treinta y dos.",
   "voz": "Y cuando bajen los precios, amplías a treinta y dos.",
@@ -353,7 +319,7 @@
   }
  },
  {
-  "id": "s21",
+  "id": "s20",
   "pose": "senala-arriba",
   "texto": "Regla cuatro: en la gráfica, busca dieciséis gigas de memoria.",
   "voz": "Regla cuatro: en la gráfica, busca dieciséis gigas de memoria.",
@@ -369,10 +335,10 @@
   }
  },
  {
-  "id": "s22",
+  "id": "s21",
   "pose": "encoge",
-  "texto": "Las de ocho gigas ya se quedan cortas en muchos juegos nuevos.",
-  "voz": "Las de ocho gigas ya se quedan cortas en muchos juegos nuevos.",
+  "texto": "Las de ocho se quedan cortas en muchos juegos nuevos.",
+  "voz": "Las de ocho se quedan cortas en muchos juegos nuevos.",
   "clave": [
    "ocho",
    "cortas"
@@ -384,25 +350,27 @@
   }
  },
  {
-  "id": "s23",
+  "id": "s22",
   "pose": "explica",
-  "texto": "Ahora mismo, la RX 9060 XT de 16 GB es la opción más equilibrada.",
-  "voz": "Ahora mismo, la erre equis noventa sesenta equis te, de dieciséis gigas, es la opción más equilibrada.",
+  "texto": "Ahora mismo, la mejor opción es la RX 9060 XT de 16 GB, por unos 700 €.",
+  "voz": "Ahora mismo, la mejor opción es la erre, equis, nueve mil sesenta, equis, te, de dieciséis gigas, por unos setecientos euros.",
   "clave": [
-   "equilibrada."
+   "mejor",
+   "700"
   ],
   "vis": "chip",
   "p": {
    "name": "RX 9060 XT",
    "spec": "16 GB GDDR6",
-   "tag": "MEJOR VALOR"
+   "tag": "MEJOR VALOR",
+   "price": "≈700 €"
   }
  },
  {
-  "id": "s24",
+  "id": "s23",
   "pose": "para",
-  "texto": "La RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
-  "voz": "La erre te equis cincuenta sesenta te i, de dieciséis gigas, rinde algo más, pero suele costar bastante más.",
+  "texto": "La Nvidia RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
+  "voz": "La Nvidia, erre te equis, cincuenta sesenta, ti, de dieciséis gigas, rinde algo más, pero suele costar bastante más.",
   "clave": [
    "algo",
    "bastante"
@@ -412,18 +380,20 @@
    "l": "RX 9060 XT",
    "r": "RTX 5060 Ti",
    "mid": "≈",
-   "sub": "+ rendimiento · ++ precio"
+   "lp": "≈700 €",
+   "rp": "≈800 €+",
+   "sub": "+ rendimiento · + precio"
   }
  },
  {
-  "id": "s25",
+  "id": "s24",
   "pose": "senala-arriba",
-  "texto": "Regla cinco: mira reacondicionados con garantía.",
-  "voz": "Regla cinco: mira reacondicionados con garantía.",
+  "texto": "Y regla cinco: mira gráficas reacondicionadas con garantía.",
+  "voz": "Y regla cinco: mira gráficas reacondicionadas con garantía.",
   "clave": [
-   "Regla",
+   "regla",
    "cinco:",
-   "reacondicionados"
+   "reacondicionadas"
   ],
   "vis": "title",
   "p": {
@@ -432,14 +402,13 @@
   }
  },
  {
-  "id": "s26",
+  "id": "s25",
   "pose": "emocionado",
-  "texto": "Una gráfica reacondicionada puede salir muchísimo más barata que una nueva.",
-  "voz": "Una gráfica reacondicionada puede salir muchísimo más barata que una nueva.",
+  "texto": "Pueden salir muchísimo más baratas que una nueva.",
+  "voz": "Pueden salir muchísimo más baratas que una nueva.",
   "clave": [
-   "reacondicionada",
    "muchísimo",
-   "barata"
+   "baratas"
   ],
   "vis": "badges",
   "p": {
@@ -464,10 +433,10 @@
   }
  },
  {
-  "id": "s27",
+  "id": "s26",
   "pose": "piensa",
-  "texto": "Y compara siempre con PCs ya montados: a veces salen más baratos que por piezas.",
-  "voz": "Y compara siempre con pecés ya montados: a veces salen más baratos que por piezas.",
+  "texto": "Ah, y compara siempre con PCs ya montados: a veces salen más baratos que por piezas.",
+  "voz": "Ah, y compara siempre con pecés ya montados: a veces salen más baratos que por piezas.",
   "clave": [
    "compara",
    "montados:",
@@ -481,13 +450,13 @@
   }
  },
  {
-  "id": "s28",
+  "id": "s27",
   "pose": "vamos",
-  "texto": "Con todo esto, mi configuración calidad-precio sería esta.",
-  "voz": "Con todo esto, mi configuración calidad-precio sería esta.",
+  "texto": "Vale, pues con todo esto, este es el PC que yo me montaría.",
+  "voz": "Vale, pues con todo esto, este es el pecé que yo me montaría.",
   "clave": [
-   "configuración",
-   "calidad-precio"
+   "PC",
+   "montaría."
   ],
   "vis": "title",
   "p": {
@@ -496,109 +465,226 @@
   }
  },
  {
-  "id": "s29",
+  "id": "s28",
   "pose": "explica",
-  "texto": "Procesador Ryzen 5 7500F, placa B650 y dieciséis gigas de DDR5.",
-  "voz": "Procesador: Raizen cinco, siete mil quinientos efe. Placa: be seiscientos cincuenta. Y dieciséis gigas de de de erre cinco.",
+  "texto": "Ryzen 5 7500F, placa MSI B650 Gaming Plus WiFi y dieciséis gigas de Kingston FURY a 6000.",
+  "voz": "Ryzen cinco, setenta y cinco cero cero efe, placa eme ese i, be seiscientos cincuenta gaming plus wifi, y dieciséis gigas de Kingston fiury a seis mil.",
   "clave": [
    "Ryzen",
-   "B650",
-   "DDR5."
+   "MSI",
+   "Kingston"
   ],
   "vis": "build",
   "p": {
    "rows": [
     [
      "CPU",
-     "Ryzen 5 7500F",
-     "—"
+     "AMD Ryzen 5 7500F",
+     "≈130 €"
     ],
     [
      "PLACA",
-     "B650",
-     "—"
+     "MSI B650 Gaming Plus WiFi",
+     "≈160 €"
     ],
     [
      "RAM",
-     "16 GB DDR5-6000 (2×8)",
-     "—"
+     "Kingston FURY Beast 16 GB DDR5-6000",
+     "≈400 €"
     ],
     [
      "GRÁFICA",
-     "RX 9060 XT 16 GB",
-     "—"
+     "Sapphire Pulse RX 9060 XT 16 GB",
+     "≈700 €"
     ],
     [
      "SSD",
-     "1 TB NVMe",
-     "—"
+     "Kingston NV3 1 TB",
+     "≈145 €"
     ],
     [
      "FUENTE",
-     "650 W 80+ Gold",
-     "—"
+     "Corsair RM650e 80+ Gold",
+     "≈85 €"
+    ],
+    [
+     "CAJA",
+     "Montech XR",
+     "≈75 €"
     ]
    ],
    "show": [
     0,
     1,
     2
-   ]
+   ],
+   "total": "≈1.700 €"
   }
  },
  {
-  "id": "s30",
+  "id": "s29",
   "pose": "emocionado",
-  "texto": "Gráfica RX 9060 XT de 16 GB, un SSD de 1 TB y una fuente de 650 W de calidad.",
-  "voz": "Gráfica erre equis noventa sesenta equis te, de dieciséis gigas, un ese ese de de un tera, y una fuente de seiscientos cincuenta vatios de calidad.",
+  "texto": "Gráfica Sapphire Pulse RX 9060 XT de 16 GB y un SSD Kingston NV3 de 1 TB…",
+  "voz": "Gráfica Safáier Puls erre, equis, nueve mil sesenta, equis, te, de dieciséis gigas, y un ese ese de Kingston ene uve tres, de un tera...",
   "clave": [
-   "Gráfica",
-   "SSD",
-   "fuente"
+   "Sapphire",
+   "SSD"
   ],
   "vis": "build",
   "p": {
    "rows": [
     [
      "CPU",
-     "Ryzen 5 7500F",
-     "—"
+     "AMD Ryzen 5 7500F",
+     "≈130 €"
     ],
     [
      "PLACA",
-     "B650",
-     "—"
+     "MSI B650 Gaming Plus WiFi",
+     "≈160 €"
     ],
     [
      "RAM",
-     "16 GB DDR5-6000 (2×8)",
-     "—"
+     "Kingston FURY Beast 16 GB DDR5-6000",
+     "≈400 €"
     ],
     [
      "GRÁFICA",
-     "RX 9060 XT 16 GB",
-     "—"
+     "Sapphire Pulse RX 9060 XT 16 GB",
+     "≈700 €"
     ],
     [
      "SSD",
-     "1 TB NVMe",
-     "—"
+     "Kingston NV3 1 TB",
+     "≈145 €"
     ],
     [
      "FUENTE",
-     "650 W 80+ Gold",
-     "—"
+     "Corsair RM650e 80+ Gold",
+     "≈85 €"
+    ],
+    [
+     "CAJA",
+     "Montech XR",
+     "≈75 €"
     ]
    ],
    "show": [
     3,
-    4,
-    5
-   ]
+    4
+   ],
+   "total": "≈1.700 €"
+  }
+ },
+ {
+  "id": "s30",
+  "pose": "explica",
+  "texto": "…fuente Corsair RM650e y caja Montech XR.",
+  "voz": "fuente Corsair erre eme seiscientos cincuenta e, y caja Móntek equis erre.",
+  "clave": [
+   "Corsair",
+   "Montech"
+  ],
+  "vis": "build",
+  "p": {
+   "rows": [
+    [
+     "CPU",
+     "AMD Ryzen 5 7500F",
+     "≈130 €"
+    ],
+    [
+     "PLACA",
+     "MSI B650 Gaming Plus WiFi",
+     "≈160 €"
+    ],
+    [
+     "RAM",
+     "Kingston FURY Beast 16 GB DDR5-6000",
+     "≈400 €"
+    ],
+    [
+     "GRÁFICA",
+     "Sapphire Pulse RX 9060 XT 16 GB",
+     "≈700 €"
+    ],
+    [
+     "SSD",
+     "Kingston NV3 1 TB",
+     "≈145 €"
+    ],
+    [
+     "FUENTE",
+     "Corsair RM650e 80+ Gold",
+     "≈85 €"
+    ],
+    [
+     "CAJA",
+     "Montech XR",
+     "≈75 €"
+    ]
+   ],
+   "show": [
+    5,
+    6
+   ],
+   "total": "≈1.700 €"
   }
  },
  {
   "id": "s31",
+  "pose": "sorpresa+",
+  "texto": "Total: unos 1.700 €.",
+  "voz": "Total: unos mil setecientos euros.",
+  "clave": [
+   "1.700"
+  ],
+  "vis": "build",
+  "p": {
+   "rows": [
+    [
+     "CPU",
+     "AMD Ryzen 5 7500F",
+     "≈130 €"
+    ],
+    [
+     "PLACA",
+     "MSI B650 Gaming Plus WiFi",
+     "≈160 €"
+    ],
+    [
+     "RAM",
+     "Kingston FURY Beast 16 GB DDR5-6000",
+     "≈400 €"
+    ],
+    [
+     "GRÁFICA",
+     "Sapphire Pulse RX 9060 XT 16 GB",
+     "≈700 €"
+    ],
+    [
+     "SSD",
+     "Kingston NV3 1 TB",
+     "≈145 €"
+    ],
+    [
+     "FUENTE",
+     "Corsair RM650e 80+ Gold",
+     "≈85 €"
+    ],
+    [
+     "CAJA",
+     "Montech XR",
+     "≈75 €"
+    ]
+   ],
+   "show": [],
+   "total": "≈1.700 €",
+   "reveal_total": true
+  }
+ },
+ {
+  "id": "s32",
   "pose": "vamos",
   "texto": "Con él juegas muy bien en 1080p y con soltura en 1440p.",
   "voz": "Con él juegas muy bien en mil ochenta pe, y con soltura en mil cuatrocientos cuarenta pe.",
@@ -629,13 +715,12 @@
   }
  },
  {
-  "id": "s32",
+  "id": "s33",
   "pose": "senala-arriba",
-  "texto": "Último consejo: en el Black Friday, no compres por impulso.",
-  "voz": "Último consejo: en el Blac Fráidei, no compres por impulso.",
+  "texto": "Último consejo: aunque veas ofertas, no compres por impulso.",
+  "voz": "Último consejo: aunque veas ofertas, no compres por impulso.",
   "clave": [
-   "Black",
-   "Friday,",
+   "ofertas,",
    "impulso."
   ],
   "vis": "warning",
@@ -645,10 +730,10 @@
   }
  },
  {
-  "id": "s33",
+  "id": "s34",
   "pose": "explica",
-  "texto": "Mira el historial de precios: muchas ofertas no son tan buenas como parecen.",
-  "voz": "Mira el historial de precios: muchas ofertas no son tan buenas como parecen.",
+  "texto": "Mira el historial de precios, que muchas ofertas no son tan buenas como parecen.",
+  "voz": "Mira el historial de precios, que muchas ofertas no son tan buenas como parecen.",
   "clave": [
    "historial",
    "ofertas"
@@ -657,7 +742,7 @@
   "p": {}
  },
  {
-  "id": "s34",
+  "id": "s35",
   "pose": "para",
   "texto": "Y recuerda: los precios cambian cada semana, así que compruébalos antes de comprar.",
   "voz": "Y recuerda: los precios cambian cada semana, así que compruébalos antes de comprar.",
@@ -672,10 +757,10 @@
   }
  },
  {
-  "id": "s35",
+  "id": "s36",
   "pose": "saluda",
-  "texto": "¿Cuál es tu presupuesto? Dímelo en comentarios y te ayudo a elegir.",
-  "voz": "¿Cuál es tu presupuesto? Dímelo en comentarios y te ayudo a elegir.",
+  "texto": "¿Cuál es tu presupuesto? Déjalo en comentarios y te ayudo a elegir.",
+  "voz": "¿Cuál es tu presupuesto? Déjalo en comentarios y te ayudo a elegir.",
   "clave": [
    "presupuesto?",
    "comentarios"
@@ -691,14 +776,16 @@
   }
  },
  {
-  "id": "s36",
+  "id": "s37",
   "pose": "vamos",
-  "texto": "Y sígueme para más guías como esta.",
-  "voz": "Y sígueme para más guías como esta.",
+  "texto": "Y sígueme en MarceTech para más guías como esta.",
+  "voz": "Y sígueme en Marce Tec, para más guías como esta.",
   "clave": [
-   "sígueme"
+   "MarceTech"
   ],
   "vis": "endcard",
-  "p": {}
+  "p": {
+   "canal": "MarceTech"
+  }
  }
 ]

@@ -72,7 +72,7 @@ s("encoge", "Las de ocho se quedan cortas en muchos juegos nuevos.", None, ["och
 s("explica", "Ahora mismo, la mejor opción es la RX 9060 XT de 16 GB, por unos 700 €.",
   f"Ahora mismo, la mejor opción es la {RX}, de dieciséis gigas, por unos setecientos euros.", ["mejor", "700"], "chip",
   name="RX 9060 XT", spec="16 GB GDDR6", tag="MEJOR VALOR", price="≈700 €")
-s("para", "La RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
+s("para", "La Nvidia RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
   f"La {RTX}, de dieciséis gigas, rinde algo más, pero suele costar bastante más.", ["algo", "bastante"], "versus",
   l="RX 9060 XT", r="RTX 5060 Ti", mid="≈", lp="≈700 €", rp="≈800 €+", sub="+ rendimiento · + precio")
 s("senala-arriba", "Y regla cinco: mira gráficas reacondicionadas con garantía.", None, ["regla", "cinco:", "reacondicionadas"], "title",
