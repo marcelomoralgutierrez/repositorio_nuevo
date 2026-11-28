@@ -369,11 +369,12 @@
  {
   "id": "s23",
   "pose": "para",
-  "texto": "La Nvidia RTX 5060 Ti de 16 GB rinde algo más, pero suele costar bastante más.",
-  "voz": "La Nvidia, erre te equis, cincuenta sesenta, ti, de dieciséis gigas, rinde algo más, pero suele costar bastante más.",
+  "texto": "La de Nvidia, la RTX 5060 Ti, rinde algo más, pero suele ser bastante más cara.",
+  "voz": "La de Nvidia, la erre te equis cincuenta sesenta ti, rinde algo más... pero suele ser bastante más cara.",
   "clave": [
-   "algo",
-   "bastante"
+   "rinde",
+   "más",
+   "cara."
   ],
   "vis": "versus",
   "p": {
@@ -389,7 +390,7 @@
   "id": "s24",
   "pose": "senala-arriba",
   "texto": "Y regla cinco: mira gráficas reacondicionadas con garantía.",
-  "voz": "Y regla cinco: mira gráficas reacondicionadas con garantía.",
+  "voz": "Y regla cinco: mira gráficas re-acondicionadas, con garantía.",
   "clave": [
    "regla",
    "cinco:",
@@ -489,12 +490,12 @@
     ],
     [
      "RAM",
-     "Kingston FURY Beast 16 GB DDR5-6000",
+     "Kingston FURY 2×8 GB DDR5",
      "≈400 €"
     ],
     [
      "GRÁFICA",
-     "Sapphire Pulse RX 9060 XT 16 GB",
+     "Sapphire Pulse RX 9060 XT",
      "≈700 €"
     ],
     [
@@ -545,12 +546,12 @@
     ],
     [
      "RAM",
-     "Kingston FURY Beast 16 GB DDR5-6000",
+     "Kingston FURY 2×8 GB DDR5",
      "≈400 €"
     ],
     [
      "GRÁFICA",
-     "Sapphire Pulse RX 9060 XT 16 GB",
+     "Sapphire Pulse RX 9060 XT",
      "≈700 €"
     ],
     [
@@ -600,12 +601,12 @@
     ],
     [
      "RAM",
-     "Kingston FURY Beast 16 GB DDR5-6000",
+     "Kingston FURY 2×8 GB DDR5",
      "≈400 €"
     ],
     [
      "GRÁFICA",
-     "Sapphire Pulse RX 9060 XT 16 GB",
+     "Sapphire Pulse RX 9060 XT",
      "≈700 €"
     ],
     [
@@ -654,12 +655,12 @@
     ],
     [
      "RAM",
-     "Kingston FURY Beast 16 GB DDR5-6000",
+     "Kingston FURY 2×8 GB DDR5",
      "≈400 €"
     ],
     [
      "GRÁFICA",
-     "Sapphire Pulse RX 9060 XT 16 GB",
+     "Sapphire Pulse RX 9060 XT",
      "≈700 €"
     ],
     [

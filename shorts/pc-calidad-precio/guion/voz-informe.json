@@ -1,15 +1,192 @@
 [
  {
-  "id": "s13",
-  "problemas": [],
-  "oido": "Dedícale más o menos el 40% del presupuesto."
+  "bloque": "b1",
+  "frases": [
+   "s1",
+   "s2",
+   "s3"
+  ],
+  "probs": [],
+  "mos": 3.76,
+  "sim": 1.0,
+  "oido": "montar un PC en 2026, prepárate porque cuesta muchísimo más que hace un año, pero tranquilo que te voy a enseñar a sacarle el máximo a cada euro. Primero,¿por qué está todo tan caro?"
  },
  {
-  "id": "s29",
-  "problemas": [
-   "texto 0.64",
-   "palabra larga 1.24s"
+  "bloque": "b2",
+  "frases": [
+   "s4",
+   "s5",
+   "s6"
   ],
-  "oido": "procesador, raiz en 5, 7500f, placa, B650 y 16 GB DDR5."
+  "probs": [],
+  "mos": 3.87,
+  "sim": 0.93,
+  "oido": "Pues por la inteligencia artificial, los centros de datos están comprando memoria alobestia y los fabricantes les venden a ellos primero. A nosotros nos llega lo que sobra."
+ },
+ {
+  "bloque": "b3",
+  "frases": [
+   "s7",
+   "s8"
+  ],
+  "probs": [],
+  "mos": 3.59,
+  "sim": 1.0,
+  "oido": "¡Mira! 32 GB de RAM DDR5 costaban unos 100 € en 2025. Hoy, en tiendas españolas están entre 450 y 650 €.¡Una locura!"
+ },
+ {
+  "bloque": "b4",
+  "frases": [
+   "s9",
+   "s10"
+  ],
+  "probs": [],
+  "mos": 3.73,
+  "sim": 1.0,
+  "oido": "Con las gráficas igual, la Radeon 9060 XT de 16 GB salió por unos 400€ y ahora nueva anda por los 700."
+ },
+ {
+  "bloque": "b5",
+  "frases": [
+   "s11",
+   "s12",
+   "s13"
+  ],
+  "probs": [],
+  "mos": 3.54,
+  "sim": 0.97,
+  "oido": "Así que vamos a lo importante, cinco reglas para no tirar el dinero. Regla uno, si es para jugar, la gráfica es lo que más importa. Dedícale más o menos el 40% del presupuesto."
+ },
+ {
+  "bloque": "b6",
+  "frases": [
+   "s14",
+   "s15"
+  ],
+  "probs": [],
+  "mos": 3.55,
+  "sim": 0.82,
+  "oido": "Regla 2. No te hace falta el procesador más caro. Un Risen 5 75 00F que ronda a los 130 euros. Mueve prácticamente cualquier juego."
+ },
+ {
+  "bloque": "b7",
+  "frases": [
+   "s16",
+   "s17",
+   "s18"
+  ],
+  "probs": [],
+  "mos": 3.6,
+  "sim": 0.93,
+  "oido": "Ycomo va en la plataforma AM5, mañana puedes cambiar solo el procesador. Regla 3, con la RAM por las nubes no te pases. 16 gigas en dos módulos van sobrados para la mayoría de juegos."
+ },
+ {
+  "bloque": "b8",
+  "frases": [
+   "s19",
+   "s20",
+   "s21"
+  ],
+  "probs": [],
+  "mos": 3.89,
+  "sim": 0.97,
+  "oido": "y cuando bajen los precios amplías a 32. Regla 4, en la gráfica busca 16 gigas de memoria. Las de 8 se quedan cortas en muchos juegos nuevos."
+ },
+ {
+  "bloque": "b9",
+  "frases": [
+   "s22"
+  ],
+  "probs": [],
+  "mos": 3.74,
+  "sim": 0.88,
+  "oido": "Ahora mismo, la mejor opción es la Gadeón 9060 Quiste de 16 GB por unos 700 €."
+ },
+ {
+  "bloque": "b10",
+  "frases": [
+   "s23",
+   "s24",
+   "s25"
+  ],
+  "probs": [],
+  "mos": 3.77,
+  "sim": 0.88,
+  "oido": "La Remvidia, la RTX 5060T, rinde algo más, pero suele ser bastante más cara. Y Regla 5, mira gráficas de acondicionadas con garantía, pueden salir muchísimo más baratas que una nueva."
+ },
+ {
+  "bloque": "b11",
+  "frases": [
+   "s26",
+   "s27"
+  ],
+  "probs": [],
+  "mos": 3.51,
+  "sim": 0.95,
+  "oido": "Ay, compara siempre con PCs ya montados, a veces salen más baratos que por piezas. Vale, pues con todo esto, este es el PC que yo me montaría."
+ },
+ {
+  "bloque": "b12",
+  "frases": [
+   "s28"
+  ],
+  "probs": [],
+  "mos": 3.63,
+  "sim": 0.82,
+  "oido": "de procesador el risa en que te decía de placa una mese mía b650 y de ram 16 gigas de kingstone"
+ },
+ {
+  "bloque": "b13",
+  "frases": [
+   "s29"
+  ],
+  "probs": [],
+  "mos": 3.78,
+  "sim": 0.93,
+  "oido": "de gráfica, la Zafaire Pulse de 16 GB y un SSD Kingston de 1 TB."
+ },
+ {
+  "bloque": "b14",
+  "frases": [
+   "s30"
+  ],
+  "probs": [],
+  "mos": 3.7,
+  "sim": 0.88,
+  "oido": "y para terminar Fuente Corsair y Caja Montec."
+ },
+ {
+  "bloque": "b15",
+  "frases": [
+   "s31",
+   "s32",
+   "s33"
+  ],
+  "probs": [],
+  "mos": 3.66,
+  "sim": 0.88,
+  "oido": "o tal, unos 1.700 euros, con él juegas muy bien en 1080p y con soltura en 1.440p último consejo, aunque veas ofertas, no compres por impulso."
+ },
+ {
+  "bloque": "b16",
+  "frases": [
+   "s34",
+   "s35",
+   "s36"
+  ],
+  "probs": [],
+  "mos": 3.7,
+  "sim": 0.87,
+  "oido": "Mire el historial de precios, que muchas ofertas no son tan buenas como parece. Yrecuerda, los precios cambian cada semana, así que compruebalos antes de comprar.¿Cuál es tu prior puesto? Déjalo en comentarios y te ayudo a elegir."
+ },
+ {
+  "bloque": "b17",
+  "frases": [
+   "s37"
+  ],
+  "probs": [],
+  "mos": 4.2,
+  "sim": 0.89,
+  "oido": "y sígueme en Marsetech para más guías como ésta."
  }
 ]

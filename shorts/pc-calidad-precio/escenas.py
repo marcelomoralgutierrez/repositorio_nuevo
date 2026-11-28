@@ -107,7 +107,7 @@ def v_versus(sid, p, a, b):
 def v_chip(sid, p, a, b):
     html = f'''
   <div class="tag abs" id="{sid}-tag" style="left:110px;top:0px">{p["tag"]}</div>
-  {f'<div class="pricepill abs" id="{sid}-pr" style="left:690px;top:440px">{p["price"]}</div>' if p.get("price") else ""}
+  {f'<div class="pricepill abs" id="{sid}-pr" style="left:110px;top:300px">{p["price"]}</div>' if p.get("price") else ""}
   <div class="abs chipwrap" style="left:300px;top:70px;width:480px;height:480px">
     <div class="chip3d" id="{sid}-chip">
       {pins(9, "top")}{pins(9, "bottom")}{pins(9, "left")}{pins(9, "right")}
@@ -715,7 +715,7 @@ def v_endcard(sid, p, a, b):
     tw("fromTo", f"#{sid}-ring", {"rotationY": -180, "scale": 0.3, "opacity": 0}, a, {"rotationY": 0, "scale": 1, "opacity": 1, "duration": 0.9, "ease": "expo.out"})
     tw("from", f"#{sid}-t", {"scale": 1.6, "opacity": 0, "duration": 0.5, "ease": "back.out(1.6)"}, a + 0.3)
     tw("from", f"#{sid}-btn", {"rotationX": -90, "opacity": 0, "duration": 0.6, "ease": "back.out(1.6)"}, a + 0.5)
-    tw("fromTo", f"#{sid}-cur", {"x": 140, "y": 120, "opacity": 0}, a + 0.8, {"x": -120, "y": -50, "opacity": 1, "duration": 0.7, "ease": "power2.out"})
+    tw("fromTo", f"#{sid}-cur", {"x": 160, "y": 120, "opacity": 0}, a + 0.8, {"x": -20, "y": -40, "opacity": 1, "duration": 0.7, "ease": "power2.out"})
     tw("to", f"#{sid}-btn", {"scale": 0.9, "duration": 0.08, "yoyo": True, "repeat": 1}, a + 1.55)
     tw("to", f"#{sid}-btn", {"backgroundColor": "#EAFFF4", "duration": 0.15}, a + 1.6)
     tw("fromTo", f"#{sid}-ring", {"boxShadow": "0 0 0px rgba(57,255,136,0)"}, a + 1.7,
@@ -767,9 +767,9 @@ CSS = '''
   .dimm .chips i {{ width:40px; height:60px; border-radius:4px; background:#030B07; border:2px solid rgba(57,255,136,0.5); }}
   .dimm .dl {{ position:absolute; right:26px; top:30px; font-size:52px; font-weight:800; color:var(--neon); }}
   .dimm .pins2 {{ position:absolute; left:10px; right:10px; bottom:6px; height:14px; background:repeating-linear-gradient(90deg, #E6C35C 0 8px, transparent 8px 13px); }}
-  .brow {{ display:flex; align-items:center; gap:18px; height:62px; margin:0 34px; border-bottom:2px solid rgba(57,255,136,0.18); }}
+  .brow {{ display:flex; align-items:center; gap:18px; height:56px; white-space:nowrap; margin:0 34px; border-bottom:2px solid rgba(57,255,136,0.18); }}
   .blbl {{ width:140px; font:700 26px "JetBrains Mono"; color:var(--neon); flex:none; }}
-  .brow b {{ flex:1; font-size:32px; font-weight:800; }}
+  .brow b {{ flex:1; font-size:31px; overflow:hidden; text-overflow:ellipsis; font-weight:800; }}
   .bcheck {{ font-style:normal; width:46px; height:46px; border-radius:50%; background:var(--neon); color:#03100A; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; }}
   .dealtag {{ background:var(--hot); color:#fff; font-size:46px; font-weight:800; padding:10px 26px; border-radius:14px; box-shadow:0 0 30px rgba(255,59,107,0.6); }}
   .dealtag s {{ font-size:30px; opacity:0.85; margin-left:10px; }}
