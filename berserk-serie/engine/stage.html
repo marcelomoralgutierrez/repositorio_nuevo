@@ -8,11 +8,11 @@ html,body{margin:0;background:#000;overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
 #world{position:absolute;inset:0;transform-origin:540px 960px}
 #back,#chars,#front,#ui{position:absolute;inset:0}
-.pj{position:absolute;overflow:hidden;display:none}
-.pj img{position:absolute;left:0;top:0}
-.lupa{position:absolute;border-radius:50%;overflow:hidden;display:none;background:#0b0c12}
-.lupa img{position:absolute}
-.lupa i{position:absolute;height:22px;background:#fff;border-radius:11px;transform-origin:0 50%;transform:rotate(45deg)}
+#back{z-index:0}#chars{z-index:1}#front{z-index:2}#ui{z-index:3}
+.pj{position:absolute;inset:0;display:none;pointer-events:none}
+.pj .cuerpo{position:absolute;overflow:hidden}
+.pj .cuerpo img{position:absolute;left:0;top:0}
+.pj .sombra{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,0))}
 </style></head>
 <body><div id="stage"><div id="world"><div id="back"></div><div id="chars"></div><div id="front"></div></div><div id="ui"></div></div>
 <div style="position:absolute;opacity:0;font-family:Bebas">A<span style="font-family:Poppins;font-weight:700">A</span><span style="font-family:NotoJP">黄</span></div>

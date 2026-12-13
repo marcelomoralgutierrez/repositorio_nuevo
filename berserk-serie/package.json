@@ -1,0 +1,14 @@
+{
+  "name": "berserk-serie",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npx playwright install chromium",
+    "siluetas": "node tools/generar_siluetas.mjs",
+    "fotos": "node engine/render.mjs parte-01 --fotos 0,10,27.5,46.4,52,80.2,87.3 --safe",
+    "render": "node tools/render_completo.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

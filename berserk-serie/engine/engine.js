@@ -2,7 +2,7 @@
    MOTOR DE MOTION GRAPHICS 9:16 — Serie Berserk (formato "infografía narrativa")
    Render determinista: window.renderAt(t) dibuja el fotograma exacto del
    segundo t. Lo usa render.mjs (Playwright → PNG → FFmpeg) y la vista previa.
-   Personajes: ilustraciones del canal en parte-NN/assets/personajes (capa 'pj').
+   Personajes: PNG externos en public/characters/ (capa 'pj'), sustituibles sin tocar código.
    Las siluetas genéricas (capa 'fig') quedan para masas y extras.
    ===================================================================== */
 const W = 1080, H = 1920;
@@ -436,71 +436,80 @@ const SAFE = `<g opacity=".35"><rect width="${W}" height="${H * .15}" fill="#00f
    RENDER
    ===================================================================== */
 /* =====================================================================
-   PERSONAJES ILUSTRADOS (capa HTML <img> persistente, sin recargas por fotograma)
-   capa 'pj': {img, x, y(pies), h, flip, t, out, entra, color, silueta, op, fantasma,
-               golpe:{t,dx}, cae:{t,dir}, rodilla, busto, moverA:{t,d,x}, correr, crece:{a,t,d},
-               amenaza, cruzaA:{t, img}}
-   capa 'lupaImg': {img, x, y, r, t, out, cx, cy (centro en px del recorte), zoom, latido, color}
+   PERSONAJES (imagen externa)  →  public/characters/<nombre>.png
+   Cada personaje es un PNG con fondo transparente, pies apoyados en el borde
+   inferior y centrado en horizontal (provisionales: 1080×1400). Cambiar el PNG
+   no exige tocar código: el render lee el tamaño real de cada archivo.
+
+   capa 'pj': {
+     img, x, y (línea de los pies), h (alto en pantalla), flip, z, op, color (aura),
+     t, out                 aparición / salida
+     entrada: 'desliza' | 'pop' | 'fundido'   (por defecto 'pop'; 'desliza' si hay entra)
+     entra: dx              desplazamiento inicial para 'desliza'
+     flota: px              flotación vertical continua (0 = solo respiración)
+     sombra: true|false     sombra de contacto bajo los pies (por defecto true)
+     silueta: true          modo silueta negra + borde neón (secundarios / fantasmas)
+     fantasma: t            transición a silueta translúcida en t (opFantasma)
+     busto: 0..1            muestra solo la parte superior (plano cercano)
+     crece: {a,t,d}         escala animada
+     moverA: {t,d,x}  correr: true  golpe: {t,dx}  amenaza: t  cae: {t,dir}  rodilla: t
+   }
    ===================================================================== */
 const BACK = new Set(['suelo', 'columnaLuz', 'luna', 'montes', 'lanzas', 'arbol', 'tienda', 'split', 'corro', 'fig', 'monedasLluvia']);
 const POOL = {};
-function pjSrc(name) { return EP.base + 'assets/personajes/' + name + '.png'; }
+function pjName(name) { return EP.pj[name] ? name : (EP.alias || {})[name] || name; }
+function pjSrc(name) { return EP.charsBase + pjName(name) + '.png'; }
 function getEl(key, make) {
   if (!POOL[key]) { POOL[key] = make(); document.getElementById('chars').appendChild(POOL[key]); }
   POOL[key].__used = true; return POOL[key];
 }
 function pjStyle(o, t, key) {
-  const meta = EP.pj[o.img]; if (!meta) return;
+  const meta = EP.pj[pjName(o.img)]; if (!meta) return;
   if (t < (o.t ?? -1e9) || t > (o.out ?? 1e9) + .25) return;
-  let a = o.t != null ? easeOut(prog(t, o.t, .35)) : 1;
+  const c = col(o.color || 'carmesi'), dirX = o.flip ? -1 : 1;
+  const tipoEntrada = o.entrada || (o.entra ? 'desliza' : 'pop');
+  const kin = o.t != null ? prog(t, o.t, .45) : 1;
+  let a = o.t != null ? easeOut(prog(t, o.t, tipoEntrada === 'fundido' ? .6 : .3)) : 1;
   if (o.out != null) a *= 1 - prog(t, o.out, .25);
   let x = o.x, y = o.y, rot = 0, sc = 1, filt = '';
-  const c = col(o.color || 'carmesi');
-  if (o.t != null && o.entra) x += (1 - easeOut(prog(t, o.t, .45))) * o.entra;
+  if (tipoEntrada === 'desliza' && o.entra) x += (1 - easeOut(kin)) * o.entra;
+  if (tipoEntrada === 'pop' && o.t != null) sc *= lerp(.82, 1, back(kin));
   if (o.moverA) x = lerp(x, o.moverA.x, easeIO(prog(t, o.moverA.t, o.moverA.d)));
-  if (o.crece) sc = lerp(1, o.crece.a, easeIO(prog(t, o.crece.t, o.crece.d)));
-  if (o.correr) y -= Math.abs(Math.sin(t * 9)) * 18;
-  const dirX = o.flip ? -1 : 1;
-  if (o.golpe) { const g = o.golpe, k1 = easeIO(prog(t, g.t - .18, .18)), k2 = prog(t, g.t + .25, .5); x += (g.dx ?? 140) * (k1 - k1 * easeOut(k2)); rot += 6 * dirX * (k1 - k1 * k2); }
-  if (o.amenaza) { const k = easeOut(prog(t, o.amenaza, .5)); sc *= 1 + .06 * k; x += -dirX * 40 * k; }
+  if (o.crece) sc *= lerp(1, o.crece.a, easeIO(prog(t, o.crece.t, o.crece.d)));
+  let lift = (o.flota ?? 0) * (.5 + .5 * Math.sin(t * 1.8 + (o.seed || 0)));
+  if (o.correr) lift += Math.abs(Math.sin(t * 9)) * 18;
+  if (o.golpe) { const g = o.golpe, k1 = easeIO(prog(t, g.t - .18, .18)), k2 = prog(t, g.t + .25, .5); x += dirX * (g.dx ?? 140) * (k1 - k1 * easeOut(k2)); rot += 6 * dirX * (k1 - k1 * k2); }
+  if (o.amenaza) { const k = easeOut(prog(t, o.amenaza, .5)); sc *= 1 + .06 * k; x += dirX * 40 * k; }
   if (o.cae) { const k = easeIO(prog(t, o.cae.t, .7)); rot += k * (o.cae.dir || 1) * 70; a *= 1 - .6 * k; if (k > 0) filt += ` grayscale(${k}) brightness(${1 - .4 * k})`; }
   if (o.rodilla) { const k = easeOut(prog(t, o.rodilla, .35)); y += k * o.h * .12; rot += -dirX * k * 8; }
   const breath = 1 + .008 * Math.sin(t * 2.1 + (o.seed || 0));
-  // modo silueta (secundarios / fantasmas) o color con aura
-  const fk = o.fantasma != null ? easeIO(prog(t, o.fantasma, .6)) : 0;
-  const sil = o.silueta ? 1 : fk;
+  const fk = o.fantasma != null ? easeIO(prog(t, o.fantasma, .6)) : 0, sil = o.silueta ? 1 : fk;
   const glow = 10 + 6 * Math.sin(t * 3 + (o.seed || 0));
-  if (sil > 0) filt = `brightness(${1 - sil}) drop-shadow(0 0 3px ${c}) drop-shadow(0 0 3px ${c}) drop-shadow(0 0 ${glow + 8}px ${c})` + filt;
-  else filt = `drop-shadow(0 0 4px ${c}) drop-shadow(0 0 ${glow + 10}px ${c}aa)` + filt;
+  filt = (sil > 0 ? `brightness(${1 - sil}) drop-shadow(0 0 3px ${c}) drop-shadow(0 0 3px ${c}) drop-shadow(0 0 ${glow + 8}px ${c})`
+                  : `drop-shadow(0 0 4px ${c}) drop-shadow(0 0 ${glow + 10}px ${c}aa)`) + filt;
   const op = a * (o.op ?? 1) * lerp(1, o.opFantasma ?? .4, fk);
   const w = o.h * meta.w / meta.h, frac = o.busto || 1;
-  const el = getEl(key, () => { const d = document.createElement('div'); d.className = 'pj'; const im = document.createElement('img'); d.appendChild(im); return d; });
-  const im = el.firstChild;
-  if (im.dataset.src !== o.img) { im.src = pjSrc(o.img); im.dataset.src = o.img; }
-  Object.assign(el.style, { display: 'block', left: (x - w / 2) + 'px', top: (y - o.h * frac) + 'px', width: w + 'px', height: (o.h * frac) + 'px',
-    opacity: op, filter: filt, transform: `rotate(${rot}deg) scale(${dirX * sc},${sc * breath})`, transformOrigin: '50% 100%', zIndex: o.z || 1,
+  const el = getEl(key, () => {
+    const d = document.createElement('div'); d.className = 'pj';
+    d.innerHTML = '<div class="sombra"></div><div class="cuerpo"><img></div>'; return d;
+  });
+  const [sh, body] = el.children, im = body.firstChild;
+  const src = pjSrc(o.img); if (im.getAttribute('src') !== src) im.setAttribute('src', src);
+  el.style.display = 'block'; el.style.zIndex = o.z || 1; el.style.opacity = op;
+  // sombra de contacto: se encoge y aclara al flotar
+  const shOn = (o.sombra ?? true) && frac === 1 && !o.cae;
+  Object.assign(sh.style, { display: shOn ? 'block' : 'none', left: (x - w * .38) + 'px', top: (y - 22) + 'px', width: (w * .76) + 'px', height: '44px',
+    transform: `scale(${1 - lift / 260})`, opacity: .75 - lift / 200 });
+  Object.assign(body.style, { left: (x - w / 2) + 'px', top: (y - lift - o.h * frac) + 'px', width: w + 'px', height: (o.h * frac) + 'px', filter: filt,
+    transform: `rotate(${rot}deg) scale(${dirX * sc},${sc * breath})`, transformOrigin: '50% 100%',
     webkitMaskImage: frac < 1 ? 'linear-gradient(to bottom, #000 70%, transparent 100%)' : 'none' });
   Object.assign(im.style, { width: w + 'px', height: o.h + 'px' });
-}
-function lupaImgStyle(o, t, key) {
-  if (t < o.t || t > (o.out ?? 1e9)) return;
-  const meta = EP.pj[o.img], k = back(prog(t, o.t, .35)), r = o.r * k;
-  const pulse = o.latido ? 1 + .04 * Math.max(0, Math.sin(t * 7.5)) : 1;
-  const z = (o.zoom || 1) * (1 + .03 * prog(t, o.t, 3));
-  const el = getEl(key, () => { const d = document.createElement('div'); d.className = 'lupa'; const im = document.createElement('img'); const h = document.createElement('i'); d.appendChild(im); d.appendChild(h); return d; });
-  const im = el.firstChild, hd = el.lastChild;
-  if (im.dataset.src !== o.img) { im.src = pjSrc(o.img); im.dataset.src = o.img; }
-  const c = col(o.color || 'blanco');
-  Object.assign(el.style, { display: 'block', left: (o.x - r) + 'px', top: (o.y - r) + 'px', width: 2 * r + 'px', height: 2 * r + 'px', zIndex: 5,
-    transform: `scale(${pulse})`, boxShadow: `0 0 0 9px #fff, 0 0 30px 12px ${c}, 0 0 0 2000px rgba(0,0,0,${.35 * clamp(k)})`, opacity: clamp(k * 2) });
-  Object.assign(im.style, { width: meta.w * z + 'px', height: meta.h * z + 'px', left: (r - o.cx * z) + 'px', top: (r - o.cy * z) + 'px' });
-  Object.assign(hd.style, { left: (2 * r * .86) + 'px', top: (2 * r * .86) + 'px', width: r * .6 + 'px' });
 }
 
 window.loadEpisode = ep => {
   EP = ep;
   // precarga y decodificación de todas las ilustraciones
-  window.__ready = Promise.all(Object.keys(EP.pj || {}).map(n => { const i = new Image(); i.src = pjSrc(n); return i.decode().catch(() => null); }));
+  window.__ready = Promise.all(Object.keys(EP.pj || {}).map(n => { const i = new Image(); i.src = EP.charsBase + n + '.png'; return i.decode().catch(() => null); }));
 };
 window.renderAt = function (t) {
   const sc = EP.escenas.find(s => t >= s.t0 && t < s.t1) || EP.escenas[EP.escenas.length - 1];
@@ -514,7 +523,6 @@ window.renderAt = function (t) {
   (sc.capas || []).forEach((c, i) => {
     const key = sc.t0 + ':' + i;
     if (c.tipo === 'pj') return pjStyle(c, t, key);
-    if (c.tipo === 'lupaImg') return lupaImgStyle(c, t, key);
     const f = L[c.tipo]; if (!f) return;
     if (BACK.has(c.tipo)) back += f(c, t); else front += f(c, t);
   });

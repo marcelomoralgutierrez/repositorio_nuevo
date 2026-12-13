@@ -4,6 +4,28 @@ Pipeline reproducible para producir los 12 episodios de la Etapa 1 y los vídeos
 
 - **Parte 1 (en revisión):** [`parte-01/guion.md`](parte-01/guion.md). Incluye análisis, verificación canónica, guion, storyboard y paquete de publicación.
 
+## Render en local (un comando)
+```bash
+cd berserk-serie
+npm install            # instala Playwright
+npm run setup          # descarga Chromium para Playwright (solo la primera vez)
+pip install numpy      # mezcla de audio
+npm run render -- parte-01
+# → parte-01/render/parte-01_final.mp4  (1080×1920 · 30 fps · 87,4 s · voz + música + SFX)
+```
+Con tu propia locución: `npm run render -- parte-01 ruta/a/tu_voz.wav` (realinea antes los subtítulos, ver abajo).
+Revisión rápida de fotogramas con zonas seguras: `npm run fotos`.
+
+## Personajes (`public/characters/`)
+Cada personaje es un PNG externo que el storyboard (`parte-NN/episodio.mjs`, capa `pj`) referencia por nombre:
+`guts_nino.png · guts_15.png · guts_adulto.png · shisu.png · gambino.png · gambino_herido.png · donovan.png · bazuso.png · griffith.png · casca.png`
+
+- Los incluidos son **siluetas provisionales genéricas** (1080×1400, fondo transparente), generadas con `npm run siluetas`.
+- Para cambiar uno basta con reemplazar el archivo manteniendo el nombre. No hay que tocar código: el render lee el tamaño real de cada PNG.
+- Encuadre esperado: figura de cuerpo entero, **pies sobre el borde inferior**, centrada en horizontal y con fondo transparente. Cualquier resolución vale; se recomienda 1080×1400.
+- `gambino_herido.png` es opcional (escenas tras el cañonazo). Si falta, se usa `gambino.png`.
+- Animaciones aplicadas a cada PNG: entrada (`pop`, `desliza`, `fundido`), escala (`crece`), flotación (`flota`) y respiración, sombra de contacto, aura de color, modo silueta o fantasma, golpe, amenaza, caída y rodilla. Se configuran en la capa `pj`, documentada en `engine/engine.js`.
+
 ## Requisitos
 - Node 22 y Playwright (Chromium), FFmpeg, Python 3 con NumPy
 - Opcional: `faster-whisper` (alineado de subtítulos) y `piper-tts` con la voz `es_ES-davefx-medium` (voz guía)

@@ -19,9 +19,18 @@ const dir = path.resolve(here, '..', parte);
 const ep = (await import(pathToFileURL(path.join(dir, 'episodio.mjs')))).default;
 ep.palabras = JSON.parse(fs.readFileSync(path.join(dir, 'palabras.json')));
 ep.bloques = JSON.parse(fs.readFileSync(path.join(dir, 'bloques.json')));
-const pjFile = path.join(dir, 'assets', 'personajes', 'personajes.json');
-ep.pj = fs.existsSync(pjFile) ? JSON.parse(fs.readFileSync(pjFile)) : {};
-ep.base = pathToFileURL(dir).href + '/';
+// Personajes: todos los PNG de public/characters/ (tamaño leído de la cabecera PNG)
+const charsDir = path.resolve(here, '..', 'public', 'characters');
+ep.pj = {};
+for (const f of fs.existsSync(charsDir) ? fs.readdirSync(charsDir) : []) {
+  if (!f.toLowerCase().endsWith('.png')) continue;
+  const b = fs.readFileSync(path.join(charsDir, f)).subarray(0, 24);
+  ep.pj[f.slice(0, -4)] = { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+}
+ep.charsBase = pathToFileURL(charsDir).href + '/';
+const faltan = [...new Set(ep.escenas.flatMap(s => (s.capas || []).filter(c => c.tipo === 'pj').map(c => c.img)))]
+  .filter(n => !ep.pj[n] && !ep.pj[(ep.alias || {})[n]]);
+if (faltan.length) console.warn('⚠ Faltan PNG en public/characters/:', faltan.join(', '));
 const fps = +(opt('fps') || ep.fps), desde = +(opt('desde') || 0), hasta = +(opt('hasta') || ep.duracion);
 const escala = +(opt('escala') || 1);
 const out = path.join(dir, 'render');

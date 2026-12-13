@@ -186,8 +186,8 @@ berserk-serie/
 **Pipeline para la versión final (cuando des el visto bueno):**
 1. **Locución humana.** Graba `locucion.txt` respetando las pausas.
 2. `python tools/alinear_subtitulos.py parte-01/locucion.txt <whisper_words.json> parte-01` vuelve a sincronizar los subtítulos con tu voz. Después se desplazan los `t` de `episodio.mjs` si alguna frase cambia más de 0,2 s.
-3. **Ilustración.** Sustituye las siluetas marcadoras por los personajes del canal: diseños propios en vector plano con contorno negro y sombreado a 2 tonos, sin calcar viñetas del manga. Basta con cambiar la capa `fig` por una capa `img` que apunte al SVG o PNG con el mismo anclaje en los pies.
-4. `node engine/render.mjs parte-01`, luego `python tools/mezcla_audio.py …` y por último el mux con FFmpeg.
+3. **Personajes.** Cada uno es un PNG en `public/characters/` (siluetas provisionales incluidas). Se sustituyen manteniendo el nombre de archivo, sin tocar código. Ver README → «Personajes».
+4. `npm run render -- parte-01 [tu_voz.wav]`: vídeo, mezcla y mux en un solo paso.
 5. SFX de librería sobre los mismos tiempos de `audio/sfx.json`: whoosh grave, hit sub-bass, clang de acero, latido, pop o clic, riser y moneda.
 
 ---
