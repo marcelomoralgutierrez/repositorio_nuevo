@@ -3,6 +3,7 @@
 Pipeline reproducible para producir los 12 episodios de la Etapa 1 y los vídeos de la Etapa 2. Replica el formato de los 3 vídeos de referencia: infografía narrativa con siluetas neón, cabecera bilingüe, badges canónicos, subtítulos karaoke y bucle final con «Y por eso…».
 
 - **Parte 1 (en revisión):** [`parte-01/guion.md`](parte-01/guion.md). Incluye análisis, verificación canónica, guion, storyboard y paquete de publicación.
+- **Parte 2 (en revisión):** [`parte-02/guion.md`](parte-02/guion.md). La Banda del Halcón y la profecía de Zodd. Se renderiza con `npm run render -- parte-02`.
 
 ## Render en local (un comando)
 ```bash
@@ -18,7 +19,7 @@ Revisión rápida de fotogramas con zonas seguras: `npm run fotos`.
 
 ## Personajes (`public/characters/`)
 Cada personaje es un PNG externo que el storyboard (`parte-NN/episodio.mjs`, capa `pj`) referencia por nombre:
-`guts_nino.png · guts_15.png · guts_adulto.png · shisu.png · gambino.png · gambino_herido.png · donovan.png · bazuso.png · griffith.png · casca.png`
+`guts_nino.png · guts_15.png · guts_adulto.png · shisu.png · gambino.png · gambino_herido.png · donovan.png · bazuso.png · griffith.png · casca.png · judeau.png · pippin.png · corkus.png · zodd.png`
 
 - Los incluidos son **siluetas provisionales originales** (arquetipos con ropa, capas, armaduras y props; 1080×1400, fondo transparente), generadas con `npm run siluetas`. Se reconocen por su **etiqueta de nombre**, no por parecerse a ningún diseño existente.
 - **Etiquetas de nombre:** cada episodio define `nombres` en `episodio.mjs` (`nombre`, `rol`, `color`, `primera`). El color es fijo por personaje en toda la serie (Guts rojo, Shisu ámbar, Gambino naranja, Donovan violeta, Bazuso azul, Griffith oro, Casca rosa) y el rol se muestra 3 s la primera vez que aparece. `etiqueta: false` / `rol: false` en una capa `pj` las oculta.

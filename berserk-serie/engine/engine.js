@@ -27,7 +27,7 @@ const PAL = {
   oro:     { c1: '#4a3a10', c2: '#090703', acc: '#ffe29a' },
   negro:   { c1: '#141014', c2: '#000000', acc: '#ff2a3d' },
 };
-const COL = { carmesi: '#ff2a3d', ambar: '#ffab3d', azul: '#6fb8ff', oro: '#ffe29a', blanco: '#f4f1ea', ascua: '#ff6a1f', violeta: '#b56bff', rosa: '#ff5fa2' };
+const COL = { carmesi: '#ff2a3d', ambar: '#ffab3d', azul: '#6fb8ff', oro: '#ffe29a', blanco: '#f4f1ea', ascua: '#ff6a1f', violeta: '#b56bff', rosa: '#ff5fa2', verde: '#5fe08a', cian: '#4de0e0', lima: '#c8e04d', magenta: '#ff3df2' };
 const col = c => COL[c] || c || '#ff2a3d';
 
 /* ---------- defs comunes ---------- */
@@ -288,6 +288,7 @@ L.lupa = (o, t) => {
   if (o.contenido === 'monedas') for (let i = 0; i < 3; i++) { const cx = -70 + i * 70, cy = 20 - i * 18 + Math.sin(t * 3 + i) * 5; inner += `<circle cx="${cx}" cy="${cy}" r="62" fill="url(#silver)" stroke="#59606a" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#7c858f" stroke-width="3"/><path d="M${cx - 25} ${cy - 30} l 18 0" stroke="#fff" stroke-width="6" opacity="${.5 + .5 * Math.sin(t * 6 + i)}"/>`; }
   if (o.contenido === 'fardo') inner += `<circle r="${150 + Math.sin(t * 7) * 12}" fill="${col('azul')}" opacity=".18" filter="url(#blur14)"/><ellipse cx="10" cy="40" rx="140" ry="80" fill="#e9e3d6"/><circle cx="-90" cy="-10" r="55" fill="#e9e3d6"/><path d="M-60 40 q 60 -40 150 0" stroke="#bdb5a5" stroke-width="6" fill="none"/>`;
   if (o.contenido === 'espalda') { const hx = lerp(260, 70, easeIO(prog(t, o.t + .4, 1.2))); inner += `<path d="M-200 220 Q -170 -40 0 -60 Q 170 -40 200 220 Z" fill="#08070a" stroke="${col('carmesi')}" stroke-width="5"/><g transform="translate(${hx},${-hx * .3})" opacity=".85"><path d="M0 0 l 90 -30 l 10 30 l -90 40 z M0 0 l -30 -40 l 10 -6 l 30 36 M5 -8 l -20 -55 l 10 -4 l 20 52" fill="#3a0a0e" stroke="${col('carmesi')}" stroke-width="4"/></g>`; }
+  if (o.contenido === 'gema') inner += `<circle r="${150 + Math.sin(t * 6.5) * 12}" fill="${col('carmesi')}" opacity=".25" filter="url(#blur14)"/><ellipse rx="92" ry="128" fill="#2a0408" stroke="${col('carmesi')}" stroke-width="8"/><ellipse rx="62" ry="92" fill="${col('carmesi')}" opacity=".6"/><ellipse cx="-26" cy="-40" rx="16" ry="34" fill="#fff" opacity=".6" transform="rotate(18 -26 -40)"/>`;
   const pulse = o.latido ? 1 + .04 * Math.max(0, Math.sin(t * 7.5)) : 1;
   return `<g transform="translate(${o.x},${o.y}) scale(${pulse})">
     <clipPath id="${id}"><circle r="${r}"/></clipPath>
@@ -364,6 +365,17 @@ L.icono = (o, t) => {
   if (o.icono === 'espada') g = `<g transform="rotate(-35)"><rect x="-14" y="-230" width="28" height="330" rx="4" fill="#0b0c12" stroke="${c}" stroke-width="6"/><rect x="-70" y="96" width="140" height="22" rx="6" fill="${c}"/><rect x="-10" y="118" width="20" height="80" fill="${c}"/></g>`;
   if (o.icono === 'calavera') g = `<path d="M-110 -40 a110 110 0 1 1 220 0 v 60 h -40 v 50 h -140 v -50 h -40 z" fill="#0b0c12" stroke="${c}" stroke-width="7"/><circle cx="-45" cy="-20" r="30" fill="${c}"/><circle cx="45" cy="-20" r="30" fill="${c}"/><path d="M-50 70 v 30 M-17 70 v 30 M17 70 v 30 M50 70 v 30" stroke="${c}" stroke-width="6"/>`;
   if (o.icono === 'halcon') g = `<path d="M0 -40 C -60 -120 -220 -110 -300 -60 C -200 -60 -140 -30 -110 10 C -60 0 -30 30 0 80 C 30 30 60 0 110 10 C 140 -30 200 -60 300 -60 C 220 -110 60 -120 0 -40 Z" fill="none" stroke="${c}" stroke-width="5"/>`;
+  if (o.icono === 'corona') {
+    const cr = o.grieta != null && t >= o.grieta, sp = cr ? 26 * easeOut(prog(t, o.grieta, .25)) : 0;
+    const half = side => `<g transform="translate(${side * sp},${-sp * .3}) rotate(${side * sp * .25})"><path d="M-130 70 L-150 -70 L-70 -10 L0 -110 L70 -10 L150 -70 L130 70 Z" fill="#0b0c12" stroke="${c}" stroke-width="7" stroke-linejoin="round" clip-path="url(#cc${side})"/></g>`;
+    g = `<defs><clipPath id="cc-1"><rect x="-400" y="-300" width="400" height="600"/></clipPath><clipPath id="cc1"><rect x="0" y="-300" width="400" height="600"/></clipPath></defs>${half(-1)}${half(1)}
+      <rect x="-130" y="70" width="260" height="30" rx="8" fill="${c}"/>${[-150, 0, 150].map((x, i) => `<circle cx="${x}" cy="${[-70, -110, -70][i]}" r="16" fill="${c}"/>`).join('')}
+      ${cr ? `<path d="M0 -110 L-14 -40 L12 0 L-10 50 L4 100" stroke="#fff" stroke-width="6" fill="none" opacity="${1 - prog(t, o.grieta + 1.2, .6)}"/>` : ''}`;
+  }
+  if (o.icono === 'behelit') { // amuleto en forma de huevo (genérico, sin rostro)
+    const pu = 1 + .06 * Math.max(0, Math.sin(t * 6.5));
+    g = `<circle r="${150 * pu}" fill="${c}" opacity=".22" filter="url(#blur14)"/><ellipse rx="78" ry="108" fill="#2a0408" stroke="${c}" stroke-width="7"/><ellipse rx="52" ry="78" fill="${c}" opacity=".55"/><ellipse cx="-22" cy="-34" rx="14" ry="30" fill="#fff" opacity=".6" transform="rotate(18 -22 -34)"/><path d="M0 -108 L0 -150" stroke="${c}" stroke-width="6"/><circle cy="-158" r="12" fill="none" stroke="${c}" stroke-width="6"/>`;
+  }
   if (o.icono === 'equis') g = `<path d="M-90 -90 L 90 90 M 90 -90 L -90 90" stroke="${c}" stroke-width="26" stroke-linecap="round"/>`;
   return `<g transform="translate(${o.x},${o.y}) scale(${(o.s || 1) * lerp(.4, 1, k)})" opacity="${clamp(prog(t, o.t, .2)) * (o.op ?? 1)}" filter="url(#glowS)">${g}</g>`;
 };

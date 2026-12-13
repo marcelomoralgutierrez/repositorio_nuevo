@@ -204,7 +204,7 @@ SIL.gambino = () => gambinoBase(false);
 SIL.gambino_herido = () => gambinoBase(true);
 
 SIL.donovan = () => { // soldado corpulento: yelmo de ala ancha, hombrera de pinchos, maza al hombro
-  const H = 1180, cx = 520, pre = [], post = [], d = [];
+  const H = 1180, cx = 560, pre = [], post = [], d = [];
   const hip0 = FEET - H * .47, sh0 = FEET - H * .8;
   const base = human({ H, cx, head: .058, sh: .21, wa: .17, hp: .14, T: 1.3, legs: [9, 5, -9, -5], armR: [cx + 285, sh0 + 70], armL: [cx - 270, hip0 - 20] });
   const J = base.J, shY = J.shY, hipY = J.hipY;
@@ -290,6 +290,71 @@ SIL.casca = () => { // comandante: coraza ceñida, capa corta, falda de combate,
     line(J.handR.hx - 22, J.handR.hy - 32, J.handR.hx + 22, J.handR.hy - 32, 8), line(J.legL.kx - 62, J.legL.ky + 22, J.legL.kx + 62, J.legL.ky + 22, 6), line(J.legR.kx - 62, J.legR.ky + 22, J.legR.kx + 62, J.legR.ky + 22, 6));
   const sw = sword(cx - J.hp * 1.0, hipY - 6, -.0, 1, 0, 14, { grip: 70, guard: 120, gOff: 10 });
   post.push(...sw.s);
+  return { pre, s: [...base.s, ...post], d: [...base.d, ...d] };
+};
+
+
+SIL.judeau = () => { // lanzador de cuchillos: delgado, pañuelo en la cabeza, bandolera de dagas
+  const H = 1090, cx = 520, pre = [], post = [], d = [];
+  const hip0 = FEET - H * .47, sh0 = FEET - H * .8;
+  const base = human({ H, cx, head: .06, sh: .125, wa: .09, hp: .1, T: .8, legs: [8, 3, -9, -4], armR: [cx + 130, sh0 - 120], armL: [cx - 150, hip0 + 40], bendR: 1, bendL: -1 });
+  const J = base.J, shY = J.shY, hipY = J.hipY;
+  // dagas: la mano derecha lanza, tres en la bandolera
+  const kn = sword(J.handR.hx, J.handR.hy, .2, -1, 130, 22, { grip: 40, guard: 54, gOff: 8 }); post.push(...kn.s);
+  post.push(poly([[cx - J.sh * .9, shY - 6], [cx - J.sh * .55, shY - 12], [cx + J.sh * .9, hipY + 14], [cx + J.sh * .55, hipY + 28]]));
+  for (let i = 0; i < 4; i++) { const t = (i + .5) / 4, x = cx - J.sh * .72 + t * J.sh * 1.5, y = shY + 6 + t * (hipY - shY) * .95; post.push(poly([[x - 11, y - 8], [x + 11, y - 8], [x + 8, y + 52], [x - 8, y + 52]])); }
+  // pañuelo con cola, pelo corto, cuello abierto, faldón corto
+  post.push(path(`M${cx - J.headR * .98},${J.headCY - J.headR * .1} Q${cx},${J.headCY - J.headR * 1.9} ${cx + J.headR * .98},${J.headCY - J.headR * .1} Z`), poly([[cx - J.headR * .9, J.headCY - J.headR * .5], [cx - J.headR * 2.4, J.headCY - J.headR * .1], [cx - J.headR * 2.1, J.headCY + J.headR * .5], [cx - J.headR * .8, J.headCY + J.headR * .1]]));
+  post.push(poly([[cx - J.wa * 1.05, hipY - 20], [cx + J.wa * 1.05, hipY - 20], [cx + J.hp * 1.5, hipY + 120], [cx - J.hp * 1.5, hipY + 120]]));
+  d.push(line(cx - J.hp * 1.1, hipY - 6, cx + J.hp * 1.1, hipY - 6, 9), curve(`M${cx - 30},${shY - 8} q30,50 60,0`), line(J.handL.hx - 20, J.handL.hy - 32, J.handL.hx + 20, J.handL.hy - 32, 7), ...kn.d);
+  return { pre, s: [...base.s, ...post], d: [...base.d, ...d] };
+};
+
+SIL.pippin = () => { // gigante corpulento: barriga redonda, escudo circular y martillo corto
+  const H = 1150, cx = 540, pre = [], post = [], d = [];
+  const hip0 = FEET - H * .47, sh0 = FEET - H * .8;
+  const base = human({ H, cx, head: .06, sh: .22, wa: .2, hp: .16, T: 1.45, legs: [10, 5, -10, -5], armL: [cx - 300, hip0 - 40], armR: [cx + 290, hip0 - 10], boot: 1.3 });
+  const J = base.J, shY = J.shY, hipY = J.hipY;
+  // escudo redondo en el brazo izquierdo y martillo en el derecho
+  post.push(circ(J.handL.hx - 20, J.handL.hy - 40, 170));
+  post.push(seg(J.handR.hx + 10, J.handR.hy + 90, J.handR.hx + 70, J.handR.hy - 250, 38, 32), poly([[J.handR.hx + 70 - 90, J.handR.hy - 330], [J.handR.hx + 70 + 80, J.handR.hy - 350], [J.handR.hx + 70 + 70, J.handR.hy - 210], [J.handR.hx + 70 - 90, J.handR.hy - 200]]));
+  // barriga + peto de cuero + cuello ancho + cabeza rapada con barba corta
+  post.push(ell(cx, hipY - 90, J.wa * 1.45, 200), poly([[cx - J.sh * .9, shY - 8], [cx + J.sh * .9, shY - 8], [cx + J.sh * .7, shY + 160], [cx - J.sh * .7, shY + 160]]));
+  post.push(path(`M${cx - J.headR * 1.0},${J.headCY + J.headR * .35} Q${cx},${J.headCY + J.headR * 1.9} ${cx + J.headR * 1.0},${J.headCY + J.headR * .35} Z`), ell(cx, J.headCY - J.headR * .1, J.headR * 1.0, J.headR * 1.15));
+  d.push(outl(circ(J.handL.hx - 20, J.handL.hy - 40, 170)), outl(circ(J.handL.hx - 20, J.handL.hy - 40, 118)), circ(J.handL.hx - 20, J.handL.hy - 40, 28).replace('<circle', '<circle fill="none"'), outl(ell(cx, hipY - 90, J.wa * 1.45, 200)), line(cx - J.hp * 1.5, hipY - 6, cx + J.hp * 1.5, hipY - 6, 12), line(cx - J.sh * .7, shY + 60, cx + J.sh * .7, shY + 60, 6));
+  return { pre, s: [...base.s, ...post], d: [...base.d, ...d] };
+};
+
+SIL.corkus = () => { // joven fanfarrón y bajito: gorra, bufanda, rodela y sable curvo en alto
+  const H = 900, cx = 500, pre = [], post = [], d = [];
+  const hip0 = FEET - H * .47, sh0 = FEET - H * .8;
+  const base = human({ H, cx, head: .08, sh: .14, wa: .11, hp: .115, T: 1.0, legs: [12, 6, -12, -6], armR: [cx + 190, sh0 - 120], armL: [cx - 150, hip0 - 60], bendR: 1 });
+  const J = base.J, shY = J.shY, hipY = J.hipY;
+  const sb = sword(J.handR.hx, J.handR.hy, .35, -1, 330, 40, { grip: 70, guard: 100 }); post.push(...sb.s);
+  post.push(circ(J.handL.hx - 14, J.handL.hy - 18, 92), path(`M${cx - J.headR * 1.15},${J.headCY - J.headR * .1} Q${cx},${J.headCY - J.headR * 2.1} ${cx + J.headR * 1.15},${J.headCY - J.headR * .1} L${cx + J.headR * 2.3},${J.headCY - J.headR * .02} L${cx + J.headR * 1.1},${J.headCY + J.headR * .25} Z`));
+  post.push(ell(cx, shY - 14, J.sh * .66, 30), poly([[cx - J.sh * .3, shY], [cx - J.sh * .9, shY + 170], [cx - J.sh * .5, shY + 190], [cx - J.sh * .1, shY + 40]]));
+  post.push(poly([[cx - J.wa * 1.1, hipY - 14], [cx + J.wa * 1.1, hipY - 14], [cx + J.hp * 1.65, hipY + 110], [cx - J.hp * 1.65, hipY + 110]]));
+  d.push(outl(circ(J.handL.hx - 14, J.handL.hy - 18, 92)), outl(circ(J.handL.hx - 14, J.handL.hy - 18, 44)), line(cx - J.hp * 1.2, hipY - 4, cx + J.hp * 1.2, hipY - 4, 9), ...sb.d);
+  return { pre, s: [...base.s, ...post], d: [...base.d, ...d] };
+};
+
+SIL.zodd = () => { // inmortal colosal (arquetipo original): capucha con rendija, mantón de púas, hoja gigantesca
+  const H = 1180, cx = 560, pre = [], post = [], d = [];
+  const hip0 = FEET - H * .47, sh0 = FEET - H * .8;
+  const base = human({ H, cx, head: .056, sh: .24, wa: .19, hp: .15, T: 1.6, shY: .79, legs: [11, 7, -11, -7], boot: 1.3, armR: [cx + 300, hip0 + 40], armL: [cx - 290, hip0 - 70] });
+  const J = base.J, shY = J.shY, hipY = J.hipY;
+  // hoja ancha apoyada hacia delante
+  const sw = sword(J.handR.hx, J.handR.hy - 10, .22, 1, 470, 104, { grip: 130, guard: 230 }); pre.push(...sw.s);
+  // capa raída por la espalda y mantón con púas
+  pre.push(path(`M${cx - J.sh * 1.0},${shY - 20} Q${cx - J.sh * 1.9},${shY + 220} ${cx - J.sh * 1.7},${FEET - 120} L${cx - J.sh * 1.3},${FEET - 60} L${cx - J.sh * 1.05},${FEET - 150} L${cx - J.sh * .7},${FEET - 40} L${cx - J.sh * .4},${FEET - 180} L${cx},${hipY} Z`));
+  post.push(path(`M${cx - J.sh * 1.35},${shY + 40} Q${cx - J.sh * 1.0},${shY - 70} ${cx},${shY - 54} Q${cx + J.sh * 1.0},${shY - 70} ${cx + J.sh * 1.35},${shY + 40} L${cx + J.sh * .9},${shY + 110} L${cx - J.sh * .9},${shY + 110} Z`));
+  for (let i = -4; i <= 4; i++) { const x = cx + i * J.sh * .3, y = shY - 52 + Math.abs(i) * 18; post.push(poly([[x - 26, y + 10], [x + 26, y + 10], [x + i * 8, y - 105 + Math.abs(i) * 16]])); }
+  // capucha cerrada con rendija de ojos y colmillos de tela
+  post.push(path(`M${cx - J.headR * 1.6},${J.headCY + J.headR * 1.8} Q${cx - J.headR * 1.9},${J.headCY - J.headR * 1.7} ${cx},${J.headCY - J.headR * 2.5} Q${cx + J.headR * 1.9},${J.headCY - J.headR * 1.7} ${cx + J.headR * 1.6},${J.headCY + J.headR * 1.8} L${cx},${J.headCY + J.headR * 1.3} Z`));
+  // peto de placas y faldón pesado
+  post.push(poly([[cx - J.sh * .85, shY + 40], [cx + J.sh * .85, shY + 40], [cx + J.wa * 1.1, hipY - 10], [cx - J.wa * 1.1, hipY - 10]]));
+  post.push(poly([[cx - J.hp * 1.5, hipY - 10], [cx + J.hp * 1.5, hipY - 10], [cx + J.hp * 1.9, hipY + 210], [cx - J.hp * 1.9, hipY + 210]]));
+  d.push(line(cx - J.headR * .95, J.headCY - J.headR * .1, cx + J.headR * .95, J.headCY - J.headR * .1, 10), line(cx, shY + 50, cx, hipY - 10, 7), line(cx - J.sh * .8, shY + 120, cx + J.sh * .8, shY + 120, 7), line(cx - J.hp * 1.6, hipY + 30, cx + J.hp * 1.6, hipY + 30, 10), ...sw.d);
   return { pre, s: [...base.s, ...post], d: [...base.d, ...d] };
 };
 
