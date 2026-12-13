@@ -19,6 +19,9 @@ const dir = path.resolve(here, '..', parte);
 const ep = (await import(pathToFileURL(path.join(dir, 'episodio.mjs')))).default;
 ep.palabras = JSON.parse(fs.readFileSync(path.join(dir, 'palabras.json')));
 ep.bloques = JSON.parse(fs.readFileSync(path.join(dir, 'bloques.json')));
+const pjFile = path.join(dir, 'assets', 'personajes', 'personajes.json');
+ep.pj = fs.existsSync(pjFile) ? JSON.parse(fs.readFileSync(pjFile)) : {};
+ep.base = pathToFileURL(dir).href + '/';
 const fps = +(opt('fps') || ep.fps), desde = +(opt('desde') || 0), hasta = +(opt('hasta') || ep.duracion);
 const escala = +(opt('escala') || 1);
 const out = path.join(dir, 'render');
@@ -53,6 +56,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 await page.goto(pathToFileURL(path.join(here, 'stage.html')).href);
 await page.evaluate(([e, safe]) => { window.loadEpisode(e); window.__SAFE = safe; }, [ep, args.includes('--safe')]);
 await page.evaluate(() => document.fonts.ready);
+await page.evaluate(() => window.__ready);
 
 const fotos = opt('fotos');
 if (fotos) { // fotogramas sueltos para revisión
