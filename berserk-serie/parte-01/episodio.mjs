@@ -13,10 +13,10 @@ const EDADES = { tipo: 'edades', edades: [0, 3, 6, 9, 11, 15], color: 'carmesi',
 const gancho = (tCasas, grieta) => [
   { tipo: 'suelo', y: FEET },
   { tipo: 'columnaLuz', x: 540, w: 420, color: 'carmesi' },
-  pj('griffith', { x: 540, y: 1340, h: 760, silueta: true, color: 'oro', op: .55, z: 1, flota: 14, sombra: false, seed: 3 }),
-  pj('shisu', { x: 185, y: FEET, h: 900, silueta: true, color: 'ambar', op: .8, z: 2, flota: 10, seed: 1 }),
-  pj('gambino', { x: 895, y: FEET, h: 920, silueta: true, color: 'ascua', op: .8, z: 2, flota: 10, seed: 2, flip: true }),
-  pj('guts_adulto', { x: 540, y: FEET + 20, h: 1150, color: 'carmesi', z: 3, seed: 4 }),
+  pj('griffith', { x: 540, y: 1340, h: 760, silueta: true, op: .55, z: 1, flota: 14, sombra: false, seed: 3, etiqueta: false }),
+  pj('shisu', { x: 185, y: FEET, h: 900, silueta: true, op: .8, z: 2, flota: 10, seed: 1, rol: false }),
+  pj('gambino', { x: 895, y: FEET, h: 920, silueta: true, op: .8, z: 2, flota: 10, seed: 2, flip: true, rol: false }),
+  pj('guts_adulto', { x: 540, y: FEET + 20, h: 1150, z: 3, seed: 4 }),
   { tipo: 'hogares', grieta, casas: [{ x: 185, y: 720, t: tCasas[0] }, { x: 540, y: 640, t: tCasas[1] }, { x: 895, y: 720, t: tCasas[2] }] },
 ];
 
@@ -26,6 +26,20 @@ export default {
   claves: ['guts', 'hogar', 'cadáver', 'shisu', 'peste', 'gambino', 'espada', 'morir', 'vendió', 'plata', 'donovan', 'mató', 'pierna', 'padre', 'aprendió', 'once', 'nadie', 'noche', 'quince', 'bazuso', 'halcón', 'griffith', 'pertenece'],
   marcaAgua: '',
   alias: { gambino_herido: 'gambino' }, // si falta un PNG, usa este en su lugar
+  // Etiqueta de nombre: color FIJO por personaje en toda la serie. `primera` = segundo en que
+  // aparece por primera vez en este episodio (ahí se muestra el rol durante 3 s).
+  nombres: {
+    guts_nino:      { nombre: 'GUTS',     rol: 'EL NIÑO',              color: 'carmesi', primera: 13.9 },
+    guts_15:        { nombre: 'GUTS',     rol: 'MERCENARIO SOLITARIO', color: 'carmesi', primera: 59.5 },
+    guts_adulto:    { nombre: 'GUTS',     rol: null,                   color: 'carmesi' },
+    shisu:          { nombre: 'SHISU',    rol: 'MADRE ADOPTIVA',       color: 'ambar',   primera: 7.75 },
+    gambino:        { nombre: 'GAMBINO',  rol: 'JEFE MERCENARIO',      color: 'ascua',   primera: 13.45 },
+    gambino_herido: { nombre: 'GAMBINO',  rol: null,                   color: 'ascua' },
+    donovan:        { nombre: 'DONOVAN',  rol: 'SOLDADO',              color: 'violeta', primera: 28.1 },
+    bazuso:         { nombre: 'BAZUSO',   rol: 'CABALLERO',            color: 'azul',    primera: 70.45 },
+    griffith:       { nombre: 'GRIFFITH', rol: 'LÍDER DEL HALCÓN',     color: 'oro',     primera: 78.35 },
+    casca:          { nombre: 'CASCA',    rol: 'COMANDANTE',           color: 'rosa',    primera: 75.4 },
+  },
   sacudidas: [2.3, 22.9, 23.5, 27.8, 32.5, 34.5, 46.3, 47.5, 73.0, 79.6, 82.0],
   destellos: [{ t: 32.5, i: .5 }, { t: 34.5, i: .9 }, { t: 46.3, i: .9 }, { t: 73.0, i: .6 }, { t: 79.6, i: .8 }],
   silencioVisual: [49.2, 49.5],
@@ -133,8 +147,7 @@ export default {
       capas: [{ tipo: 'icono', icono: 'halcon', x: 540, y: 880, t: 76.9, color: 'oro', s: 1.3, op: .7 }, { tipo: 'suelo', y: FEET, color: 'oro' },
         { tipo: 'corro', t: 75.7, n: 7, color: 'oro' },
         pj('guts_15', { x: 290, y: FEET, h: 1050, color: 'carmesi', z: 2 }),
-        pj('casca', { x: 790, y: FEET, h: 1050, color: 'oro', entra: 320, t: 75.4, z: 2 }),
-        { tipo: 'badge', texto: 'CASCA', t: 76.2, y: 1200, color: 'oro' }] },
+        pj('casca', { x: 790, y: FEET, h: 1050, color: 'oro', entra: 320, t: 75.4, z: 2 })] },
     { t0: 78.35, t1: 83.15, paleta: 'oro', particulas: 'oro', header: { jp: 'グリフィス', es: 'GRIFFITH' }, badge: 'EDAD DORADA (4–5) · VOL. 4', badgeColor: 'oro',
       capas: [{ tipo: 'split', t: 78.35, izq: 'carmesi', der: 'oro' },
         pj('guts_15', { x: 280, y: FEET, h: 1050, color: 'carmesi', rodilla: 79.8, z: 2 }),

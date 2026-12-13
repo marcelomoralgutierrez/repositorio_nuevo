@@ -27,7 +27,7 @@ const PAL = {
   oro:     { c1: '#4a3a10', c2: '#090703', acc: '#ffe29a' },
   negro:   { c1: '#141014', c2: '#000000', acc: '#ff2a3d' },
 };
-const COL = { carmesi: '#ff2a3d', ambar: '#ffab3d', azul: '#6fb8ff', oro: '#ffe29a', blanco: '#f4f1ea', ascua: '#ff6a1f' };
+const COL = { carmesi: '#ff2a3d', ambar: '#ffab3d', azul: '#6fb8ff', oro: '#ffe29a', blanco: '#f4f1ea', ascua: '#ff6a1f', violeta: '#b56bff', rosa: '#ff5fa2' };
 const col = c => COL[c] || c || '#ff2a3d';
 
 /* ---------- defs comunes ---------- */
@@ -441,8 +441,12 @@ const SAFE = `<g opacity=".35"><rect width="${W}" height="${H * .15}" fill="#00f
    inferior y centrado en horizontal (provisionales: 1080×1400). Cambiar el PNG
    no exige tocar código: el render lee el tamaño real de cada archivo.
 
+   Etiqueta de nombre: el episodio define EP.nombres[img] = {nombre, rol, color, primera}.
+   El color es FIJO por personaje en toda la serie; el rol aparece 3 s desde `primera`.
+   etiqueta:false oculta la etiqueta; rol:false oculta solo el rol.
+
    capa 'pj': {
-     img, x, y (línea de los pies), h (alto en pantalla), flip, z, op, color (aura),
+     img, x, y (línea de los pies), h (alto en pantalla), flip, z, op, color (aura, si no hay color fijo),
      t, out                 aparición / salida
      entrada: 'desliza' | 'pop' | 'fundido'   (por defecto 'pop'; 'desliza' si hay entra)
      entra: dx              desplazamiento inicial para 'desliza'
@@ -466,7 +470,8 @@ function getEl(key, make) {
 function pjStyle(o, t, key) {
   const meta = EP.pj[pjName(o.img)]; if (!meta) return;
   if (t < (o.t ?? -1e9) || t > (o.out ?? 1e9) + .25) return;
-  const c = col(o.color || 'carmesi'), dirX = o.flip ? -1 : 1;
+  const N = (EP.nombres || {})[pjName(o.img)];
+  const c = col((N && N.color) || o.color || 'carmesi'), dirX = o.flip ? -1 : 1;
   const tipoEntrada = o.entrada || (o.entra ? 'desliza' : 'pop');
   const kin = o.t != null ? prog(t, o.t, .45) : 1;
   let a = o.t != null ? easeOut(prog(t, o.t, tipoEntrada === 'fundido' ? .6 : .3)) : 1;
@@ -491,9 +496,9 @@ function pjStyle(o, t, key) {
   const w = o.h * meta.w / meta.h, frac = o.busto || 1;
   const el = getEl(key, () => {
     const d = document.createElement('div'); d.className = 'pj';
-    d.innerHTML = '<div class="sombra"></div><div class="cuerpo"><img></div>'; return d;
+    d.innerHTML = '<div class="sombra"></div><div class="cuerpo"><img></div><div class="tag"><b></b><i></i></div>'; return d;
   });
-  const [sh, body] = el.children, im = body.firstChild;
+  const [sh, body, tag] = el.children, im = body.firstChild;
   const src = pjSrc(o.img); if (im.getAttribute('src') !== src) im.setAttribute('src', src);
   el.style.display = 'block'; el.style.zIndex = o.z || 1; el.style.opacity = op;
   // sombra de contacto: se encoge y aclara al flotar
@@ -504,6 +509,19 @@ function pjStyle(o, t, key) {
     transform: `rotate(${rot}deg) scale(${dirX * sc},${sc * breath})`, transformOrigin: '50% 100%',
     webkitMaskImage: frac < 1 ? 'linear-gradient(to bottom, #000 70%, transparent 100%)' : 'none' });
   Object.assign(im.style, { width: w + 'px', height: o.h + 'px' });
+  // etiqueta de nombre (banda y=1398…, dentro de las zonas seguras; no vuela con la caída)
+  if (N && o.etiqueta !== false && op > .05) {
+    const showRole = o.rol !== false && N.rol && N.primera != null && t >= N.primera && t < N.primera + 3;
+    const [nb, rb] = [tag.children[0], tag.children[1]];
+    if (nb.textContent !== N.nombre) nb.textContent = N.nombre;
+    rb.style.display = showRole ? 'block' : 'none';
+    if (showRole && rb.textContent !== N.rol) rb.textContent = N.rol;
+    rb.style.color = c;
+    const tw = tag.offsetWidth || 200, left = clamp(x - tw / 2, 36, 912 - tw);
+    const k = showRole ? back(prog(t, N.primera, .3)) : 1;
+    Object.assign(tag.style, { display: 'block', left: left + 'px', top: '1396px', borderColor: c, boxShadow: `0 0 18px ${c}88, inset 0 0 12px ${c}33`,
+      opacity: Math.min(1, op * 1.4) * (o.cae ? clamp(1 - prog(t, o.cae.t, .5)) : 1), transform: `scale(${showRole ? lerp(.8, 1, k) : 1})` });
+  } else tag.style.display = 'none';
 }
 
 window.loadEpisode = ep => {

@@ -20,7 +20,8 @@ Revisión rápida de fotogramas con zonas seguras: `npm run fotos`.
 Cada personaje es un PNG externo que el storyboard (`parte-NN/episodio.mjs`, capa `pj`) referencia por nombre:
 `guts_nino.png · guts_15.png · guts_adulto.png · shisu.png · gambino.png · gambino_herido.png · donovan.png · bazuso.png · griffith.png · casca.png`
 
-- Los incluidos son **siluetas provisionales genéricas** (1080×1400, fondo transparente), generadas con `npm run siluetas`.
+- Los incluidos son **siluetas provisionales originales** (arquetipos con ropa, capas, armaduras y props; 1080×1400, fondo transparente), generadas con `npm run siluetas`. Se reconocen por su **etiqueta de nombre**, no por parecerse a ningún diseño existente.
+- **Etiquetas de nombre:** cada episodio define `nombres` en `episodio.mjs` (`nombre`, `rol`, `color`, `primera`). El color es fijo por personaje en toda la serie (Guts rojo, Shisu ámbar, Gambino naranja, Donovan violeta, Bazuso azul, Griffith oro, Casca rosa) y el rol se muestra 3 s la primera vez que aparece. `etiqueta: false` / `rol: false` en una capa `pj` las oculta.
 - Para cambiar uno basta con reemplazar el archivo manteniendo el nombre. No hay que tocar código: el render lee el tamaño real de cada PNG.
 - Encuadre esperado: figura de cuerpo entero, **pies sobre el borde inferior**, centrada en horizontal y con fondo transparente. Cualquier resolución vale; se recomienda 1080×1400.
 - `gambino_herido.png` es opcional (escenas tras el cañonazo). Si falta, se usa `gambino.png`.
