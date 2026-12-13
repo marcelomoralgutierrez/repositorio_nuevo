@@ -1,0 +1,5 @@
+# renders pesados: se regeneran con engine/render.mjs
+parte-*/render/video_mudo.mp4
+parte-*/render/foto_*.png
+*.onnx
+parte-*/render/*_1080p.mp4
